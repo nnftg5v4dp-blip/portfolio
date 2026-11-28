@@ -1,0 +1,13 @@
+/* V40: Only the quote details and book-cover title are modified. */
+.q40 .v33-quote-piece.v33-focus{font-size:2.02em!important;color:#77140f!important;line-height:1.06!important;}
+.q40 .v33-quote-piece.v33-focus:hover,.q40 .v33-quote-piece.v33-focus:focus-visible{color:#77140f!important;filter:brightness(1.14)!important;}
+/* Quotation marks are large, the terminal full-stop is deliberately restrained. */
+.q40 .v33-quote-piece.v33-punc{font-size:1.91em!important;line-height:1!important;}
+.q40 .v33-quote-piece.v40-period{font-size:.55em!important;line-height:1!important;color:#f3eeeb!important;font-weight:330!important;}
+.q40 .v39-book-cover-title{left:19%!important;top:43%!important;transform:translate(-50%,-50%) rotate(90deg)!important;font-weight:760!important;}
+@media(max-width:720px){
+  .q40 .v33-quote-piece.v33-focus{font-size:1.64em!important;}
+  .q40 .v33-quote-piece.v33-punc{font-size:1.7em!important;}
+  .q40 .v33-quote-piece.v40-period{font-size:.52em!important;}
+  .q40 .v39-book-cover-title{left:21%!important;top:43%!important;}
+}

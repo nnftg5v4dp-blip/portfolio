@@ -1,0 +1,68 @@
+/* V57: Quack-specific design changes. No global website changes. */
+/* Restore a genuinely visible optical zoom + blur-to-focus film-logo entrance. */
+.q43 .quack-poster-lockup>.film-logo.v57-film-logo{
+ transform-origin:50% 50%!important;transform:translate3d(clamp(15px,2.5vw,40px),0,0);
+ filter:none;mix-blend-mode:normal!important;opacity:1;
+ animation:v57LogoEntrance 1.72s cubic-bezier(.13,.94,.22,1) both!important;
+ will-change:transform,filter,opacity!important;
+}
+@keyframes v57LogoEntrance{
+ 0%{opacity:0;filter:blur(22px);transform:translate3d(clamp(15px,2.5vw,40px),0,0) scale(.58)}
+ 70%{opacity:1;filter:blur(2px);transform:translate3d(clamp(15px,2.5vw,40px),0,0) scale(1.035)}
+ 100%{opacity:1;filter:blur(0);transform:translate3d(clamp(15px,2.5vw,40px),0,0) scale(1)}
+}
+/* Vertical editorial quote, every character has its own stagger. */
+.q43 #statement .v33-zh{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ gap:clamp(7px,1vw,15px)!important;width:100%!important}
+.q43 #statement .v57-quote-line{width:100%!important;display:flex!important;align-items:baseline!important;justify-content:center!important;
+ gap:clamp(8px,1.2vw,18px)!important;white-space:nowrap!important;line-height:1.15!important;
+ font-size:clamp(25px,4.5vw,69px)!important;letter-spacing:.01em!important}
+.q43 #statement .v57-quote-word{display:inline-flex!important;align-items:baseline!important;white-space:nowrap!important;letter-spacing:0!important;
+ color:#f4f2ef!important;font-weight:350!important;transition:color .45s ease,font-weight .3s ease,text-shadow .45s ease!important;cursor:default!important}
+.q43 #statement .v57-quote-word.v57-focus-word{color:#9b3933!important;font-weight:480!important}
+.q43 #statement .v57-quote-word.v57-focus-word:hover,.q43 #statement .v57-quote-word.v57-focus-word:focus-within{
+ color:#eb7061!important;font-weight:780!important;
+ text-shadow:0 0 13px rgba(247,121,106,.75),0 0 36px rgba(202,54,40,.54)!important;
+ transform:none!important;scale:1!important}
+.q43 #statement .v57-glyph{display:inline-block!important;position:relative!important;white-space:pre!important;
+ font-size:inherit!important;font-weight:inherit!important;transform:none!important;scale:1!important;opacity:1!important;filter:none!important;
+ animation:none!important;line-height:1.2!important}
+.q43 #statement .v57-quote-line:nth-child(even) .v57-glyph:nth-child(even){top:-.06em}
+.q43 #statement .v57-quote-line:nth-child(odd) .v57-glyph:nth-child(odd){top:.055em}
+.q43 #statement .v33-quote.is-visible .v57-glyph{
+ animation:v57GlyphReveal .82s cubic-bezier(.18,.8,.2,1) both!important;
+ animation-delay:calc(var(--glyph,0)*.035s)!important}
+@keyframes v57GlyphReveal{from{opacity:0;filter:blur(7px);transform:translate3d(0,16px,0)}to{opacity:1;filter:blur(0);transform:translate3d(0,0,0)}}
+/* The synopsis card rises as one coherent block on entry; no child split animation. */
+.q43 .v39-story-card.v57-story-pending{opacity:0!important;transform:translate3d(0,72px,0) scale(.97)!important;filter:blur(10px)!important;transition:none!important}
+.q43 .v39-story-card.v57-story-visible{opacity:1!important;transform:translate3d(0,0,0) scale(1)!important;filter:none!important;
+ transition:opacity 1.05s ease,transform 1.2s cubic-bezier(.16,.88,.2,1),filter 1.05s ease!important}
+/* Black cinema framing around all nine original stills, no image removed. */
+.q43 .film-stills{background:#050505!important;padding-top:clamp(70px,9vw,140px)!important;
+ padding-bottom:clamp(85px,10vw,150px)!important}
+.q43 .film-stills .q19-film-grid{background:#050505!important;border-color:#050505!important}
+.q43 .film-stills .q43-shot{border-color:#050505!important;background:#050505!important}
+.q43 .film-stills .section-head{background:#050505!important}
+.q43 .quack-awards .section-head,.q43 .quack-awards .section-head h2{
+ width:100%!important;max-width:100%!important;text-align:center!important;justify-content:center!important}
+.q43 .quack-awards .quack-awards-content,.q43 .quack-awards .quack-awards-laurels{margin-left:auto!important;margin-right:auto!important;text-align:center!important}
+.q43 .behind .section-head,.q43 .behind .section-head h2{
+ width:100%!important;text-align:center!important;justify-content:center!important}
+/* The 3-D flip label advances when a turning sheet is at least halfway through. */
+.q43 .q38-book-chapter.is-active{transition:background .36s ease,color .36s ease,border-color .36s ease!important}
+/* Bring back individual credit entrance even if an older reveal script has marked parents visible. */
+.q43 .credits .c-item.v57-credit-pending{opacity:0!important;transform:translate3d(0,22px,0)!important;filter:blur(5px)!important;
+ transition:none!important}
+.q43 .credits .c-item.v57-credit-visible{opacity:1!important;transform:translate3d(0,0,0)!important;filter:blur(0)!important;
+ transition:opacity .72s ease,transform .86s cubic-bezier(.18,.9,.23,1),filter .72s ease!important;
+ transition-delay:var(--v57-credit-delay,0ms)!important}
+@media(max-width:720px){
+ .q43 #statement .v57-quote-line{font-size:clamp(20px,6vw,32px)!important;gap:6px!important}
+ .q43 #statement .v57-quote-line-3{font-size:clamp(19px,5vw,29px)!important}
+ .q43 .quack-poster-lockup>.film-logo.v57-film-logo{max-width:77vw!important}
+ .q43 .film-stills{padding-top:70px!important;padding-bottom:85px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .q43 .quack-poster-lockup>.film-logo.v57-film-logo,.q43 #statement .v33-quote.is-visible .v57-glyph{animation:none!important;opacity:1;filter:none}
+ .q43 .v39-story-card.v57-story-pending,.q43 .credits .c-item.v57-credit-pending{opacity:1!important;filter:none!important;transform:none!important}
+}

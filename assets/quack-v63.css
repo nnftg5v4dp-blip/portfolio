@@ -1,0 +1,105 @@
+/* V63 — Quack only. Video, cinema-background interpolation, and typography. */
+.q43 #statement[data-v62-video="true"]{
+  height:auto!important;min-height:112svh!important;padding:0!important;
+  background:#050505!important;isolation:isolate;overflow:hidden!important;
+}
+.q43 #statement[data-v62-video="true"]::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(180deg,#170707 0%,#090506 10%,#050505 34%,#050505 100%);
+}
+.q43 #statement .v29-quote{min-height:100svh;display:flex;align-items:center;justify-content:center;}
+.q43 #statement .v62-screen{
+  inset:0!important;z-index:4!important;align-items:center!important;
+  background:#050505!important;transform:none!important;
+  transition:opacity .92s cubic-bezier(.16,.75,.22,1)!important;
+}
+.q43 #statement.v62-video-on .v62-screen{transform:none!important}
+.q43 #statement .v62-screen::before,.q43 #statement .v62-screen::after{
+  content:"";pointer-events:none;position:absolute;left:0;right:0;z-index:2;
+  height:clamp(36px,12vh,145px);
+}
+.q43 #statement .v62-screen::before{top:0;background:linear-gradient(to bottom,#050505,transparent)}
+.q43 #statement .v62-screen::after{bottom:0;background:linear-gradient(to top,#050505,transparent)}
+.q43 #statement .v62-quote-video{
+  width:100%!important;height:auto!important;max-width:100%!important;
+  max-height:95svh!important;object-fit:contain!important;background:#050505!important;
+}
+.q43 #statement .v29-quote{transition:opacity .72s cubic-bezier(.16,.78,.2,1),filter .8s ease!important}
+/* Controls are icon-only, discreet and visible on hover/focus or intentional touch. */
+.q43 #statement .v62-video-tools{
+  z-index:8!important;right:clamp(16px,3.2vw,56px)!important;
+  bottom:clamp(34px,8svh,82px)!important;gap:10px!important;
+  opacity:0!important;transform:translateY(9px)!important;
+  transition:opacity .35s ease,transform .42s cubic-bezier(.18,.82,.22,1)!important;
+  pointer-events:none!important;
+}
+.q43 #statement.v62-video-on:is(:hover,:focus-within) .v62-video-tools,
+.q43 #statement.v62-video-on.v63-controls-visible .v62-video-tools{
+  opacity:1!important;transform:none!important;pointer-events:auto!important;
+}
+.q43 #statement .v62-video-tools button{
+  display:grid!important;place-items:center!important;
+  width:44px!important;height:44px!important;padding:0!important;
+  color:rgba(255,255,255,.94)!important;background:rgba(12,12,12,.57)!important;
+  border:1px solid rgba(255,255,255,.22)!important;
+}
+.q43 #statement .v62-video-tools button svg{width:19px;height:19px;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.q43 #statement #v62Sound .v63-sound-on{display:none}
+.q43 #statement #v62Sound.is-unmuted .v63-sound-on{display:block}
+.q43 #statement #v62Sound.is-unmuted .v63-sound-off{display:none}
+.q43 #statement .v62-video-tools button:focus-visible{outline:2px solid #fff;outline-offset:4px}
+/* Cinematic red paper transitions to black as the user scrolls into the stills,
+   then returns to the very same paper texture on leaving. All adjacent sections
+   share one composited variable — no mismatched rectangular black bands. */
+.q43{--v63-blackout:0}
+.q43 #story,.q43 #stills,.q43 #quack-awards{
+  background-image:linear-gradient(rgba(0,0,0,var(--v63-blackout)),rgba(0,0,0,var(--v63-blackout))),url('quack-paper-deep.webp')!important;
+  background-color:#270a09!important;
+  background-position:center!important;
+  background-size:auto,cover!important;
+  background-repeat:no-repeat!important;
+  border:0!important;
+  transition:none!important;
+}
+.q43 #story{position:relative!important;margin-top:-1px!important}
+.q43 #story::before{
+  content:"";position:absolute;inset:0 0 auto;z-index:0;pointer-events:none;
+  height:clamp(95px,20svh,230px);
+  background:linear-gradient(180deg,#050505,rgba(5,5,5,0));
+}
+.q43 #story>.v39-story-card{position:relative;z-index:1}
+.q43 #stills{isolation:auto!important;margin-top:-2px!important;margin-bottom:-2px!important}
+.q43 #stills .section-head,.q43 #stills .q19-film-grid,.q43 #stills .q43-shot{
+  background:transparent!important;border-color:transparent!important;
+}
+.q43 #quack-awards{margin-top:-2px!important}
+/* More breathing room, especially for clipped characters in animated titles. */
+.q43 #story h2,.q43 #stills h2,.q43 #quack-awards h2,
+.q43 #production h2,.q43 #behind h2,.q43 #credits h2{
+  overflow:visible!important;text-wrap:balance;line-height:1.22!important;
+  letter-spacing:-.025em;padding:.18em .12em .22em!important;
+}
+.q43 #stills .section-head,.q43 #quack-awards .section-head,
+.q43 #behind .section-head,.q43 #credits .section-head{overflow:visible!important}
+@media(max-width:720px){
+ .q43 #statement[data-v62-video="true"]{min-height:108svh!important}
+ .q43 #statement .v62-video-tools{right:16px!important;bottom:clamp(48px,10svh,82px)!important}
+ .q43 #statement .v62-video-tools button{width:42px!important;height:42px!important}
+ .q43 #statement .v62-quote-video{max-height:78svh!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .q43 #statement .v62-screen,.q43 #statement .v29-quote,.q43 #statement .v62-video-tools{transition:none!important}
+}
+/* Earlier versions painted #stills with a more specific shorthand. Use the
+   identical full selector plus a later explicit texture to override it. */
+.q43 #stills.film-stills,
+.q43 #quack-awards.quack-awards,
+.q43 #story.story-section{
+ background:linear-gradient(rgba(0,0,0,var(--v63-blackout)),rgba(0,0,0,var(--v63-blackout))),url('quack-paper-deep.webp') center / cover no-repeat!important;
+ background-color:#270a09!important;
+}
+.q43 #stills.film-stills .q19-film-grid,
+.q43 #stills.film-stills .q43-shot,
+.q43 #stills.film-stills .section-head{
+ background:transparent!important;border-color:transparent!important;
+}

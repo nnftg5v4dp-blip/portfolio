@@ -1,0 +1,62 @@
+/* V30 · a stable film-portfolio layout. Last stylesheet wins previous iterations. */
+.v30-home .home-name .v28-cipher-cell{min-width:.94em;transition:color .22s ease!important}
+.v30-home .hero-contact{margin-top:clamp(37px,5vh,62px)!important;display:flex;flex-wrap:wrap;align-items:center;gap:13px 23px!important}
+.v30-home .hero-contact a,.v30-home .v27-footer-links a{display:inline-flex!important;align-items:center!important;gap:9px!important;width:max-content;max-width:100%;font-size:clamp(12px,1.05vw,16px)!important;text-decoration:none!important;transition:color .25s ease!important}
+.v30-home .v30-contact-icon{width:19px;height:19px;line-height:1;display:inline-grid;place-items:center;opacity:.76;font-size:17px!important;font-weight:400}
+.v30-home .v30-contact-arrow{opacity:.72;display:inline-block;font-size:18px;transition:transform .32s cubic-bezier(.22,.8,.2,1),opacity .3s ease}
+.v30-home .hero-contact a:hover .v30-contact-arrow,.v30-home .v27-footer-links a:hover .v30-contact-arrow{transform:translate(3px,-3px);opacity:1}
+.v30-home .v27-footer-links{display:flex;flex-wrap:wrap;gap:26px 42px!important;justify-content:flex-start}
+.v30-home .v27-footer-intro h2{font-size:clamp(43px,6.3vw,90px)!important;font-weight:370!important}
+/* Stop fixed-attachment repaints and competing scroll-in transforms from popping the film covers. */
+.v30-home .v16-feature-hero{background-attachment:scroll!important;background-position:center!important;position:relative}
+.v30-home .v16-feature.v27-scroll-in{animation:none!important;filter:none!important;opacity:1!important;transform:none!important}
+.v30-home .v16-feature-hero::before{content:"";position:absolute;inset:0;background:inherit;background-attachment:fixed;will-change:auto;pointer-events:none;z-index:0}
+.v30-home .v16-feature-hero .v18-hero-stack{z-index:7!important;transform:translateX(-50%)!important}
+.v30-home #film-quack .v18-hero-stack{bottom:clamp(10px,2.1vh,25px)!important}
+.v30-home #film-quack .v16-quack-logo{margin-bottom:-18px!important;object-fit:contain!important;max-width:min(48vw,620px)!important;transform:none!important}
+/* Restore a narrow, circular arrow affordance with an understated border. */
+.v30-home .v18-hero-cta{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:12px!important;min-width:0!important;padding:5px 6px 5px 17px!important;border:1px solid #ffffff83!important;border-radius:999px!important;background:#09090956!important;line-height:1.2!important;letter-spacing:.055em!important;font-size:clamp(12px,.98vw,14px)!important;box-sizing:border-box!important;width:max-content!important;transform:none!important;transition:background .38s ease,border-color .38s ease!important}
+.v30-home .v18-hero-cta .cta-arrow{height:32px!important;width:32px!important;border:1px solid #f8f8f8a6;border-radius:50%;display:grid!important;place-items:center;font-size:17px!important;transition:transform .38s cubic-bezier(.2,.85,.2,1),background .35s ease!important;line-height:1!important}
+.v30-home .v16-feature-hero:hover .v18-hero-cta{gap:12px!important;background:#161616a8!important;border-color:#fff!important;transform:none!important}
+.v30-home .v16-feature-hero:hover .cta-arrow{transform:rotate(35deg)!important;background:#ffffff30!important}
+.v30-home .v28-film-intro{border-top:0!important;background:#090909!important;grid-template-columns:minmax(0,28%) minmax(0,1fr);gap:clamp(20px,3vw,50px)!important}
+.v30-home .v28-film-facts{font-size:clamp(24px,3.8vw,53px)!important;letter-spacing:-.045em}
+.v30-home .v28-film-intro .v28-film-english{display:none!important}
+/* Original cards always stay in place; detail opens as overlay without reflow. */
+.v30-home .v16-more-grid{columns:3!important;column-gap:clamp(15px,1.8vw,27px)!important}
+.v30-home .v16-work-card,.v30-home .v16-work-card[aria-expanded="true"]{transform:none!important;position:relative!important;overflow:hidden;filter:none!important}
+.v30-home .v16-work-card .v27-card-detail,.v30-home .v16-work-card[aria-expanded="true"] .v27-card-detail{display:none!important}
+.v30-home .v16-work-card .v16-card-media img{transition:filter .55s cubic-bezier(.18,.8,.19,1),scale .75s cubic-bezier(.16,.9,.23,1)!important}
+.v30-home .v16-work-card:hover .v16-card-media img{filter:brightness(1.08)!important;scale:1.015!important}
+.v30-work-dialog,.v30-qinv-dialog{position:fixed;inset:0;max-width:min(1100px,93vw);width:min(1100px,93vw);max-height:91dvh;overflow:auto;background:#0e0e0e;color:#fff;border:1px solid #494949;border-radius:12px;box-shadow:0 30px 100px #000c;padding:0}
+.v30-work-dialog::backdrop,.v30-qinv-dialog::backdrop{background:#000b;backdrop-filter:blur(5px)}
+.v30-work-dialog[open],.v30-qinv-dialog[open]{animation:v30DialogIn .65s cubic-bezier(.16,.8,.2,1) both}
+@keyframes v30DialogIn{from{opacity:0;transform:translateY(35px) scale(.975);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+.v30-dialog-wrap{padding:clamp(19px,3.5vw,49px)}
+.v30-dialog-close,.v30-qinv-close{position:sticky;float:right;top:13px;z-index:10;display:grid;place-items:center;width:37px;height:37px;color:white;background:#2b2b2b;border:1px solid #ffffff47;border-radius:50%;font-size:25px;cursor:pointer}
+.v30-dialog-heading{margin:5px 50px 30px 0}
+.v30-dialog-title{font-size:clamp(34px,5vw,70px);font-weight:400}
+.v30-dialog-roles{margin-top:12px;color:#a9aaa9;font-size:14px}
+.v30-dialog-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.v30-dialog-gallery img{display:block;width:100%;height:auto;object-fit:contain;background:#070707;opacity:0;transform:translateY(24px);animation:v30ShotIn .72s cubic-bezier(.15,.85,.2,1) forwards;animation-delay:calc(var(--item)*.12s)}
+@keyframes v30ShotIn{to{opacity:1;transform:none}}
+.v30-qinv-dialog{padding:clamp(15px,2vw,35px)}
+.v30-qinv-dialog h3{font-size:clamp(30px,4vw,60px);font-weight:380;margin:20px 0 32px}
+.v30-qinv-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.v30-qinv-gallery img{display:block;width:100%;height:auto}
+/* A compact, borderless film / advertising / documentary directory with horizontal items. */
+.v30-home .v30-directory{margin-top:clamp(40px,5vw,85px)}
+.v30-home .v30-directory-section{margin-bottom:clamp(38px,5vw,90px)}
+.v30-home .v30-directory-section h3{font-size:clamp(19px,2vw,32px);font-weight:450;margin:0 0 28px}
+.v30-directory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px clamp(13px,1.9vw,30px)}
+.v30-directory-item{display:flex;align-items:center;gap:12px;padding:7px 1px;background:transparent;min-width:0;border:0;transition:opacity .28s ease}
+.v30-directory-item:hover{opacity:.77}
+.v30-directory-media{flex:0 0 86px;width:86px;aspect-ratio:16/10;background:#161616;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.v30-directory-media img{display:block;width:100%;height:100%;object-fit:contain}
+.v30-directory-media span{color:#646464;font-size:9px;letter-spacing:.09em}
+.v30-directory-info{min-width:0;flex:1}
+.v30-directory-info h4{font-size:clamp(12px,1vw,15px);line-height:1.35;margin:0 0 4px;font-weight:500;overflow-wrap:anywhere}
+.v30-directory-info p{font-size:clamp(10px,.82vw,12px);line-height:1.5;opacity:.6;margin:0}
+.v30-qinv-gallery[role=button]{cursor:pointer}
+@media(max-width:900px){.v30-home .v16-more-grid{columns:2!important}.v30-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.v30-home .v28-film-intro{grid-template-columns:1fr}.v30-home .v16-feature-hero::before{background-attachment:scroll}}
+@media(max-width:550px){.v30-home .hero-contact{margin-top:38px!important;gap:12px!important;display:flex!important;flex-direction:column;align-items:flex-start}.v30-home .hero-contact a{font-size:12px!important}.v30-home .v16-more-grid{columns:2!important}.v30-directory-grid{grid-template-columns:1fr}.v30-directory-media{flex-basis:86px}.v30-dialog-gallery,.v30-qinv-gallery{grid-template-columns:1fr}.v30-home .v28-film-facts{font-size:30px!important}.v30-home #film-quack .v18-hero-stack{bottom:12px!important}}
+@media(prefers-reduced-motion:reduce){.v30-work-dialog[open],.v30-qinv-dialog[open],.v30-dialog-gallery img{animation:none!important;opacity:1!important;transform:none!important}}

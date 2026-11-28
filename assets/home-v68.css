@@ -1,0 +1,23 @@
+/* V68 only touches homepage portrait, other works, directory, awards, footer. */
+.v44-home .splash .splash-art{background-image:none!important;opacity:1!important;visibility:visible!important;right:0!important;top:43%!important;width:min(67vw,960px)!important;height:min(113svh,1100px)!important;transform:translateY(-50%)!important;animation:none!important;mask-image:linear-gradient(to right,transparent 0%,#0005 20%,#000 53%)!important;-webkit-mask-image:linear-gradient(to right,transparent 0%,#0005 20%,#000 53%)!important}
+.v44-home .splash .v67-ink-layer{background-image:url('home-bts.webp')!important;opacity:1!important;visibility:visible!important;mask-image:none!important;-webkit-mask-image:none!important;clip-path:none;animation:v68PortraitReveal 1.85s cubic-bezier(.22,.67,.26,1) both!important;background-position:52% 40%!important;filter:grayscale(1) brightness(.83)!important}
+@keyframes v68PortraitReveal{0%{clip-path:polygon(0 0,0 0,0 25%,0 50%,0 75%,0 100%,0 100%);opacity:0;filter:grayscale(1) blur(15px)}20%{opacity:.75}100%{clip-path:polygon(0 0,100% 0,100% 25%,100% 50%,100% 75%,100% 100%,0 100%);opacity:1;filter:grayscale(1) brightness(.83)}}
+@media(max-width:767px){.v44-home .splash .splash-art{right:-25vw!important;top:40%!important;width:112vw!important;height:105svh!important;opacity:.65!important}}
+.v44-home #more .v63-work-set.v46-active .v63-gallery-row>.v32-detail-photo{animation:v68Still .66s cubic-bezier(.2,.8,.22,1) var(--v68-delay,0ms) both!important}
+@keyframes v68Still{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+.v44-home #more .v63-work-set .v63-image-grid{gap:6px!important}
+.v44-home #more #v30-directory .v61-directory-side>.v30-directory-section[data-kind="纪录片"]{margin-top:clamp(58px,6vw,100px)!important}
+.v44-home #more #v30-directory .v68-dir-ready{opacity:0!important;translate:0 20px!important;transition:opacity .8s cubic-bezier(.2,.8,.22,1),translate .8s cubic-bezier(.2,.8,.22,1)!important;transition-delay:var(--v68-directory-delay,0ms)!important;animation:none!important}
+.v44-home #more #v30-directory .v68-dir-ready.v68-dir-in{opacity:1!important;translate:0 0!important}
+.v44-home #awards .v64-awards-confetti{display:none!important}
+.v44-home #awards.v68-danmaku-ready .v16-certificate-grid,.v44-home #awards.v68-danmaku-ready .v16-awards-notes{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;padding:0!important;margin:0!important}
+.v44-home #awards .v68-award-field{position:relative;z-index:2;width:100%;margin:clamp(24px,4vw,65px) auto 0;display:flex;flex-direction:column;gap:clamp(12px,2vw,24px);overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.v68-award-lane{overflow:hidden;width:100%;display:flex;align-items:center;min-height:70px}
+.v68-award-track{display:flex;align-items:center;width:max-content;flex:none;animation:v68Drift var(--duration,85s) linear infinite;animation-play-state:paused;will-change:transform}
+.v68-award-field.v68-running .v68-award-track{animation-play-state:running}.v68-award-lane:nth-child(even) .v68-award-track{animation-direction:reverse}
+.v68-award-cycle{display:flex;align-items:center;gap:32px;padding-right:32px;flex:none}
+.v68-award-item{display:inline-flex;align-items:center;justify-content:center;flex:none;white-space:nowrap;color:#e7e7e4;font-size:var(--font,16px);opacity:var(--alpha,.8);filter:blur(var(--blur,0px));line-height:1.3}
+.v68-award-item img{height:var(--height,80px);width:auto;max-width:240px;object-fit:contain;display:block;border:none;border-radius:0;box-shadow:none}
+@keyframes v68Drift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.v44-home .v27-footer-links{column-gap:12px!important;row-gap:10px!important;justify-content:flex-start!important}
+@media(prefers-reduced-motion:reduce){.v44-home .splash .v67-ink-layer,.v44-home #more .v63-work-set.v46-active .v63-gallery-row>.v32-detail-photo{animation:none!important;opacity:1!important;clip-path:none!important}.v44-home #more #v30-directory .v68-dir-ready{opacity:1!important;translate:none!important;transition:none!important}}

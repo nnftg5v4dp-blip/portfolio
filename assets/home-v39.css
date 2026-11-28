@@ -1,0 +1,70 @@
+/* V39 – cinematic selected-works gallery and precise interaction cleanup. */
+.v39-home .splash-copy{left:clamp(48px,6.4vw,115px)!important;width:min(705px,57vw)!important}
+.v39-home .splash-strap{max-width:670px}
+.v39-home .v28-film-intro{grid-template-columns:minmax(0,34%) minmax(0,1fr)!important;column-gap:clamp(24px,4vw,72px)!important;padding-inline:clamp(28px,5vw,94px)!important}
+.v39-home .v28-film-intro p{max-width:790px}
+.v39-home .v39-contact-icon{width:21px!important;height:21px!important;flex:none!important;color:#d7d9d8;display:block!important;transition:stroke .25s ease,transform .25s ease}
+.v39-home .hero-contact a,.v39-home .v27-footer-links a{align-items:center!important;gap:13px!important}
+.v39-home .hero-contact a:hover .v39-contact-icon,.v39-home .v27-footer-links a:hover .v39-contact-icon{transform:translateX(2px);color:white}
+.v39-home .v30-contact-arrow{font-weight:300;font-family:Arial,sans-serif}
+.v39-home .v27-footer-intro h2{font-size:clamp(42px,6vw,90px)!important;letter-spacing:-.07em;margin:0 0 38px!important}
+.v39-home .v27-footer-links{gap:26px 60px!important}
+.v39-home .v27-footer-links a{border-bottom:1px solid rgba(255,255,255,.28)!important;padding-bottom:15px!important}
+/* Fixed background: keep V37 position and natural scroll of all foreground text.
+   Eliminate animated/transforming ancestors and use dark fallback on texture boundaries. */
+.v39-home #film-quack,.v39-home #film-thomas,.v39-home #film-reincarnate{transform:none!important;filter:none!important;opacity:1!important;will-change:auto!important;animation:none!important;contain:none!important;isolation:auto!important}
+.v39-home #film-quack .v16-feature-hero,.v39-home #film-thomas .v16-feature-hero,.v39-home #film-reincarnate .v16-feature-hero{background-color:#090808!important;background-attachment:fixed!important;background-position:center center!important;transition:none!important;animation:none!important;filter:none!important;backface-visibility:visible!important}
+.v39-home .v16-feature-hero .v16-hero-scrim{animation:none!important;transition:none!important}
+/* Project selector: two-column still contact sheet on the left, expanded image essay on the right.
+   No nested popup, no card borders, no all-at-once shifting. */
+.v39-home .v16-more{background:#090a0a!important}
+.v39-home .v32-work-browser{display:grid!important;grid-template-columns:minmax(0,1.02fr) minmax(0,1.12fr)!important;gap:clamp(30px,3.8vw,64px)!important;align-items:start!important}
+.v39-home .v32-list-caption{font-size:12px!important;letter-spacing:.025em!important;color:#a2a5a4!important;border:0!important;padding:0!important;margin:0 0 24px!important}
+.v39-home .v16-more-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:clamp(10px,1.25vw,20px)!important;row-gap:clamp(24px,2.5vw,36px)!important;align-items:start!important}
+.v39-home .v16-more-grid>.v32-list-caption{grid-column:1/-1}
+.v39-home .v16-work-card,.v39-home .v16-work-card:nth-child(n){display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:start!important;min-width:0!important;min-height:0!important;height:auto!important;gap:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;filter:none!important;opacity:1!important;transform:none!important;animation:none!important;transition:none!important;overflow:visible!important;cursor:pointer!important;text-align:left!important}
+.v39-home .v16-work-card::before{display:none!important}
+.v39-home .v16-work-card .v38-film-num{position:absolute!important;top:10px;left:13px;z-index:3;font-size:10px;color:#fff;opacity:.78;text-shadow:0 2px 6px #000a}
+.v39-home .v16-card-media,.v39-home .v16-work-card:nth-child(n) .v16-card-media{position:relative!important;display:block!important;width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:16 / 10!important;overflow:hidden!important;border:0!important;border-radius:0!important;background:#151515!important}
+.v39-home .v16-card-media::after{content:'';position:absolute;inset:0;border:1px solid transparent;pointer-events:none;transition:border-color .35s ease,box-shadow .4s ease;background:linear-gradient(180deg,transparent 65%,rgba(0,0,0,.30));z-index:2}
+.v39-home .v16-work-card.v32-is-active .v16-card-media::after{border-color:rgba(235,216,198,.83);box-shadow:inset 0 0 0 1px rgba(235,216,198,.27)}
+.v39-home .v16-card-media img,.v39-home .v16-work-card:nth-child(n) .v16-card-media img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;max-height:none!important;transform:scale(1)!important;filter:brightness(.77) saturate(.86)!important;transition:filter .68s cubic-bezier(.22,.78,.2,1),transform 1s cubic-bezier(.2,.8,.18,1)!important}
+.v39-home .v16-work-card:hover .v16-card-media img,.v39-home .v16-work-card:focus-visible .v16-card-media img,.v39-home .v16-work-card.v32-is-active .v16-card-media img{transform:scale(1.04)!important;filter:brightness(1.03) saturate(.98)!important}
+.v39-home .v16-card-title{display:flex!important;align-items:stretch!important;flex-direction:column!important;gap:5px!important;margin:14px 0 0!important;padding:0!important;min-height:0!important}
+.v39-home .v16-card-title b{font-size:clamp(19px,2vw,31px)!important;line-height:1.1!important;font-weight:430!important;letter-spacing:-.035em;color:#f3f1ed;transition:color .35s ease}
+.v39-home .v16-work-card:hover .v16-card-title b,.v39-home .v16-work-card.v32-is-active .v16-card-title b{color:#f1d1c8!important}
+.v39-home .v16-work-card .role-badges{display:flex!important;flex-wrap:wrap!important;gap:3px 5px!important;margin:0!important}
+.v39-home .v16-work-card .role-pill{font-size:11px!important;color:#a7a7a5!important;line-height:1.5!important}
+.v39-home .v38-film-arrow{position:absolute!important;top:11px;right:13px;opacity:0!important;transform:translateY(3px)!important;transition:opacity .35s ease,transform .4s ease!important;z-index:4;color:white!important;text-shadow:0 2px 5px #000}
+.v39-home .v16-work-card:hover .v38-film-arrow,.v39-home .v16-work-card.v32-is-active .v38-film-arrow{opacity:1!important;transform:translateY(0)!important}
+.v39-home .v32-work-detail{position:sticky!important;top:75px!important;max-height:calc(100svh - 95px)!important;overflow:auto!important;scrollbar-width:thin;padding:0 0 15px!important}
+.v39-home .v32-detail-head{margin:0 0 18px!important;padding:0!important;align-items:flex-start}
+.v39-home .v32-detail-eyebrow{font-size:10px!important;letter-spacing:.14em;color:#9a9a9a}
+.v39-home .v32-detail-heading h3{font-size:clamp(42px,5vw,77px)!important;line-height:1.05!important;margin:13px 0 10px!important;letter-spacing:-.052em}
+.v39-home .v32-detail-roles{font-size:13px!important;color:#a5a5a5}
+.v39-home .v32-detail-gallery{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:clamp(9px,1vw,14px)!important}
+.v39-home .v32-detail-photo{background:#0f1010!important}
+.v39-home .v32-detail-photo--lead{grid-column:1/-1}
+.v39-home .v32-detail-photo img{width:100%!important;height:auto!important;max-height:280px!important;object-fit:contain!important}
+.v39-home .v32-detail-photo--lead img{max-height:min(43vh,480px)!important}
+.v39-home .v32-work-detail.v32-changing .v32-detail-heading,.v39-home .v32-work-detail.v32-changing .v32-detail-gallery{animation:v39DetailDissolve .68s cubic-bezier(.18,.82,.2,1) both!important}
+@keyframes v39DetailDissolve{from{opacity:.15;transform:translateY(9px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+@media(max-width:980px){
+ .v39-home .v32-work-browser{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:22px!important}
+ .v39-home .v16-card-title b{font-size:21px!important}
+ .v39-home .v16-work-card .role-pill{font-size:10px!important}
+}
+@media(max-width:720px){
+ .v39-home .splash-copy{left:22px!important;width:calc(100% - 44px)!important}
+ .v39-home .v28-film-intro{grid-template-columns:1fr!important;gap:16px!important;padding-inline:22px!important}
+ .v39-home .v32-work-browser{display:flex!important;flex-direction:column!important;gap:30px!important}
+ .v39-home .v16-more-grid{width:100%!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:21px 12px!important}
+ .v39-home .v16-card-media{height:auto!important;max-height:none!important}
+ .v39-home .v16-work-card,.v39-home .v16-work-card:nth-child(n){border:0!important;padding:0!important;gap:0!important}
+ .v39-home .v16-card-title{margin-top:10px!important}
+ .v39-home .v16-card-title b{font-size:17px!important}
+ .v39-home .v32-work-detail{position:relative!important;top:auto!important;max-height:none!important;overflow:visible!important;width:100%}
+ .v39-home .v32-detail-heading h3{font-size:clamp(40px,10vw,61px)!important}
+ .v39-home #film-quack .v16-feature-hero,.v39-home #film-thomas .v16-feature-hero,.v39-home #film-reincarnate .v16-feature-hero{background-attachment:scroll!important}
+}
+@media(prefers-reduced-motion:reduce){.v39-home .v16-card-media img,.v39-home .v16-work-card .v38-film-arrow,.v39-home .v32-work-detail.v32-changing .v32-detail-heading,.v39-home .v32-work-detail.v32-changing .v32-detail-gallery{transition:none!important;animation:none!important}}

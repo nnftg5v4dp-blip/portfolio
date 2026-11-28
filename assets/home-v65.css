@@ -1,0 +1,20 @@
+/* V65 — scoped to portrait, contacts, strips, CTA, directory and awards. */
+.v44-home .splash .splash-art{animation:v65Portrait 1.4s cubic-bezier(.18,.8,.22,1) both!important}
+@keyframes v65Portrait{from{opacity:0;translate:24px 0}to{opacity:1;translate:0 0}}
+@media(max-width:767px){@keyframes v65Portrait{from{opacity:0;translate:15px 0}to{opacity:.56;translate:0 0}}}
+.v44-home .splash .hero-contact a{animation:v65Contact 1s cubic-bezier(.18,.8,.22,1) .35s both!important}
+.v44-home .splash .hero-contact a:nth-child(2){animation-delay:.49s!important}
+@keyframes v65Contact{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
+.v44-home #works .v18-hero-cta .cta-arrow{display:inline-block!important;transform:rotate(0deg)!important;transform-origin:50% 50%!important;transition:transform .5s cubic-bezier(.2,.8,.2,1)!important}
+.v44-home #works .v16-feature-hero:is(:hover,:focus-visible) .v18-hero-cta .cta-arrow{transform:rotate(0deg)!important}
+.v44-home #works .v16-feature-hero .v18-hero-cta:is(:hover,:focus-within) .cta-arrow{transform:rotate(90deg)!important}
+.v44-home #works :is(#film-quack,#film-thomas,#film-reincarnate) .v18-strip-track{height:100%!important;overflow-x:auto!important;scroll-behavior:auto!important;scroll-snap-type:none!important;align-items:center!important;padding-block:0!important}
+.v44-home #works :is(#film-quack,#film-thomas,#film-reincarnate) .v18-strip-track>img.v18-strip-slide,.v44-home #works #film-thomas .v18-strip-track>img.v18-strip-slide.v47-thomas-slide{height:100%!important;width:auto!important;max-width:none!important;max-height:100%!important;flex:0 0 auto!important;aspect-ratio:auto!important;object-fit:contain!important;scroll-snap-align:none!important}
+.v44-home #more .v63-work-set .v63-image-grid .v63-gallery-row{width:var(--v65-row-width,100%)!important;align-self:center!important;justify-content:flex-start!important;overflow:visible!important}
+.v44-home #more .v63-work-set .v63-gallery-row>.v32-detail-photo img{aspect-ratio:auto!important;object-fit:contain!important}
+.v44-home #more #v30-directory .v61-directory-side>.v30-directory-section[data-kind="纪录片"]{margin-top:clamp(34px,4vw,60px)!important}
+.v44-home #more #v30-directory .v65-dir-in{animation:v65Directory .9s cubic-bezier(.18,.8,.22,1) var(--v65-delay,0ms) both!important}
+@keyframes v65Directory{from{opacity:0;translate:0 22px}to{opacity:1;translate:0 0}}
+.v44-home #awards .v16-award-total strong>.v64-award-count{display:inline!important;visibility:visible!important;opacity:1!important;max-width:none!important;font:inherit!important;color:inherit!important;letter-spacing:inherit!important;line-height:inherit!important}
+.v44-home #awards .v16-cert,.v44-home #awards .v16-awards-notes{visibility:visible!important}
+@media(prefers-reduced-motion:reduce){.v44-home .splash .splash-art,.v44-home .splash .hero-contact a,.v44-home #more #v30-directory .v65-dir-in{animation:none!important}}

@@ -1,0 +1,45 @@
+/* V32 — homepage only: editorial master/detail, not a modal or another oversized feature. */
+.v32-home .v16-more{padding-bottom:clamp(84px,10vw,154px)}
+.v32-home .v32-work-browser{display:grid;grid-template-columns:minmax(285px,31%) minmax(0,1fr);gap:clamp(30px,5vw,86px);align-items:start;margin-top:clamp(35px,4.3vw,72px)}
+.v32-home .v16-more-grid{columns:auto!important;column-count:auto!important;display:flex!important;flex-direction:column!important;gap:9px!important;min-width:0;margin:0!important;padding:0!important}
+.v32-home .v32-list-caption{font-size:10px;letter-spacing:.2em;color:#999;margin:0 0 20px;padding:0 0 15px;border-bottom:1px solid #ffffff24}
+.v32-home .v16-work-card,.v32-home .v16-work-card:nth-child(n){display:grid!important;grid-template-columns:clamp(80px,8.4vw,135px) minmax(0,1fr)!important;align-items:center!important;gap:clamp(12px,1.5vw,23px)!important;break-inside:auto!important;width:100%!important;min-height:85px!important;height:auto!important;margin:0!important;padding:12px 13px 12px 0!important;border:0!important;border-radius:0!important;border-bottom:1px solid #ffffff20!important;background:transparent!important;box-shadow:none!important;cursor:pointer!important;opacity:.67!important;text-align:left!important;transform:none!important;filter:none!important;transition:opacity .33s ease,background .38s ease,padding .38s ease!important;animation:none!important}
+.v32-home .v16-work-card:hover,.v32-home .v16-work-card:focus-visible{opacity:1!important;background:#ffffff08!important;padding-left:10px!important}
+.v32-home .v16-work-card.v32-is-active{opacity:1!important;background:#ffffff0d!important;padding-left:10px!important}
+.v32-home .v16-work-card:focus-visible{outline:1px solid #bcbcbc!important;outline-offset:1px}
+.v32-home .v16-card-media,.v32-home .v16-work-card:nth-child(n) .v16-card-media{width:100%!important;max-width:100%!important;min-width:0!important;aspect-ratio:16/10!important;display:block!important;overflow:hidden!important;background:#151515!important;border:0!important;position:relative!important}
+.v32-home .v16-card-media img,.v32-home .v16-work-card:nth-child(n) .v16-card-media img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;transform:none!important;scale:1!important;transition:scale .7s cubic-bezier(.18,.85,.22,1),filter .45s ease!important}
+.v32-home .v16-work-card:hover .v16-card-media img,.v32-home .v16-work-card.v32-is-active .v16-card-media img{scale:1.035!important;filter:brightness(1.08)!important}
+.v32-home .v16-card-title{display:flex!important;flex-direction:column!important;justify-content:center;align-items:start!important;gap:9px!important;margin:0!important;min-width:0!important}
+.v32-home .v16-card-title b{font-size:clamp(17px,1.55vw,23px)!important;line-height:1.25!important;font-weight:400!important;overflow-wrap:anywhere}
+.v32-home .role-badges{gap:4px!important;max-width:100%!important}
+.v32-home .v16-work-card .role-pill{font-size:10px!important;border-color:#525655!important;background:transparent!important;color:#aeb0ae!important;padding:4px 6px!important;white-space:normal!important}
+.v32-home .v16-work-card .v27-card-detail{display:none!important}
+.v32-home .v32-work-detail{position:sticky;top:75px;align-self:start;max-height:calc(100svh - 95px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#575757 transparent;min-width:0;padding:0 4px 15px 0;scroll-margin-top:90px}
+.v32-home .v32-detail-head{display:block;padding:0 0 clamp(18px,2vw,29px);border-bottom:1px solid #ffffff32;margin-bottom:clamp(14px,1.7vw,26px)}
+.v32-home .v32-detail-eyebrow{font-size:10px;letter-spacing:.22em;color:#888}
+.v32-home .v32-detail-heading h3{font-size:clamp(38px,5vw,72px);font-weight:360;line-height:1.07;letter-spacing:-.05em;margin:11px 0 13px}
+.v32-home .v32-detail-roles{font-size:clamp(12px,1.1vw,16px);color:#c0c0c0;line-height:1.6}
+.v32-home .v32-detail-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(9px,1.1vw,17px);align-items:start}
+.v32-home .v32-detail-photo{display:block;margin:0!important;min-width:0;line-height:0;opacity:1;transform:none;filter:none}
+.v32-home .v32-detail-photo--lead{grid-column:span 2}
+.v32-home .v32-detail-photo img{display:block;width:100%;height:auto;object-fit:contain;border:0;max-width:100%;background:#111;user-select:none}
+.v32-home .v32-work-detail.v32-changing .v32-detail-heading,.v32-home .v32-work-detail.v32-changing .v32-detail-gallery{animation:v32DetailAppear .68s cubic-bezier(.16,.9,.25,1) both}
+.v32-home .v32-work-detail.v32-changing .v32-detail-gallery{animation-delay:.07s}
+.v32-home .v32-detail-photo:nth-child(n+2){animation:v32PhotoIn .66s cubic-bezier(.16,.9,.25,1) both;animation-delay:calc((var(--photo-index,1) - 1)*.055s)}
+@keyframes v32DetailAppear{from{opacity:.15;transform:translateY(18px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@keyframes v32PhotoIn{from{opacity:.2;transform:translateY(16px)}to{opacity:1;transform:none}}
+/* Scroll + pointer responsive background. The content and logo do not scale. */
+.v32-home .v16-feature-hero{background-image:none!important;background-attachment:scroll!important;position:relative!important;isolation:isolate!important;overflow:hidden!important}
+.v32-home .v16-feature-hero::before{content:""!important;position:absolute!important;inset:-3.2%!important;z-index:0!important;opacity:1!important;pointer-events:none!important;background-attachment:scroll!important;background-repeat:no-repeat!important;background-position:center center!important;background-size:cover!important;transform-origin:center center!important;transform:translate3d(var(--v32-pan-x,0px),var(--v32-pan-y,0px),0) scale(var(--v32-scale,1.14))!important;filter:blur(0px) brightness(.92)!important;transition:filter 1.25s cubic-bezier(.2,.8,.2,1)!important;will-change:transform}
+.v32-home #film-quack .v16-feature-hero::before{background-image:url('home-quack.webp')!important}
+.v32-home #film-thomas .v16-feature-hero::before{background-image:url('home-bts.webp')!important;filter:grayscale(1) brightness(.53) contrast(1.12)!important}
+.v32-home #film-reincarnate .v16-feature-hero::before{background-image:url('rebirth-hero.webp')!important;filter:brightness(.79) saturate(.9)!important}
+.v32-home .v16-feature-hero .v16-hero-scrim{z-index:1!important}
+.v32-home .v16-feature-hero .v18-hero-stack{position:absolute!important;z-index:7!important}
+.v32-home .v16-feature-hero>img:first-child{opacity:0!important;pointer-events:none!important}
+/* At narrower sizes, allow the selector to wrap above the detail; avoid nested scroll. */
+@media(max-width:980px){.v32-home .v32-work-browser{grid-template-columns:minmax(215px,33%) minmax(0,1fr);gap:24px}.v32-home .v16-work-card,.v32-home .v16-work-card:nth-child(n){grid-template-columns:84px minmax(0,1fr)!important;gap:11px!important}.v32-home .v16-card-title b{font-size:16px!important}}
+@media(max-width:720px){.v32-home .v32-work-browser{display:flex;flex-direction:column;gap:26px}.v32-home .v16-more-grid{width:100%!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}.v32-home .v32-list-caption{grid-column:1/-1;margin-bottom:4px}.v32-home .v16-work-card,.v32-home .v16-work-card:nth-child(n){display:flex!important;flex-direction:column!important;align-items:stretch!important;min-height:0!important;gap:8px!important;padding:7px!important;border:1px solid #ffffff17!important;background:transparent!important}.v32-home .v16-work-card.v32-is-active{padding-left:7px!important;border-color:#ffffff7a!important}.v32-home .v16-work-card:hover{padding-left:7px!important}.v32-home .v16-card-media{aspect-ratio:16/10!important}.v32-home .v16-card-title{gap:5px!important;min-height:50px}.v32-home .v16-card-title b{font-size:15px!important}.v32-home .v16-work-card .role-pill{font-size:9px!important;padding:2px 4px!important}.v32-home .v32-work-detail{position:relative;top:auto;max-height:none;overflow:visible;width:100%;padding:14px 0 0}.v32-home .v32-detail-heading h3{font-size:43px}.v32-home .v32-detail-gallery{gap:9px}}
+@media(max-width:390px){.v32-home .v16-card-title b{font-size:14px!important}.v32-home .v16-work-card .role-pill{font-size:8px!important}}
+@media(prefers-reduced-motion:reduce){.v32-home .v32-work-detail.v32-changing .v32-detail-heading,.v32-home .v32-work-detail.v32-changing .v32-detail-gallery,.v32-home .v32-detail-photo:nth-child(n+2){animation:none!important}.v32-home .v16-feature-hero::before{transform:none!important;will-change:auto!important}}

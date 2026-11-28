@@ -1,0 +1,33 @@
+/* V64: scoped homepage refinements */
+/* Hover action belongs solely to the actual CTA, not the whole hero link. */
+.v44-home #works .v16-feature-hero:is(:hover,:focus-visible) .v18-hero-cta .cta-arrow{transform:rotate(0deg)!important}
+.v44-home #works .v16-feature-hero .v18-hero-cta:is(:hover,:focus-within) .cta-arrow{transform:rotate(45deg)!important}
+.v44-home #works .v18-hero-cta{position:relative;z-index:2;cursor:pointer}
+/* Three fixed feature wallpapers have identical scale/crop/position. */
+.v44-home #works .v16-feature-hero{min-height:0}
+.v44-home #works .v16-feature-hero .v18-strip-track img{object-fit:contain}
+/* All three still strips same height and with uninterrupted reverse motion. */
+.v44-home #works .v18-strip{height:clamp(145px,21vw,270px)!important;overflow:hidden}
+.v44-home #works .v18-strip-track{height:100%!important;scroll-behavior:auto!important;overscroll-behavior-inline:contain}
+.v44-home #works .v18-strip-slide{height:100%!important;width:auto!important;max-height:100%!important;object-fit:contain!important;flex:0 0 auto!important}
+/* Featured film images keep original content; subtle scale for easier reading. */
+.v44-home #works .v16-feature-hero .v18-hero-stack{isolation:isolate}
+/* Project image gallery: identical small vertical and horizontal gutters, no clipping. */
+.v44-home #more .v63-work-set .v63-image-grid.v64-gallery-grid{gap:var(--v64-gap,6px)!important;justify-content:center!important}
+.v44-home #more .v63-work-set .v63-image-grid.v64-gallery-grid .v63-gallery-row{gap:var(--v64-gap,6px)!important}
+.v44-home #more .v63-work-set .v63-image-grid.v64-gallery-grid .v64-hero-row{width:100%!important;max-height:none!important}
+.v44-home #more .v63-work-set .v63-image-grid.v64-gallery-grid .v64-hero-row>figure{max-width:100%!important}
+/* Catalogue: equal row height regardless of title length, while retaining film/ad/doc columns. */
+@media(min-width:1051px){.v44-home #more #v30-directory .v30-directory-item{height:55px!important;min-height:55px!important;max-height:55px!important;overflow:hidden!important}}
+.v44-home #more #v30-directory .v30-directory-grid{grid-auto-rows:55px!important}
+.v44-home #more #v30-directory .v30-directory-item{box-sizing:border-box!important;align-items:center!important}
+.v44-home #more #v30-directory .v30-directory-info h4{line-height:1.25!important;max-height:2.5em;overflow:hidden}
+@media(max-width:720px){.v44-home #more #v30-directory .v30-directory-grid{grid-auto-rows:52px!important}.v44-home #more #v30-directory .v30-directory-item{height:52px!important;min-height:52px!important;max-height:52px!important}}
+/* Awards count uses a new elegant editorial serif, confetti without framing the certificates. */
+.v44-home #awards{position:relative!important;overflow:hidden!important}
+.v44-home #awards .v16-award-total strong{font-family:Didot,'Bodoni 72',Georgia,serif!important;font-variant-numeric:lining-nums tabular-nums!important;letter-spacing:.038em!important}
+.v44-home #awards .v64-awards-confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:5}
+.v44-home #awards .v64-paper{position:absolute;left:50%;top:32%;opacity:0;width:var(--w,8px);height:var(--h,11px);border-radius:1px;background:var(--c);transform:translate(-50%,-50%);will-change:transform,opacity}
+.v44-home #awards.v64-celebrate .v64-paper{animation:v64Burst var(--dur,1.9s) cubic-bezier(.13,.58,.28,1) var(--delay,0ms) both}
+@keyframes v64Burst{0%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(0)}10%{opacity:1}70%{opacity:.9}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--rot))}}
+@media(prefers-reduced-motion:reduce){.v44-home #awards .v64-paper{display:none}}

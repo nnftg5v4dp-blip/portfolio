@@ -1,0 +1,24 @@
+/* V72: ratio-based contact sheet; no frames or letterbox fills. */
+.v44-home #works .v70-collage .v72-collage-grid{display:flex!important;flex-direction:column!important;gap:8px!important;width:100%;max-width:1120px;margin:auto;background:transparent!important;padding:0;}
+.v44-home #works .v70-collage .v72-collage-row{display:flex;gap:8px;align-items:stretch;width:100%;min-width:0;}
+.v44-home #works .v70-collage .v72-row-0{justify-content:center;margin:0 0 12px;}
+.v44-home #works .v70-collage .v72-collage-tile{position:relative;flex:var(--ratio) 1 0%;aspect-ratio:var(--ratio);margin:0!important;padding:0!important;min-width:0;overflow:hidden;display:block!important;background:none!important;border:none!important;box-shadow:none!important;}
+.v44-home #works .v70-collage .v72-row-0 .v72-collage-tile{flex:0 1 52%;max-width:490px;}
+.v44-home #works .v70-collage .v72-collage-tile img{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:contain!important;display:block!important;max-width:none!important;max-height:none!important;transition:opacity .42s ease,filter .42s ease,transform .55s cubic-bezier(.2,.8,.2,1)!important;}
+.v44-home #works .v70-collage .v72-collage-tile img.v72-new{opacity:0;filter:blur(4px)}
+.v44-home #works .v70-collage .v72-collage-tile img.v72-out{opacity:0;filter:blur(4px)}
+.v44-home #works .v70-collage .v72-collage-tile:hover img{transform:scale(1.045);filter:brightness(1.12)}
+@media(max-width:680px){.v44-home #works .v70-collage .v72-collage-grid,.v44-home #works .v70-collage .v72-collage-row{gap:4px!important}.v44-home #works .v70-collage .v72-row-0 .v72-collage-tile{flex-basis:76%}}
+/* Keep the old grid geometry, animate each figure independently, rather than fading a whole set. */
+.v44-home #more #v32-detail-gallery .v46-gallery-set.v63-work-set{opacity:1!important;filter:none!important;transform:none!important;visibility:hidden!important;transition:visibility 0s linear .80s!important;}
+.v44-home #more #v32-detail-gallery .v46-gallery-set.v63-work-set.v46-active{opacity:1!important;filter:none!important;visibility:visible!important;transition:visibility 0s linear 0s!important;}
+.v44-home #more #v32-detail-gallery .v63-work-set .v63-gallery-row>.v32-detail-photo{opacity:0!important;visibility:visible!important;filter:blur(7px)!important;transform:translateY(-5px) scale(.985)!important;transition:opacity .28s cubic-bezier(.25,.65,.3,1),filter .32s ease,transform .35s cubic-bezier(.25,.7,.3,1)!important;transition-delay:calc(var(--v68-delay,0ms) * .55)!important;}
+.v44-home #more #v32-detail-gallery .v63-work-set.v46-active .v63-gallery-row>.v32-detail-photo{opacity:1!important;visibility:visible!important;filter:blur(0)!important;transform:translateY(0) scale(1)!important;transition:opacity .48s cubic-bezier(.18,.75,.22,1),filter .48s ease,transform .48s cubic-bezier(.18,.75,.22,1)!important;transition-delay:calc(95ms + var(--v68-delay,0ms) * .60)!important;}
+/* Section heading precedes the independent danmaku field. */
+.v44-home #awards.v69-danmaku{margin-top:clamp(95px,15svh,180px)!important;}
+.v44-home #awards.v69-danmaku .v69-award-field{opacity:var(--v72-bullet-opacity,0)!important;transition:opacity .18s linear!important;}
+.v44-home #awards #awards-heading::before,.v44-home #awards #awards-heading::after{content:none!important;display:none!important;}
+.v44-home #awards .v16-award-total strong sup{font-weight:800!important;-webkit-text-stroke:.45px currentColor;}
+.v44-home #contact .v27-footer-intro.v72-await h2{opacity:0;transform:translateY(24px);filter:blur(5px);transition:opacity .8s ease,transform 1s cubic-bezier(.19,.8,.2,1),filter .8s ease;}
+.v44-home #contact .v27-footer-intro.v72-show h2{opacity:1;transform:none;filter:none;}
+@media(prefers-reduced-motion:reduce){.v44-home #more #v32-detail-gallery .v63-work-set .v32-detail-photo{transition:none!important;filter:none!important;transform:none!important}.v44-home #contact .v27-footer-intro.v72-await h2{opacity:1;transform:none;filter:none}.v44-home #awards.v69-danmaku .v69-award-field{transition:none!important}}

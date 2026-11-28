@@ -1,0 +1,6 @@
+.q43 #story .story-contents h2,.q43 #story .story-contents h2.v61-title{animation:none!important;transition:none!important;opacity:1!important;visibility:visible!important;filter:none!important;transform:none!important;translate:none!important;clip-path:none!important;letter-spacing:normal!important}
+.q43 #statement[data-v62-video=true].statement .v29-quote{transition:opacity .65s cubic-bezier(.22,.75,.25,1),filter .65s cubic-bezier(.22,.75,.25,1)!important}
+/* Do not show independent moving DOM page faces when a complete rasterised spread is ready. */
+.q43 .q42-book-scene .v71-book-canvas{display:none;position:absolute;inset:0;width:100%;height:100%;z-index:8;pointer-events:none;background:#e9dfd2;}
+@media(min-width:721px){.q43 .q42-book-scene.v71-canvas-ready .v71-book-canvas{display:block!important}.q43 .q42-book-scene.v71-canvas-ready :is(.q42-book-pairs,.q42-book-flip,.q42-book-crease){visibility:hidden!important;display:none!important;animation:none!important;transition:none!important}}
+.q43 .q42-book-scene{transition:none!important;backface-visibility:visible!important;-webkit-backface-visibility:visible!important}

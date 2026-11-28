@@ -1,0 +1,85 @@
+/* V53 — selective fixes to the V52 homepage, no redesign of other pages */
+/* Hero: photo bleeds into the black left field rather than starting at an edge. */
+.v44-home .splash{background:#080909!important;isolation:isolate!important}
+.v44-home .splash .splash-art{
+  inset:-2px!important; transform:none!important;
+  background-size:cover!important;background-position:64% 50%!important;
+  opacity:.94!important;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,transparent 12%,rgba(0,0,0,.12) 30%,rgba(0,0,0,.7) 52%,#000 76%)!important;
+  mask-image:linear-gradient(90deg,transparent 0%,transparent 12%,rgba(0,0,0,.12) 30%,rgba(0,0,0,.7) 52%,#000 76%)!important;
+}
+.v44-home .splash .splash-art::after{
+  background:linear-gradient(to top,#080909 0%,rgba(8,9,9,.55) 9%,transparent 34%)!important;
+}
+@media(max-width:767px){
+ .v44-home .splash .splash-art{
+   inset:0!important;opacity:.38!important;background-position:65% center!important;
+   -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 20%,#000 88%)!important;
+   mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 20%,#000 88%)!important;
+ }
+}
+/* Photo strips: one stable scroll engine, native horizontal touch preserved. */
+.v44-home #works .v18-strip-track{
+ scroll-behavior:auto!important;scroll-snap-type:none!important;
+ overflow-anchor:none!important;scroll-padding:0!important;
+}
+.v44-home #works .v18-strip-slide,
+.v44-home #works .v18-strip-track>img{
+ scroll-snap-align:none!important;overflow-anchor:none!important;
+}
+/* Move the actual accessible heading inside the scroll-pinned interaction. */
+.v44-home #more .v52-more-stage .v32-work-browser{
+ grid-template-rows:auto 1fr!important;
+ row-gap:clamp(15px,2.4vh,25px)!important;
+}
+.v44-home #more .v52-more-stage .v16-more-heading{
+ grid-column:1/-1!important;grid-row:1!important;
+ display:block!important;width:100%!important;
+ padding:0!important;margin:0!important;align-self:end!important;
+ border:0!important;opacity:1!important;
+ transform:none!important;filter:none!important;
+}
+.v44-home #more .v52-more-stage .v16-more-heading h2{
+ font-size:clamp(30px,4vw,56px)!important;line-height:1.05!important;
+ letter-spacing:-.065em!important;font-weight:400!important;
+ color:#f4f2ed!important;text-shadow:0 0 22px rgba(255,255,255,.07)!important;
+}
+.v44-home #more .v52-more-stage .v16-more-grid{
+ grid-column:1!important;grid-row:2!important;
+ --v53-list-offset:0px;
+ padding-top:80px!important;
+ transform:translate3d(0,var(--v53-list-offset),0)!important;
+ transition:transform .13s linear!important;
+ will-change:transform!important;
+}
+.v44-home #more .v52-more-stage .v32-work-detail{
+ grid-column:2!important;grid-row:2!important;
+}
+/* No large film-name heading on the right — photography only. */
+.v44-home #more .v52-more-stage .v32-detail-head{display:none!important;height:0!important;margin:0!important;padding:0!important}
+.v44-home #more .v52-more-stage .v32-work-detail{padding:0!important}
+/* V38 inserted slash pseudo-elements between the tags; the pills stand alone. */
+.v44-home #more .v16-work-card .role-pill::before,
+.v44-home #more .v16-work-card .role-pill::after{
+ content:none!important;display:none!important;
+}
+.v44-home #more .v16-work-card .role-badges{column-gap:5px!important;row-gap:5px!important}
+/* The selected title remains readable while the whole list glides slowly. */
+.v44-home #more .v16-work-card .v16-card-title b{
+ transition:transform .85s cubic-bezier(.2,.76,.25,1),color .7s ease,opacity .7s ease,text-shadow .7s ease!important;
+}
+@media(max-width:720px){
+ .v44-home #more .v52-more-stage .v32-work-browser{
+   gap:8px!important;
+ }
+ .v44-home #more .v52-more-stage .v16-more-heading{
+   order:0!important;margin:0 0 5px!important;
+ }
+ .v44-home #more .v52-more-stage .v16-more-heading h2{font-size:clamp(27px,7.7vw,36px)!important}
+ .v44-home #more .v52-more-stage .v32-work-detail{order:1!important}
+ .v44-home #more .v52-more-stage .v16-more-grid{order:2!important;padding-top:52px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .v44-home #more .v52-more-stage .v16-more-grid{transition:none!important;will-change:auto!important}
+ .v44-home #more .v16-work-card .v16-card-title b{transition:none!important}
+}

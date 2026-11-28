@@ -1,0 +1,43 @@
+/* V41 — adjust only requested details. */
+/* Downward logo shift; preserve untouched logo image aspect and all other hero imagery. */
+.q41 .quack-poster-lockup>.film-logo{top:clamp(82px,10.5vh,133px)!important;}
+/* One line of calm, equal-scale film facts. */
+.q41 .film-role-under-logo{font-size:clamp(14px,1.28vw,19px)!important;letter-spacing:.07em!important;word-spacing:0!important;line-height:1.2!important;}
+.q41 .film-meta{display:flex!important;flex-wrap:nowrap!important;gap:clamp(8px,1.25vw,19px)!important;align-items:center!important;justify-content:center!important;
+ width:max-content!important;max-width:100%!important;margin:10px auto 0!important;padding:0!important;font-size:clamp(11px,.95vw,14px)!important;line-height:1.35!important;letter-spacing:0!important;}
+.q41 .film-meta>span,.q41 .film-meta :is(.meta-year,.meta-runtime,.meta-type,.meta-spec){font-size:inherit!important;font-weight:420!important;letter-spacing:inherit!important;line-height:inherit!important;white-space:nowrap!important;flex:0 0 auto!important;}
+/* Replace underlined chapter nav with centred segmented capsule items. */
+.q41 .q38-book-chapters{display:flex!important;justify-content:center!important;align-items:center!important;gap:9px!important;width:min(1010px,94vw)!important;margin:2px auto 12px!important;}
+.q41 .q38-book-chapter,.q41 .q38-book-chapter.is-active{position:relative!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ margin:0!important;padding:9px 19px!important;min-height:35px!important;line-height:1!important;border-radius:999px!important;
+ border:1px solid rgba(239,226,214,.33)!important;border-bottom:1px solid rgba(239,226,214,.33)!important;
+ background:rgba(7,5,5,.18)!important;color:#ded1cb!important;font-size:clamp(12px,1.1vw,16px)!important;
+ font-weight:410!important;letter-spacing:0!important;transform:none!important;box-shadow:none!important;
+ transition:background-color .32s ease,border-color .32s ease,color .32s ease!important;}
+.q41 .q38-book-chapter::after,.q41 .q38-book-chapter::before{content:none!important;display:none!important}
+.q41 .q38-book-chapter.is-active{background:#eee6df!important;border-color:#eee6df!important;color:#241715!important}
+.q41 .q38-book-chapter:hover{background:rgba(255,255,255,.13)!important;border-color:rgba(255,255,255,.66)!important}
+/* Softer, thinner paper stack; replace thick plastic shelf below the book. */
+.q41 .q38-book-spread{box-shadow:0 2px 0 #dfd3c5,0 5px 0 #b5a695,0 9px 15px rgba(0,0,0,.18),0 28px 65px rgba(0,0,0,.29)!important;}
+.q41 .q38-book-spread::after{bottom:-5px!important;height:5px!important;left:1%!important;right:1%!important;box-shadow:0 2px 3px rgba(0,0,0,.13)!important;
+ background:repeating-linear-gradient(to bottom,#eee8dd 0px,#eee8dd 1px,#b8aa9b 2px)!important;}
+.q41 .q38-book-object .q38-book-cover{box-shadow:2px 2px 0 #e1d8cb,4px 4px 0 #bcae9c,6px 7px 0 #8f8070,0 24px 55px rgba(0,0,0,.3)!important;}
+/* Story and credits as single coherent sections rising, without flashing. */
+.q41 .v39-story-card.v41-card-reveal,.q41 .credits .v41-crew-title.v41-card-reveal,.q41 .credits .v41-crew-panel.v41-card-reveal{opacity:0!important;filter:blur(8px)!important;transform:translateY(54px) scale(.986)!important;transition:opacity 1s cubic-bezier(.2,.75,.2,1),filter 1s ease,transform 1.1s cubic-bezier(.16,.82,.18,1)!important;animation:none!important;}
+.q41 .v39-story-card.v41-card-reveal.v41-visible,.q41 .credits .v41-crew-title.v41-card-reveal.v41-visible,.q41 .credits .v41-crew-panel.v41-card-reveal.v41-visible{opacity:1!important;filter:none!important;transform:translateY(0) scale(1)!important;}
+.q41 .credits{padding-block:clamp(75px,9vw,128px) clamp(100px,11vw,170px)!important;}
+.q41 .credits .section-head h2{font-size:clamp(35px,4.6vw,65px)!important}
+.q41 .credits .credit-column h3{font-size:clamp(25px,3vw,39px)!important}
+.q41 .credits .c-item dt,.q41 .credits .c-item dd{font-size:clamp(11px,.87vw,14px)!important;line-height:1.55!important;}
+.q41 .credits .c-list{row-gap:7px!important;column-gap:clamp(9px,1.7vw,24px)!important;}
+@media(max-width:760px){
+ .q41 .quack-poster-lockup>.film-logo{top:clamp(58px,8.2vh,99px)!important}
+ .q41 .film-role-under-logo{font-size:clamp(12px,3.6vw,15px)!important}
+ .q41 .film-meta{gap:clamp(3px,1.1vw,6px)!important;font-size:clamp(8px,2.35vw,10px)!important;flex-wrap:nowrap!important;max-width:calc(100vw - 17px)!important}
+ .q41 .q38-book-chapters{gap:7px!important;margin-bottom:9px!important}
+ .q41 .q38-book-chapter{padding:8px 11px!important;font-size:12px!important}
+ .q41 .credits .c-list{row-gap:10px!important}
+ .q41 .credits .c-item dt,.q41 .credits .c-item dd{font-size:12px!important}
+}
+@media(max-width:385px){.q41 .film-meta{font-size:8px!important;gap:3px!important}}
+@media(prefers-reduced-motion:reduce){.q41 .v41-card-reveal{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}}

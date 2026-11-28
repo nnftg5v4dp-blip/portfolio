@@ -1,0 +1,56 @@
+/* V48 — real viewport-fixed photos, not scrolling child images. */
+.v44-home #works{position:relative!important;z-index:2!important;background:transparent!important;isolation:auto!important}
+.v44-home #works .v16-feature{background:transparent!important;isolation:auto!important;position:relative!important;z-index:2!important}
+.v44-home #works :is(#film-quack,#film-thomas,#film-reincarnate) .v16-feature-hero{
+ background:transparent!important;position:relative!important;overflow:hidden!important;isolation:isolate!important;
+}
+.v44-home #works :is(#film-quack,#film-thomas,#film-reincarnate) .v16-feature-hero > img:first-child{
+ visibility:hidden!important;opacity:0!important;pointer-events:none!important;
+}
+.v44-home #works :is(#film-quack,#film-thomas,#film-reincarnate) .v18-hero-stack{
+ z-index:12!important;opacity:1!important;visibility:visible!important;
+}
+.v48-fixed-cover{
+ position:fixed;inset:0;width:100%;height:100vh;height:100dvh;z-index:0;
+ pointer-events:none;overflow:hidden;visibility:hidden;
+ background-repeat:no-repeat;background-position:50% 50%;background-size:cover;
+ /* The imagery stays stationary; only its clipping window follows its section. */
+ transform:translateZ(0);-webkit-transform:translateZ(0);
+ backface-visibility:hidden;-webkit-backface-visibility:hidden;
+}
+.v48-fixed-cover.v48-is-visible{visibility:visible}
+#v48-cover-film-quack{filter:brightness(.9)}
+#v48-cover-film-thomas{filter:brightness(.88) saturate(.97)}
+#v48-cover-film-reincarnate{filter:brightness(.77) saturate(.92)}
+/* The first three editorial sections have transparent backgrounds so the
+   viewport-fixed photographs are visible behind their original logo/scrims. */
+.v44-home #works .v16-feature-hero .v16-hero-scrim{z-index:2!important}
+.v44-home #works .v18-hero-stack{z-index:12!important}
+/* Shift the complete introduction, including name, text and both pills. */
+@media(min-width:768px){
+ .v44-home .splash .splash-copy{left:clamp(90px,10.2vw,176px)!important;max-width:min(680px,calc(100vw - 215px))!important}
+}
+@media(max-width:767px){
+ .v44-home .splash .splash-copy{margin-left:clamp(12px,3.5vw,18px)!important;width:calc(100% - 18px)!important;max-width:calc(100% - 18px)!important}
+}
+/* More works: smaller row separation and less abrupt changes of emphasis. */
+.v44-home #more .v16-more-grid{padding-bottom:clamp(130px,25svh,245px)!important}
+.v44-home #more .v16-work-card,.v44-home #more .v16-work-card:nth-child(n){
+ min-height:clamp(160px,30svh,265px)!important;padding:15px 0!important;
+}
+.v44-home #more .v16-work-card .v16-card-title b{
+ transition:transform .7s cubic-bezier(.16,1,.3,1),color .55s ease,opacity .55s ease!important;
+}
+.v44-home #more .v46-gallery-set{
+ transition:opacity .62s ease,transform .7s cubic-bezier(.16,1,.3,1),visibility 0s linear .7s!important;
+}
+.v44-home #more .v46-gallery-set.v46-active{
+ transition:opacity .65s ease,transform .7s cubic-bezier(.16,1,.3,1),visibility 0s!important;
+}
+@media(max-width:720px){
+ .v44-home #more .v16-more-grid{padding-bottom:30svh!important}
+ .v44-home #more .v16-work-card,.v44-home #more .v16-work-card:nth-child(n){
+  min-height:clamp(165px,28svh,250px)!important;padding:12px 0!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){.v48-fixed-cover{transform:none!important}}

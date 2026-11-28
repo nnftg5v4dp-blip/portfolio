@@ -1,0 +1,112 @@
+/* V52 — Homepage integrity repair.
+   Fixed film backdrops must never cover the personal introduction or the
+   subsequent archive/awards/footer. This is deliberately a stacking-context
+   fix, not another animated mask or scroll-time clipping operation. */
+:root{--v52-black:#080909}
+.v44-home .splash{
+  position:relative!important;
+  isolation:isolate!important;
+  z-index:6!important;
+  background:var(--v52-black)!important;
+}
+.v44-home .splash .splash-art{z-index:0!important;pointer-events:none!important}
+.v44-home .splash .splash-copy{
+  position:relative!important;z-index:2!important;
+  visibility:visible!important;opacity:1!important;
+}
+.v44-home .splash .hero-bottom{z-index:3!important}
+.v44-home #works{z-index:2!important}
+.v44-home #more,
+.v44-home #awards,
+.v44-home .footer{
+  position:relative!important;
+  isolation:isolate!important;
+  z-index:5!important;
+  background:var(--v52-black)!important;
+}
+/* Scroll-linked hero surfaces should never intercept header/navigation. */
+.v44-home #works .v48-fixed-cover{pointer-events:none!important}
+/* Paint the first and last pixels of every editorial section opaque, to
+   prevent the previously visible hairline at the still/title transition. */
+.v44-home #works :is(#film-quack,#film-thomas,#film-reincarnate) .v18-strip,
+.v44-home #works :is(#film-quack,#film-thomas,#film-reincarnate) .v28-film-intro{
+  background:var(--v52-black)!important;
+}
+/* Maintain usable links on small phones without making the hero taller
+   through excessive line-breaks or overflowing the screen. */
+@media(max-width:767px){
+ .v44-home .splash{overflow:clip!important}
+ .v44-home .splash .splash-copy{min-width:0!important}
+ .v44-home .splash .hero-contact{width:100%!important;max-width:100%!important}
+ .v44-home .splash .hero-contact a{min-width:0!important;max-width:100%!important}
+ .v44-home .splash .hero-contact .v30-contact-text{overflow-wrap:anywhere}
+}
+/* V52: independent, continuous scroll runway for seven tightly spaced works.
+   Keep the left-hand reading list compact; pin the entire composition and
+   change the active frame by progress through this spacious outer stage. */
+.v44-home #more .v52-more-stage{
+ position:relative!important;
+ height:clamp(2650px,390svh,5000px)!important;
+ overflow:visible!important;
+}
+.v44-home #more .v52-more-stage .v32-work-browser{
+ display:grid!important;
+ grid-template-columns:minmax(0,43fr) minmax(0,57fr)!important;
+ gap:clamp(18px,3vw,54px)!important;
+ align-items:start!important;
+ position:sticky!important;
+ top:clamp(84px,9.5svh,120px)!important;
+ height:auto!important;max-height:none!important;
+ overflow:visible!important;
+}
+.v44-home #more .v52-more-stage .v16-more-grid{
+ display:flex!important;flex-direction:column!important;
+ columns:auto!important;column-gap:0!important;
+ position:relative!important;top:auto!important;
+ padding:0!important;margin:0!important;
+ width:100%!important;max-height:none!important;
+}
+.v44-home #more .v52-more-stage .v16-work-card,
+.v44-home #more .v52-more-stage .v16-work-card:nth-child(n){
+ display:flex!important;align-items:center!important;
+ flex:0 0 auto!important;
+ min-height:clamp(54px,7.2svh,79px)!important;
+ padding:4px 0!important;margin:0!important;
+ width:100%!important;
+}
+.v44-home #more .v52-more-stage .v16-card-title{
+ width:100%!important;min-width:0!important;
+}
+.v44-home #more .v52-more-stage .v32-work-detail,
+.v44-home #more .v52-more-stage .v32-work-detail.v43-panel-visible{
+ position:relative!important;top:auto!important;align-self:start!important;
+ max-height:none!important;height:auto!important;
+}
+@media(max-width:720px){
+ .v44-home #more .v52-more-stage{
+   height:clamp(2800px,390svh,4400px)!important;
+ }
+ .v44-home #more .v52-more-stage .v32-work-browser,
+ .v44-home #more .v52-more-stage .v32-work-browser.v43-panel-open,
+ .v44-home #more .v52-more-stage .v32-work-browser.v43-panel-closed{
+   display:flex!important;flex-direction:column!important;gap:8px!important;
+   position:sticky!important;top:calc(62px + env(safe-area-inset-top,0px))!important;
+   width:100%!important;max-height:none!important;
+ }
+ .v44-home #more .v52-more-stage .v32-work-detail,
+ .v44-home #more .v52-more-stage .v32-work-detail.v43-panel-visible{
+   position:relative!important;top:auto!important;
+   order:0!important;padding:0 0 6px!important;
+ }
+ .v44-home #more .v52-more-stage .v16-more-grid{
+   order:1!important;padding:0!important;margin:0!important;
+ }
+ .v44-home #more .v52-more-stage .v16-work-card,
+ .v44-home #more .v52-more-stage .v16-work-card:nth-child(n){
+   min-height:clamp(52px,7.15svh,67px)!important;
+   padding:4px 0!important;
+ }
+ .v44-home #more .v52-more-stage .v16-work-card .v16-card-title b{
+   font-size:clamp(17px,4.7vw,25px)!important;
+ }
+}

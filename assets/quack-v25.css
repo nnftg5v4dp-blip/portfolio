@@ -1,0 +1,59 @@
+/* V25: Content presentation, richer motion, correct cinematic ratios. */
+/* prevent subpixel slits at the black quotation -> crimson synopsis transition */
+.q25 .statement{position:relative;z-index:1;margin-bottom:-2px;padding-bottom:clamp(115px,13vw,190px);background:linear-gradient(180deg,#000 0%,#000 65%,#070102 79%,#180606 94%,#290b09 100%)!important}
+.q25 .story-section{position:relative;z-index:2;margin-top:-2px;background:linear-gradient(180deg,#290b09 0%,#36100c 14%,transparent 54%)!important}
+.q25 .story-section:before{content:"";pointer-events:none;position:absolute;left:0;right:0;top:-6px;height:12px;background:#290b09;z-index:-1}
+/* Black strokes are limited to in-page images; never the poster hero, site background or continue watching area. */
+.q25 .film-stills .q19-shot,.q25 .production-card,.q25 .bts-frame{border:3px solid #050405!important;box-sizing:border-box}
+.q25 .story-image{border:9px solid #050405!important;box-sizing:border-box}
+.q25 .film-stills .q19-shot{box-shadow:0 8px 28px #08010150;transition:transform .7s cubic-bezier(.18,1,.3,1),box-shadow .5s;overflow:hidden}
+.q25 .film-stills .q19-shot:hover{transform:translateY(-5px);box-shadow:0 20px 43px #0500008a}
+.q25 .film-stills .q19-shot img{transition:transform 900ms cubic-bezier(.2,1,.3,1)}
+.q25 .film-stills .q19-shot:hover img{transform:scale(1.055)}
+.q25 .production-card{border-width:2px!important}
+.q25 .bts-frame img{width:100%;height:100%;object-fit:cover}
+/* 2.35:1 is the conventional landscape aspect ratio intended by the supplied cinema frames. */
+.q25 .film-stills .q19-film-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.25vw,18px)}
+.q25 .film-stills .q19-shot,.q25 .film-stills .q19-shot:nth-child(n){grid-column:auto!important;aspect-ratio:2.35/1!important;width:100%;height:auto;min-height:0}
+.q25 .film-stills .q19-shot img{width:100%;height:100%;display:block;object-fit:cover}
+/* Film-specific festival marks from poster: no invented credits, badges or awards. */
+.q25 .quack-awards{position:relative;padding:clamp(85px,10vw,145px) var(--q-margin) clamp(92px,10vw,160px);background:transparent;isolation:isolate}
+.q25 .quack-awards .section-head{margin:0 0 clamp(40px,6vw,80px)}
+.q25 .quack-awards .section-head h2{font-size:clamp(39px,5vw,74px);line-height:1.1;letter-spacing:-.045em}
+.q25 .quack-awards-content{max-width:1130px;margin:0 auto;text-align:center}
+.q25 .quack-awards-laurels{padding:clamp(23px,4vw,65px);background:linear-gradient(120deg,#120504c9,#230708d4);border:1px solid #0009;box-shadow:0 28px 80px #0901015a}
+.q25 .quack-awards-laurels img{display:block;width:min(100%,860px);height:auto;margin:0 auto;image-rendering:auto;mix-blend-mode:screen}
+.q25 .quack-awards-caption{font-size:clamp(13px,1.12vw,17px);color:#ead5ca;margin:27px 0 0;letter-spacing:.025em}
+/* Continue watching is deliberately the only full black ending, including footer. */
+.q25 .next-films,.q25 .next-films-grid,.q25 .film-footer{background:#050505!important}
+.q25 .next-films{padding-top:clamp(50px,7vw,92px)}
+.q25 .next-home-link{display:inline-flex;align-items:center;margin:0 var(--q-margin) clamp(35px,4vw,58px);color:#f4eee9;border-bottom:1px solid #aaa6;padding-bottom:8px;text-decoration:none;font-size:clamp(16px,1.2vw,20px);transition:opacity .25s,transform .25s}
+.q25 .next-home-link:hover{opacity:.7;transform:translateX(-4px)}
+.q25 .next-film .next-body small{font-size:clamp(13px,1.05vw,17px)!important;line-height:1.45;max-width:30ch;text-wrap:balance}
+/* Typography accent always red and becomes a deeper, denser oxblood as the pointer approaches. */
+.q25 .q24-accent-glyph{opacity:1;filter:brightness(var(--accent-brightness,.76)) saturate(1.1);transition:filter .16s ease;will-change:filter}
+.q25 .q24-accent-glyph>img{filter:none}
+.q25 .q24-mstrong{color:#ad292a!important;transition:color .35s,filter .35s}
+.q25 .q24-quote-mobile:active .q24-mstrong{color:#792022!important}
+/* Additional motion: initialize only when JS observer is ready to avoid blank content. */
+.q25.q25-enhanced .q25-rise:not(.q25-in){opacity:0;transform:translateY(27px);filter:blur(3px)}
+.q25 .q25-rise{transition:opacity .9s cubic-bezier(.18,1,.3,1),transform 1s cubic-bezier(.18,1,.3,1),filter .8s ease}
+.q25 .q25-rise.q25-in{opacity:1;transform:translateY(0);filter:blur(0)}
+.q25 .film-stills .q19-shot:nth-child(2n),.q25 .bts-frame:nth-child(2n){transition-delay:.08s}
+.q25 .film-stills .q19-shot:nth-child(3n){transition-delay:.16s}
+.q25 .quack-awards-laurels{animation:q25Drift 13s ease-in-out infinite alternate}
+@keyframes q25Drift{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+@media(max-width:680px){
+ .q25 .statement{padding-bottom:105px}
+ .q25 .film-stills .q19-film-grid{grid-template-columns:1fr;gap:12px}
+ .q25 .film-stills .q19-shot,.q25 .film-stills .q19-shot:nth-child(n){aspect-ratio:2.35/1!important}
+ .q25 .story-image{border-width:7px!important}
+ .q25 .quack-awards{padding:90px 18px 110px}
+ .q25 .quack-awards-laurels{padding:20px 12px}
+ .q25 .next-home-link{margin-bottom:32px}
+ .q25 .next-film .next-body small{font-size:14px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .q25 .q25-rise,.q25.q25-enhanced .q25-rise:not(.q25-in){opacity:1!important;filter:none!important;transform:none!important;transition:none!important}
+ .q25 .quack-awards-laurels{animation:none!important}
+}

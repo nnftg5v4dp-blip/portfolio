@@ -1,0 +1,79 @@
+/* V33 — Quack corrections. Only these overrides, no multiple competing animated effects. */
+.q33 .quack-poster-lockup{left:50%!important;right:auto!important;bottom:clamp(17px,2.5vh,28px)!important;transform:translateX(-50%)!important;width:min(740px,83vw)!important;max-width:96vw!important;display:flex!important;align-items:center!important;justify-content:end!important}
+.q33 .quack-poster-lockup>.film-logo{display:block!important;width:min(600px,72vw)!important;max-width:100%!important;height:auto!important;max-height:min(61vh,570px)!important;aspect-ratio:auto!important;object-fit:contain!important;transform:none;scale:1;margin:0 auto 2px!important;filter:drop-shadow(0 8px 18px #06010175)}
+.q33 .film-hero-footer{transform:none!important;max-width:100%!important;width:100%!important}
+.q33 .film-hero-details{gap:5px!important}
+.q33 .film-role-under-logo{margin:0!important;font-size:clamp(13px,1.5vw,22px)!important}
+.q33 .film-meta{justify-content:center!important;align-items:center!important;gap:clamp(5px,1.1vw,15px)!important;max-width:95vw!important}
+/* Entirely rebuilt quote — no masks, slices or white background layers. */
+.q33 .statement{background:#020101!important;min-height:100svh!important;overflow:visible!important;padding:clamp(80px,10vh,125px) 20px!important}
+.q33 .v33-quote{display:flex!important;align-items:center!important;justify-content:center!important;width:min(1120px,96vw)!important;max-width:96vw!important;margin:auto!important;transform:none!important;overflow:visible!important;font-family:'Howling EqHi Sans','PingFang SC',sans-serif!important}
+.q33 .v33-zh{display:flex;flex-direction:column;align-items:center;gap:clamp(22px,3vw,48px);width:100%;}
+.q33 .v33-quote-line{display:flex;align-items:baseline;justify-content:center;white-space:nowrap;width:max-content;max-width:100%;line-height:1.1;gap:clamp(0px,.4vw,7px);font-size:clamp(19px,3.1vw,49px);letter-spacing:-.045em;color:#f7f2ee}
+.q33 .v33-second{font-size:clamp(34px,5.9vw,86px)}
+.q33 .v33-quote-piece{display:inline-block;flex:none;white-space:pre;transform-origin:center 70%;opacity:0;filter:blur(9px);transform:translateY(15px) scale(.94);font-weight:320;will-change:auto}
+.q33 .v33-quote.is-visible .v33-quote-piece{animation:v33QuoteSoft .95s cubic-bezier(.2,.68,.2,1) both;animation-delay:calc(.09s + var(--order,0)*.18s)}
+@keyframes v33QuoteSoft{0%{opacity:0;filter:blur(11px);transform:translateY(17px) scale(.92)}100%{opacity:1;filter:blur(0);transform:translateY(0) scale(1)}}
+.q33 .v33-focus{color:#8d4140!important;font-weight:660!important;font-size:1.22em;transition:color .28s cubic-bezier(.2,.7,.3,1),scale .28s cubic-bezier(.2,.7,.3,1),filter .28s ease!important}
+.q33 .v33-focus:hover{color:#b2685f!important;scale:1.055!important;filter:brightness(1.08)!important}
+.q33 .v33-punc{font-weight:230!important;opacity:.8}
+.q33 .v33-en{display:none;flex-direction:column;align-items:center;gap:14px}
+html[lang=en] .q33 .v33-zh{display:none!important}html[lang=en] .q33 .v33-en{display:flex!important}
+html[lang=en] .q33 .v33-quote-line{white-space:normal;line-height:1.2;flex-wrap:wrap}
+/* Stills: ZERO space between adjacent picture frames, black outlines remain. */
+.q33 .film-stills .q19-film-grid{gap:0!important;column-gap:0!important;row-gap:0!important;max-width:1600px!important}
+.q33 .film-stills .q19-shot{border:4px solid #000!important;margin:0!important;padding:0!important;border-radius:0!important;box-shadow:none!important;outline:none!important;transform:none!important;opacity:1}
+.q33 .film-stills .q19-shot:hover{filter:brightness(1.05)!important}
+/* Awards: no enclosing box, stroke, outline, or shadow. Only original laurels. */
+.q33 .quack-awards-laurels{background:none!important;border:0!important;outline:0!important;box-shadow:none!important;padding:0!important}
+.q33 .quack-awards-laurels img{mix-blend-mode:screen;outline:0!important;border:0!important;box-shadow:none!important}
+/* Book is physically centered in a sticky viewport, with a front cover and visible page edges. */
+.q33 .production{overflow:visible!important;contain:none!important;padding:clamp(80px,8vw,120px) 0 0!important}
+.q33 .production .process-head{margin-bottom:0!important;padding-bottom:0!important}
+.q33 .v30-book-walk{position:relative!important;min-height:0!important;height:680vh;overflow:visible!important;isolation:isolate}
+.q33 .v30-book-walk:before{display:none!important}
+.q33 .v30-book-sticky{position:sticky!important;top:0!important;height:100vh!important;height:100dvh!important;min-height:0!important;box-sizing:border-box!important;padding:clamp(48px,6.5vh,75px) clamp(14px,3vw,55px)!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:clamp(13px,2vh,19px)!important;overflow:hidden!important}
+.q33 .v30-book-heading,.q33 .v30-book-footnote,.q33 .v30-book-progress-track{width:min(1120px,98%)!important;flex:none!important}
+.q33 .v30-book-shell{width:min(1120px,100%)!important;height:min(64vh,610px)!important;min-height:290px!important;max-height:610px!important;flex:none!important;border:3px solid #100e0c!important;border-radius:3px!important;overflow:visible!important;position:relative!important;background:#e0d7cb!important;box-shadow:0 12px 0 #c7bbae,0 16px 0 #ac9a88,0 28px 45px #0008,0 55px 100px #0005!important;perspective:2500px!important}
+.q33 .v30-book-left,.q33 .v30-book-right{box-shadow:inset 15px 0 28px #392b1a18,inset -15px 0 25px #392b1a20!important}
+.q33 .v30-book-spine{background:linear-gradient(90deg,transparent,#05040350 43%,#ffffe53f 54%,transparent)!important;z-index:6}
+.q33 .v33-book-cover{position:absolute;right:0;top:0;bottom:0;width:50%;transform-origin:left center;transform:rotateY(0);z-index:7;transform-style:preserve-3d;pointer-events:none;will-change:transform}
+.q33 .v33-cover-face,.q33 .v33-cover-inside{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border:1px solid #5a291e;box-shadow:4px 7px 15px #0008}
+.q33 .v33-cover-face{background:#2e0808;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.q33 .v33-cover-scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.72) brightness(.43)}
+.q33 .v33-cover-over{position:absolute;inset:0;background:linear-gradient(0deg,#270606e8,transparent 80%),linear-gradient(90deg,#150505c9,transparent)}
+.q33 .v33-cover-logo{position:relative;width:85%;height:42%;object-fit:contain;filter:drop-shadow(0 6px 10px #0009)}
+.q33 .v33-cover-title{position:relative;display:flex;flex-direction:column;gap:8px;color:#f6eae3;letter-spacing:.24em;font-size:clamp(17px,2.2vw,31px);margin-top:12px;text-align:center}
+.q33 .v33-cover-title small{font-size:clamp(10px,.84vw,13px);letter-spacing:.18em;color:#e1bbb0}
+.q33 .v33-cover-inside{background:linear-gradient(105deg,#bdb2a4,#e9ddca);transform:rotateY(180deg)}
+.q33 .v30-book-sheet img{background:#f7f2e7!important;object-fit:contain!important}
+/* Backstage: two directions and staggered phases, robust independent animation. */
+.q33 .behind .bts-second{margin-top:clamp(12px,1.65vw,25px)!important}
+.q33 .behind .rail-track{gap:clamp(16px,1.8vw,26px)!important}
+.q33 .behind .bts-frame{border-width:8px!important}
+/* Crew: spacious before and after; never wrap role labels. */
+.q33 .credits{padding-top:clamp(135px,12vw,205px)!important;padding-bottom:clamp(180px,15vw,260px)!important}
+.q33 .credits-grid{max-width:1050px!important;gap:clamp(18px,2.2vw,38px)!important}
+.q33 .credits .c-item dt{white-space:nowrap!important;overflow-wrap:normal!important;word-break:keep-all!important;min-width:0!important}
+.q33 .credits .c-item{grid-template-columns:minmax(87px,.95fr) minmax(0,1.35fr)!important;gap:clamp(5px,.65vw,9px)!important}
+.q33 .credits .c-list{column-gap:clamp(18px,1.5vw,27px)!important}
+@media(max-width:900px){.q33 .credits .c-list{columns:1!important}.q33 .credits .c-item{grid-template-columns:minmax(86px,.85fr) minmax(0,1.6fr)!important}}
+@media(max-width:650px){.q33 .quack-poster-lockup{width:95vw!important;bottom:20px!important}.q33 .quack-poster-lockup>.film-logo{width:min(410px,76vw)!important;max-height:47vh!important}.q33 .v33-quote-line{font-size:clamp(11px,2.55vw,20px)!important}.q33 .v33-second{font-size:clamp(21px,5.2vw,34px)!important}.q33 .v33-zh{gap:25px}.q33 .v30-book-sticky{padding:65px 12px 32px!important}.q33 .v30-book-shell{width:100%!important;height:min(54vh,510px)!important;min-height:280px!important}.q33 .v33-cover-title{font-size:15px}.q33 .v33-cover-logo{width:95%}.q33 .credits{padding-top:115px!important;padding-bottom:170px!important}.q33 .credits .c-item dt{font-size:12px!important;white-space:nowrap!important}.q33 .credits .c-item dd{font-size:12px!important}}
+@media(max-width:540px){.q33 .v33-book-cover{width:100%!important;transform-origin:left center!important}.q33 .v33-cover-face{background:#1a0505}.q33 .v30-book-left{display:flex!important;left:0!important;width:100%!important}.q33 .v30-book-right,.q33 .v30-book-flip,.q33 .v30-book-spine{display:none!important}}
+@media(prefers-reduced-motion:reduce){.q33 .v33-quote-piece{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}.q33 .v33-book-cover{display:none!important}}
+/* Critical: older main{overflow:hidden} created a scrolling ancestor and broke sticky page turns. 'clip' does not. */
+.q33 main{overflow:clip!important}
+/* Credits appear smoothly rather than flashing in. */
+.q33 .credits.v33-credit-ready .c-item{opacity:0;transform:translateY(20px);filter:blur(2px);transition:opacity .76s cubic-bezier(.16,.85,.24,1),transform .82s cubic-bezier(.16,.85,.24,1),filter .78s ease}
+.q33 .credits.v33-credit-ready .c-item.v33-in{opacity:1;transform:translateY(0);filter:blur(0)}
+@media(prefers-reduced-motion:reduce){.q33 .credits.v33-credit-ready .c-item{opacity:1!important;transform:none!important;filter:none!important}}
+/* Refine the mobile quote: preserve readable film-title scale instead of shrinking it to 11px. */
+@media(max-width:650px){
+ .q33 .v33-quote-line{font-size:clamp(18px,4.7vw,24px)!important;gap:0!important}
+ .q33 .v33-second{font-size:clamp(31px,8.2vw,49px)!important}
+ .q33 .v33-zh{gap:clamp(25px,7vw,36px)!important}
+}
+/* Plain endpaper while the hardcover is closed; typescript appears as it opens. */
+.q33 .v30-book-left img{transition:opacity .35s ease}
+.q33 .v30-book-walk:not(.v33-cover-open) .v30-book-left img{opacity:0}
+@media(max-width:650px){.q33 .v33-quote-line{font-size:clamp(23px,6.3vw,30px)!important}.q33 .v33-second{font-size:clamp(40px,11vw,55px)!important}}

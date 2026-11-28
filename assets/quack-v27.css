@@ -1,0 +1,49 @@
+/* Quack v27: focused enhancements; after all previous styles */
+.q27 .statement-lines{width:min(690px,52vw)!important}
+.q27 .q24-quote-art .q24-quote-base{opacity:0!important}
+.q27 .q24-quote-art{overflow:visible;isolation:isolate}
+.q27 .v27-quote-slice{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;clip-path:inset(var(--slice-top) var(--slice-right) var(--slice-bottom) var(--slice-left));opacity:0;transform:translateY(16px) scale(.57);filter:blur(3px)}
+.q27 .statement-lines.is-visible .v27-quote-slice{animation:v27WordRise .76s cubic-bezier(.12,1.42,.2,1) calc(.16s + var(--word-order)*.12s) forwards}
+@keyframes v27WordRise{0%{opacity:0;transform:translateY(18px) scale(.58);filter:blur(8px)}62%{opacity:1;transform:translateY(-2px) scale(1.06);filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1);filter:none}}
+.q27 .q24-accent-glyph{z-index:8;filter:brightness(var(--v27-accent-brightness,.76)) saturate(var(--v27-accent-saturation,.85))!important;transform:scale(var(--v27-accent-scale,1));transform-origin:50% 55%;transition:transform .14s cubic-bezier(.16,1.25,.2,1),filter .14s!important}
+.q27 .q24-accent-glyph img{filter:none!important}
+.q27 .statement-lines:not(.is-visible) .q24-accent-glyph{opacity:0!important}
+.q27 .statement-lines.is-visible .q24-accent-glyph{animation:v27AccentIn .68s cubic-bezier(.13,1.4,.22,1) calc(.5s + var(--letter-delay,0)*.115s) both}
+@keyframes v27AccentIn{0%{opacity:0;scale:.62;filter:blur(5px)}68%{opacity:1;scale:1.08;filter:none}100%{opacity:1;scale:1;filter:none}}
+/* Text enters as a complete rising card. */
+.q27 .story-image,.q27 .story-contents{will-change:auto}
+.q27 .story-section:has(.story-contents.is-visible) .story-image{animation:v27Story 1.1s cubic-bezier(.15,1,.3,1) both}
+.q27 .story-section:has(.story-contents.is-visible) .story-contents{animation:v27Story 1.05s cubic-bezier(.15,1,.3,1) .12s both}
+@keyframes v27Story{from{opacity:.1;transform:translateY(75px) scale(.94);filter:blur(9px)}to{opacity:1;transform:none;filter:none}}
+/* Stills three even columns; preserve 2.35:1 frame without hover translation */
+.q27 .film-stills .q19-film-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:clamp(12px,1.3vw,22px)!important;max-width:1600px;margin-inline:auto}
+.q27 .film-stills .q19-shot{aspect-ratio:2.35/1!important;border:4px solid #030303!important;transform:none!important;transition:filter .38s ease,opacity .55s ease!important;overflow:hidden}
+.q27 .film-stills .q19-shot:hover{transform:none!important;filter:brightness(1.09)}
+.q27 .film-stills .q19-shot img{width:100%;height:100%;object-fit:cover;transform:none!important}
+.q27 .quack-awards-caption{display:none!important}
+/* Production remove choppy CSS centre-focus transitions and layout read/transform feedback; border tight to image */
+.q27 .production-rows{gap:0!important}
+.q27 .production-row{position:relative;isolation:isolate;min-height:164px;margin-bottom:11px}
+.q27 .production-row-label{position:absolute;top:17px;left:0;bottom:17px;z-index:12;pointer-events:none;display:flex;align-items:center;justify-content:flex-start;width:clamp(170px,22vw,310px);padding:0 0 0 var(--q-margin)!important;background:linear-gradient(90deg,#21090df8 0%,#21090de9 35%,#21090d80 76%,transparent 100%);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.q27 .production-row-label h3{font-size:clamp(22px,2.4vw,37px)!important;font-weight:550;line-height:1.1;white-space:nowrap;text-shadow:0 2px 16px #000}
+.q27 .production-row .docs-rail{padding-top:5px!important;padding-bottom:6px!important;overscroll-behavior-x:contain;cursor:grab}
+.q27 .production-row .rail-track{padding-block:9px!important}
+.q27 .production-card,.q27 .production-card:hover{border:4px solid #020202!important;box-shadow:0 8px 21px #0006!important;outline:0!important;transition:none!important;will-change:auto!important}
+.q27 .production-card img{display:block;width:100%;height:100%;object-fit:contain!important;border:0!important;pointer-events:none}
+/* Behind scenes are noninteractive - no grabbing cursor and no hover changes */
+.q27 .behind .bts-rail,.q27 .behind .bts-rail *{cursor:default!important}
+.q27 .behind .bts-frame{pointer-events:none!important;transform:none!important}
+/* Credits: aligned role to right, name to left, no extra vertical holes */
+.q27 .credits-grid>.credit-column>h3{font-size:clamp(25px,2.3vw,36px)!important;font-weight:550!important;border-bottom:0!important;padding-bottom:0!important;margin-bottom:26px!important;position:relative}
+.q27 .credits-grid>.credit-column>h3:after{content:'';display:block;background:#f3d3cb77;height:1px;width:min(180px,50%);margin-top:12px}
+.q27 .credits .c-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px 21px!important;align-items:start}
+.q27 .credits .c-item{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)!important;gap:9px!important;align-items:baseline!important;line-height:1.42!important;min-height:0!important;margin:0!important;padding:0!important}
+.q27 .credits .c-item dt{text-align:right!important;margin:0!important;padding:0!important;font-size:clamp(13px,.96vw,16px)!important;font-weight:400!important}
+.q27 .credits .c-item dd{text-align:left!important;margin:0!important;padding:0!important;font-size:clamp(13px,.96vw,16px)!important;font-weight:600!important}
+.q27 .next-films h2{display:none!important}
+/* Smooth generic entrance to project sections without blank-on-load failure */
+.q27 .section-head h2{transition:letter-spacing .6s ease}
+.q27 .q25-rise:not(.q25-in){opacity:1}
+@media(max-width:900px){.q27 .film-stills .q19-film-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.q27 .credits .c-list{grid-template-columns:1fr!important}.q27 .production-row-label{width:clamp(140px,29vw,240px)}}
+@media(max-width:680px){.q27 .statement-lines{width:100%!important}.q27 .q24-quote-mobile{transform:scale(.9);transform-origin:center}.q27 .q24-quote-mobile .q24-mstrong{color:#9b2729!important}.q27 .q24-quote-mobile .q24-mstrong:active{color:#b12c30!important;transform:scale(1.08)}.q27 .production-row-label{width:130px;padding-left:17px!important}.q27 .production-row-label h3{font-size:19px!important}.q27 .credits .c-item{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)!important}.q27 .credits .c-item dt,.q27 .credits .c-item dd{font-size:14px!important}}
+@media(prefers-reduced-motion:reduce){.q27 .v27-quote-slice{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}.q27 .story-image,.q27 .story-contents{animation:none!important}}

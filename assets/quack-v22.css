@@ -1,0 +1,126 @@
+/* V22 — typographic and structural refinement. Other pages keep their existing design. */
+:root{--smiley:'Smiley Sans Oblique','Smiley Sans','得意黑','PingFang SC','Microsoft YaHei',sans-serif;--deep-wine:#250907;--qpaper:url('quack-paper-deep.webp')}
+html:has(body.q22){background:#070707}
+body.q22{background:var(--deep-wine) var(--qpaper) center top / 1536px 1024px repeat;color:#f3f1ee;font-family:var(--smiley);font-weight:400}
+.q22 main, .q22 main :is(h1,h2,h3,h4,p,span,small,dt,dd,button){font-family:var(--smiley)}
+/* Full-frame image, logo bottom-anchored by the letters' baseline, director layered over it. */
+.q22 .film-hero{background:#070707;min-height:660px;height:100svh}
+.q22 .film-hero-vignette{background:linear-gradient(180deg,#0302020d 0%,#06030302 36%,#00000018 51%,#0000008c 74%,#070707ef 96%,#070707 100%)}
+.q22 .film-logo{top:auto;left:calc(50% - 2.5vw);bottom:clamp(82px,11svh,130px);width:min(48vw,620px);max-height:56svh;transform:translateX(-50%) scale(1);transform-origin:center 80%;animation:logoV22 1700ms cubic-bezier(.16,1,.3,1) both;filter:drop-shadow(0 7px 28px #15020655)}
+@keyframes logoV22{from{opacity:0;transform:translateX(-50%) scale(.85)}to{opacity:1;transform:translateX(-50%) scale(1)}}
+.q22 .film-role-over-logo{position:absolute;z-index:5;left:50%;bottom:clamp(335px,41svh,440px);transform:translateX(-50%);font-size:clamp(14px,1.5vw,20px);letter-spacing:.13em;white-space:nowrap;color:#fff;text-align:center;text-shadow:0 3px 13px #080404b0;font-weight:400;animation:copyArrive 1300ms .25s cubic-bezier(.16,1,.3,1) both}
+.q22 .film-hero-footer{bottom:clamp(17px,2.7svh,36px);left:3vw;right:3vw;text-align:center}
+.q22 .film-hero-details{gap:4px;align-items:center}
+.q22 .film-meta{width:100%;max-width:none;gap:10px 20px;display:flex;align-items:baseline;justify-content:center;letter-spacing:.01em;font-size:clamp(11px,.94vw,15px);line-height:1.4}
+.q22 .film-meta .meta-year{font-size:clamp(22px,2.9vw,41px);letter-spacing:-.025em;color:white;line-height:1}
+.q22 .film-meta .meta-runtime{font-size:clamp(15px,1.5vw,22px);color:#f9eeee}
+.q22 .film-meta .meta-type{font-size:clamp(12px,1.06vw,17px)}
+.q22 .film-meta .meta-spec{font-size:clamp(11px,.95vw,14px);color:#c8bebc}
+.q22 .trailer-launch{margin:6px auto 0}
+/* Exactly black for both the typographic statement and synopsis. */
+.q22 .statement{background:#070707;min-height:79svh;padding:clamp(90px,11vw,164px) 18px clamp(90px,12vw,180px)}
+.q22 .statement-lines{width:min(1160px,100%);margin-inline:auto}
+.q22 .quote-lang{font-family:var(--smiley);font-size:clamp(26px,4.1vw,59px);letter-spacing:-.04em;line-height:1.28;color:#fff;font-weight:400}
+.q22 .quote-row{white-space:nowrap;gap:.075em;align-items:baseline;justify-content:center}
+.q22 .quote-row-top{margin-left:2vw}
+.q22 .quote-row-bottom{margin-left:-1vw}
+.q22 .quote-small{font-size:.86em}.q22 .quote-mid{font-size:.94em}.q22 .quote-big{font-size:1.36em}
+.q22 .quote-row .plain{font-weight:400}
+.q22 .quote-mark{font-family:var(--smiley);font-size:1.3em;line-height:1;opacity:.98;align-self:flex-start;transform:translateY(.05em)}
+.q22 .quote-close{margin-left:.16em;font-size:1.18em;align-self:flex-end;transform:translateY(-.14em)}
+.q22 .quote-dot{font-size:1.35em}
+.q22 .quote-row .emphasis{font-size:1.55em;color:#eb5550;font-weight:400;letter-spacing:-.075em}
+.q22 .quote-row .emphasis .character{min-width:.90em;color:#ef5754;font-weight:400;transition:color .22s,-webkit-text-stroke-width .18s; -webkit-text-stroke:var(--char-stroke,0px) currentColor;paint-order:stroke fill;transform:scale(var(--char-scale,1));font-synthesis:weight}
+.q22 .quote-row .emphasis .character:hover{color:#d9443f}
+.q22 .quote-row .emphasis .character.space{min-width:.26em}
+/* English stays a clean single-font statement, never changed to the film's body font. */
+.q22 .quote-en{font-size:clamp(24px,3.3vw,50px)}
+.q22 .quote-en .quote-row{white-space:normal}
+.q22 .quote-en .emphasis{font-size:1.3em}
+.q22 .story-section{background:#070707;min-height:80svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:clamp(36px,4vw,72px);gap:0;align-items:stretch}
+.q22 .story-image{border:clamp(8px,1vw,16px) solid #000;box-shadow:0 22px 65px #0009;min-height:clamp(400px,60svh,670px);background:#000}
+.q22 .story-contents{background:#000;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(24px,5vw,84px) clamp(27px,5vw,84px)}
+.q22 .story-contents h2{font-size:clamp(42px,4.5vw,70px);font-weight:400;margin-bottom:clamp(20px,3vw,41px)}
+.q22 .story-text{font-family:var(--smiley);font-weight:400;letter-spacing:-.01em;line-height:1.78;font-size:clamp(16px,1.18vw,19px);color:#f0eae6;text-align:left;max-width:610px}
+/* Deep muted paper begins only after the synopsis. */
+.q22 .film-stills,.q22 .production,.q22 .behind,.q22 .credits{background:linear-gradient(0deg,#17040419,#17040419),var(--qpaper) center top / 1536px 1024px repeat}
+.q22 .film-stills{position:relative;padding-top:clamp(105px,10vw,160px)}
+.q22 .film-stills::before{content:'';position:absolute;top:0;left:0;right:0;height:95px;background:linear-gradient(180deg,#070707,transparent);pointer-events:none}
+.q22 .section-head h2{font-weight:400;letter-spacing:-.05em}
+/* Production: three equal full-width carousel rows with subtitles ABOVE the scroller. */
+.q22 .process-head{margin-bottom:42px;max-width:none}
+.q22 .production-rows{gap:31px}
+.q22 .production-row{display:block;min-height:0;gap:0}
+.q22 .production-row-label{display:flex;justify-content:flex-start;align-items:center;min-height:37px;padding:0 var(--q-margin);margin-bottom:10px}
+.q22 .production-row-label h3{font-size:clamp(19px,1.7vw,26px);font-weight:400;letter-spacing:0}
+.q22 .docs-rail{padding:12px var(--q-margin) 16px;overflow-x:auto;overflow-y:hidden}
+.q22 .docs-rail .rail-track{gap:clamp(16px,2vw,30px);padding-top:28px;padding-bottom:28px;align-items:center}
+.q22 .production-row:nth-child(1) .production-card{width:117px;flex:0 0 117px;height:167px}
+.q22 .production-row:nth-child(2) .production-card{width:225px;flex:0 0 225px;height:159px}
+.q22 .production-row:nth-child(3) .production-card{width:255px;flex:0 0 255px;height:145px}
+.q22 .production-card{box-shadow:0 12px 30px #0007;opacity:var(--focus-opacity,.72);transform:scale(var(--focus-scale,.8));transition:opacity .15s,transform .15s linear}
+.q22.js-ready .production-row.is-visible .production-card,.q22.js-ready .production-row:not(.is-visible) .production-card{transform:scale(var(--focus-scale,.8));opacity:var(--focus-opacity,.72)}
+.q22 .production-card img{object-fit:contain;background:transparent}
+/* The behind-the-scenes strip remains active on hover. */
+.q22 .behind{padding-block:clamp(90px,10vw,152px)}
+.q22 .bts-frame{width:clamp(230px,23vw,346px);flex-basis:clamp(230px,23vw,346px);height:clamp(150px,14vw,210px)}
+/* Two EXACTLY equal columns, equal gutters, clear actor and production hierarchy. */
+.q22 .credits{padding:clamp(95px,10vw,150px) var(--q-margin) clamp(105px,11vw,170px)}
+.q22 .credits-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(36px,6vw,100px);align-items:start}
+.q22 .credits-grid>.credit-column{width:100%;min-width:0;max-width:none;grid-column:auto}
+.q22 .credit-column h3{font-size:clamp(23px,2vw,32px);font-weight:400;margin:0 0 25px}
+.q22 .credit-column .credit-subtitle{font-size:clamp(14px,1.25vw,19px);color:#f3eeeb;letter-spacing:.025em;font-weight:400;margin:20px 0 14px}
+.q22 .credits .c-list{columns:1!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px clamp(12px,1.6vw,24px);margin:0 0 32px}
+.q22 .credits .c-list .c-item{margin:0;min-width:0;font-size:clamp(10px,.79vw,12px);line-height:1.58;grid-template-columns:minmax(0,.92fr) minmax(0,1fr);gap:8px;break-inside:avoid}
+.q22 .credits .c-list dt{color:#e2c4bf;min-width:0;white-space:normal}
+.q22 .credits .c-list dd{color:#f9efeb;min-width:0;overflow-wrap:anywhere}
+/* Continue section retains its own font and image-led treatment. */
+.q22 .next-films,.q22 .film-footer{font-family:'PingFang SC','Microsoft YaHei',Arial,sans-serif}
+.q22 .next-films *, .q22 .film-footer *{font-family:inherit}
+@media(max-width:950px){
+ .q22 .film-logo{width:min(60vw,620px);bottom:13svh}
+ .q22 .film-role-over-logo{bottom:42svh}
+ .q22 .credits-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+ .q22 .credits .c-list{grid-template-columns:1fr}
+}
+@media(max-width:680px){
+ body.q22{background-attachment:scroll;background-size:960px 640px}
+ .q22 .film-hero{min-height:max(600px,100svh)}
+ .q22 .film-logo{left:calc(50% - 3.1vw);width:81vw;max-height:45svh;bottom:clamp(117px,18svh,190px)}
+ .q22 .film-role-over-logo{bottom:clamp(320px,46svh,460px);font-size:13px}
+ .q22 .film-hero-footer{bottom:clamp(18px,3svh,33px)}
+ .q22 .film-meta{gap:5px 11px;max-width:345px;margin-inline:auto}
+ .q22 .film-meta .meta-year{font-size:27px}
+ .q22 .film-meta .meta-runtime{font-size:16px}
+ .q22 .film-meta .meta-type{font-size:12px}
+ .q22 .film-meta .meta-spec{flex-basis:100%;font-size:11px}
+ .q22 .statement{min-height:63svh;padding:102px 8px 110px}
+ .q22 .quote-lang{font-size:clamp(18px,4.25vw,32px);line-height:1.52;letter-spacing:-.085em}
+ .q22 .quote-row{gap:0}
+ .q22 .quote-row .emphasis{font-size:1.28em;letter-spacing:-.07em}
+ .q22 .quote-big{font-size:1.16em}
+ .q22 .quote-mark{font-size:1em}
+ .q22 .quote-close{font-size:.94em}
+ .q22 .story-section{display:flex;flex-direction:column;padding:16px 15px 32px;gap:0}
+ .q22 .story-image{height:48svh;min-height:290px;border-width:8px}
+ .q22 .story-contents{padding:42px 23px 50px}
+ .q22 .story-text{font-size:16px;line-height:1.8}
+ .q22 .film-stills,.q22 .production,.q22 .behind,.q22 .credits{background-size:960px 640px}
+ .q22 .process-head{margin:0 21px 27px}
+ .q22 .production-row-label{padding-inline:21px}
+ .q22 .docs-rail{padding:10px 21px 18px}
+ .q22 .docs-rail .rail-track{gap:17px;padding-block:23px}
+ .q22 .production-row:nth-child(1) .production-card{width:97px;flex-basis:97px;height:137px}
+ .q22 .production-row:nth-child(2) .production-card{width:178px;flex-basis:178px;height:126px}
+ .q22 .production-row:nth-child(3) .production-card{width:213px;flex-basis:213px;height:120px}
+ .q22 .credits{padding-inline:18px}
+ .q22 .credits-grid{grid-template-columns:1fr;gap:32px}
+ .q22 .credits .c-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 16px}
+ .q22 .credits .c-list .c-item{display:flex;flex-direction:column;gap:2px;font-size:11px}
+ .q22 .credits .c-list dt{font-size:10px}
+ .q22 .credits .c-list dd{font-size:11px}
+}
+@media(max-width:360px){.q22 .quote-lang{font-size:17px}.q22 .credits .c-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.q22 .film-logo{animation:none;transform:translateX(-50%)}.q22 .film-role-over-logo{animation:none;transform:translateX(-50%)}}
+/* Deliberately retain the preceding version's typography ONLY for this outro. */
+.q22 main .next-films,.q22 main .next-films :is(a,span,small,strong,div,h2,h3),.q22 .film-footer,.q22 .film-footer :is(a,span){font-family:'PingFang SC','Microsoft YaHei',Arial,sans-serif!important}

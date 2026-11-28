@@ -1,0 +1,53 @@
+/* V50 — eliminate the moving seam between fixed photographs and title/strip.
+   No scroll-time clip-path: a single fixed plate renders behind each chapter.
+   All surfaces outside each chapter's hero are explicitly opaque black. */
+:root{--v50-black:#080909}
+.v44-home #works{background:var(--v50-black)!important}
+.v44-home #works .v48-fixed-cover{
+  position:fixed!important;inset:0 auto auto 0!important;
+  width:100vw!important;height:100vh!important;height:100lvh!important;
+  background-position:50% 50%!important;background-size:cover!important;
+  clip-path:none!important;-webkit-clip-path:none!important;
+  transform:none!important;-webkit-transform:none!important;
+  backface-visibility:visible!important;-webkit-backface-visibility:visible!important;
+  will-change:auto!important;
+  pointer-events:none!important;
+}
+/* Keep the original still visible if JS fails to initialize (e.g. file preview). */
+.v44-home:not(.v50-fixed-ready) #works :is(#film-quack,#film-thomas,#film-reincarnate) .v16-feature-hero > img:first-child{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  object-fit:cover!important;transform:none!important;
+}
+.v44-home #works :is(#film-quack,#film-thomas,#film-reincarnate){
+  padding-bottom:0!important;background:transparent!important;
+}
+/* Replace transparent article bottom padding with an actual black-painted tail. */
+.v44-home #works :is(#film-quack,#film-thomas,#film-reincarnate)::after{
+  content:""!important;display:block!important;position:relative!important;
+  height:clamp(84px,10vw,155px)!important;width:100%!important;
+  background:var(--v50-black)!important;pointer-events:none!important;
+}
+/* No transparent margin between the hero's black fade and the first still. */
+.v44-home #works :is(#film-quack,#film-thomas,#film-reincarnate) .v18-strip{
+  margin-top:0!important;
+  padding-top:clamp(16px,2vw,34px)!important;
+  background:var(--v50-black)!important;
+  position:relative!important;
+}
+.v44-home #works :is(#film-quack,#film-thomas,#film-reincarnate) .v28-film-intro{
+  background:var(--v50-black)!important;position:relative!important;
+}
+/* The gradient ends in the same opaque black and has no independently
+   promoted transform that can leave a subpixel seam. */
+.v44-home #works :is(#film-quack,#film-thomas,#film-reincarnate) .v16-feature-hero::after{
+  bottom:0!important;transform:none!important;-webkit-transform:none!important;
+  will-change:auto!important;backface-visibility:visible!important;
+  background:linear-gradient(to bottom,rgba(8,9,9,0) 0%,rgba(8,9,9,.2) 26%,
+    rgba(8,9,9,.79) 58%,#080909 82%,#080909 100%)!important;
+}
+@media(max-width:780px){
+ .v44-home #works :is(#film-quack,#film-thomas,#film-reincarnate)::after{
+   height:85px!important;
+ }
+}

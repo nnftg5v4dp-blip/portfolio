@@ -1,0 +1,4 @@
+/* V33: three film scenes are immovable in position; vertical scrolling alters scale only. */
+.v32-home .v16-feature-hero::before{inset:0!important; transform:scale(var(--v33-bg-scale,1.19))!important; background-position:center center!important; background-attachment:fixed!important; will-change:transform; transition:transform .13s ease-out!important}
+@media(max-width:780px){.v32-home .v16-feature-hero::before{background-attachment:scroll!important}}
+@media(prefers-reduced-motion:reduce){.v32-home .v16-feature-hero::before{transform:scale(1)!important;transition:none!important}}

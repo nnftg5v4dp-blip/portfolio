@@ -1,0 +1,23 @@
+/* V66: center overlay, continuous scroll-dependent paper dimming, stable book. */
+.q43 #statement[data-v62-video=true].statement .v29-quote{position:absolute!important;inset:50% auto auto 50%!important;translate:-50% -50%!important;transform:none!important;width:100%!important;max-width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;text-align:center!important;margin:0!important;padding:0 12px!important;transition:opacity .9s cubic-bezier(.22,.75,.25,1),filter .9s cubic-bezier(.22,.75,.25,1)!important}
+.q43 #statement[data-v62-video=true].v62-video-on.v64-quote-away .v29-quote{opacity:0!important;filter:blur(15px)!important;max-height:none!important;pointer-events:none!important}
+.q43 #statement[data-v62-video=true] .v29-quote .v60-quote-row{justify-content:center!important}
+body.q43{background-size:100% 100%,1536px 1024px!important;background-attachment:fixed,fixed!important;background-repeat:no-repeat,repeat!important;}
+.q43 #story.story-section,.q43 #stills.film-stills,.q43 #quack-awards.quack-awards{background:transparent!important;background-image:none!important;background-color:transparent!important}
+.q43 #stills.film-stills::before{display:none!important;content:none!important}
+.q43 #story::before{opacity:calc(1 - var(--v63-blackout,0));}
+/* Keep both spreads mounted. Explicitly select the visible face, avoiding Safari's backface switch. */
+.q43 .q42-book-scene{isolation:isolate!important;background:#d9cdbb!important;perspective:none!important}
+.q43 .q42-book-pair.is-current.is-turning{background:transparent!important}
+.q43 .q42-book-pair.is-next{visibility:visible!important;z-index:1!important}
+.q43 .q42-book-flip{transform-style:flat!important;backface-visibility:visible!important;will-change:transform!important;overflow:hidden!important;transform-origin:0 50%!important;background:#ded2c0!important}
+.q43 .q42-book-flip .q42-flip-face{transform:none!important;backface-visibility:visible!important;-webkit-backface-visibility:visible!important;visibility:inherit;transition:none!important;mix-blend-mode:normal!important}
+.q43 .q42-book-flip .q42-flip-back{visibility:hidden!important}
+.q43 .q42-book-flip.is-active.v66-back-face .q42-flip-front{visibility:hidden!important}
+.q43 .q42-book-flip.is-active.v66-back-face .q42-flip-back{visibility:visible!important}
+.q43 .q42-book-flip:not(.is-active) .q42-flip-face{visibility:hidden!important}
+.q43 .q42-book-flip::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:3;background:linear-gradient(90deg,#30201438,transparent 32%,#30201412);opacity:var(--v66-page-shade,0)}
+.q43 .q42-book-scene .q38-page-media img{mix-blend-mode:normal!important}
+body.q43>.film-back.v60-back{position:fixed!important;top:max(20px,env(safe-area-inset-top,20px))!important;left:clamp(18px,4.5vw,75px)!important;z-index:100000!important;transform:none!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;transition:opacity .22s ease,visibility .22s ease!important;}
+body.q43>.film-back.v60-back.v66-bottom-visible{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+@media(max-width:720px){body.q43>.film-back.v60-back{left:15px!important;top:max(15px,env(safe-area-inset-top,15px))!important}}

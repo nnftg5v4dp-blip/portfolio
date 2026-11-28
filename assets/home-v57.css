@@ -1,0 +1,145 @@
+/* V57: only user-requested refinements; original sections remain intact. */
+:root{--v57-ink:#080909;--v57-ease:cubic-bezier(.18,.86,.22,1)}
+/* Portrait: a little larger, slightly left and up. Stronger bottom-to-top black fade. */
+.v44-home .splash .splash-art{
+ right:1.5vw!important;top:46%!important;width:min(59vw,850px)!important;height:min(105svh,1010px)!important;
+ transform:translateY(-50%)!important;background-position:50% 45%!important;
+ -webkit-mask-image:linear-gradient(to right, transparent 0%,rgba(0,0,0,.07) 9%,rgba(0,0,0,.64) 34%,#000 69%)!important;
+ mask-image:linear-gradient(to right, transparent 0%,rgba(0,0,0,.07) 9%,rgba(0,0,0,.64) 34%,#000 69%)!important;
+}
+.v44-home .splash .splash-art::after{content:''!important;position:absolute!important;inset:0!important;display:block!important;
+ background:linear-gradient(to top,#080909 1%,rgba(8,9,9,.97) 10%,rgba(8,9,9,.72) 23%,rgba(8,9,9,.17) 49%,transparent 68%)!important;pointer-events:none!important}
+/* Fixed backdrop: photo position is always viewport-fixed, transform ONLY on inner image. */
+.v44-home #works .v57-wallpaper{
+ position:fixed!important;inset:0!important;top:0!important;left:0!important;width:100vw!important;
+ height:100vh!important;height:100dvh!important;z-index:0!important;pointer-events:none!important;
+ visibility:visible!important;opacity:0!important;overflow:hidden!important;clip-path:none!important;
+ background:var(--v57-ink)!important;transition:opacity .34s ease!important;
+ contain:paint!important;backface-visibility:hidden!important;
+}
+.v44-home #works .v57-wallpaper.v57-wallpaper-active{opacity:1!important}
+.v44-home #works .v57-wallpaper img{
+ position:absolute!important;inset:-1px!important;width:calc(100% + 2px)!important;height:calc(100% + 2px)!important;
+ object-fit:cover!important;object-position:center center!important;max-width:none!important;
+ transform:scale(var(--v57-scale,1.015)) translateZ(0)!important;transform-origin:50% 50%!important;
+ backface-visibility:hidden!important;will-change:transform!important;opacity:1!important;visibility:visible!important;
+}
+.v44-home #works #film-thomas .v57-wallpaper img{object-position:52% center!important;filter:brightness(.78) saturate(.87)}
+.v44-home #works #film-quack .v57-wallpaper img{filter:brightness(.9)}
+.v44-home #works #film-reincarnate .v57-wallpaper img{filter:brightness(.77) saturate(.94)}
+.v44-home #works .v16-feature{position:relative!important;isolation:isolate!important;overflow:clip!important;background:var(--v57-ink)!important}
+.v44-home #works .v16-feature-hero{position:relative!important;background:transparent!important;z-index:1!important}
+.v44-home.v57-wallpaper-ready #works .v16-feature-hero>img:first-child{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+.v44-home #works .v16-feature-hero .v18-hero-stack{position:relative;z-index:4!important}
+.v44-home #works .v16-feature-hero .v16-hero-scrim{z-index:2!important}
+.v44-home #works .v18-strip,.v44-home #works .v28-film-intro{position:relative!important;z-index:3!important;background:var(--v57-ink)!important}
+/* More works: substantial title contrast, no rightward jump, refined metadata. */
+.v44-home #more .v16-work-card .v16-card-title b{font-size:clamp(26px,2.75vw,42px)!important;
+ transform-origin:left center!important;transition:transform .86s var(--v57-ease),color .8s ease,text-shadow .85s ease!important;
+ color:rgba(255,255,255,.25)!important}
+.v44-home #more .v16-work-card.v44-current .v16-card-title b{
+ transform:translateX(1px) scale(1.13)!important;color:#fff!important;font-weight:690!important;
+ text-shadow:0 0 10px rgba(255,255,255,.72),0 0 24px rgba(255,255,255,.49),0 0 52px rgba(255,255,255,.22)!important}
+.v44-home #more .v16-work-card .role-badges{gap:4px 7px!important;transform:none!important;opacity:.29!important}
+.v44-home #more .v16-work-card.v44-current .role-badges{transform:none!important;opacity:1!important}
+.v44-home #more .v16-work-card .role-pill{
+ background:transparent!important;border:0!important;border-radius:0!important;
+ border-left:1px solid rgba(226,226,224,.20)!important;
+ color:#b2b4b4!important;padding:2px 0 2px 9px!important;
+ font-size:clamp(9px,.72vw,11px)!important;letter-spacing:.055em!important}
+.v44-home #more .v16-work-card.v44-current .role-pill{
+ background:transparent!important;border-color:rgba(255,255,255,.75)!important;color:#f3f4f3!important;
+ box-shadow:none!important}
+/* Render ALL project images: lead image + individually scrollable filmstrip. */
+.v44-home #more .v46-gallery-set{display:grid!important;grid-template-rows:minmax(0,1fr) auto!important;gap:8px!important;
+ min-height:0!important;overflow:hidden!important;}
+.v44-home #more .v46-gallery-set .v32-detail-photo--lead{grid-row:1!important;grid-column:1!important;
+ display:block!important;height:100%!important;min-height:0!important;overflow:hidden!important}
+.v44-home #more .v46-gallery-set .v57-all-stills{grid-row:2!important;grid-column:1!important;display:flex!important;
+ gap:6px!important;min-width:0!important;max-width:100%!important;width:100%!important;
+ overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x proximity!important;
+ scrollbar-width:thin!important;scrollbar-color:#ffffff45 transparent!important;overscroll-behavior-x:contain!important;
+}
+.v44-home #more .v46-gallery-set .v57-all-stills .v32-detail-photo{
+ display:block!important;flex:0 0 31%!important;width:31%!important;min-width:0!important;
+ grid-column:auto!important;grid-row:auto!important;aspect-ratio:16/9!important;height:auto!important;
+ scroll-snap-align:start!important;opacity:1!important;visibility:visible!important;border:0!important;overflow:hidden!important;
+ animation:none!important;transform:none!important;filter:none!important;
+}
+.v44-home #more .v46-gallery-set .v57-all-stills .v32-detail-photo:nth-child(n+5){display:block!important}
+.v44-home #more .v46-gallery-set .v57-all-stills img{display:block!important;width:100%!important;height:100%!important;
+ object-fit:cover!important;transition:transform .65s ease!important}
+.v44-home #more .v46-gallery-set .v57-all-stills .v32-detail-photo:hover img{transform:scale(1.045)!important}
+/* Use quiet opacity and scale, not costly blur/clip calculations on scroll. */
+.v44-home #more .v46-gallery-set,.v44-home #more .v46-gallery-set.v46-active{will-change:opacity,transform!important;
+ transition:opacity .8s var(--v57-ease), transform .96s var(--v57-ease),visibility 0s!important;}
+.v44-home #more .v46-gallery-set{opacity:0!important;visibility:hidden!important;transform:translate3d(8px,0,0) scale(1.018)!important}
+.v44-home #more .v46-gallery-set.v46-active{opacity:1!important;visibility:visible!important;transform:translate3d(0,0,0) scale(1)!important}
+/* Catalogue cards: consistent heights irrespective of English title length. */
+.v44-home #more .v30-directory{padding-top:clamp(66px,8vw,122px)!important}
+.v44-home #more .v57-directory-heading{margin:0 0 clamp(26px,5vw,54px)!important;text-align:left!important;
+ font-size:clamp(32px,5vw,70px)!important;line-height:1.1!important;font-weight:450!important;letter-spacing:-.065em!important;color:#f5f4f0!important}
+.v44-home #more .v30-directory-grid{align-items:stretch!important;grid-auto-rows:minmax(86px,auto)!important}
+.v44-home #more .v30-directory-item{min-height:86px!important;display:flex!important;align-items:center!important;align-self:stretch!important;
+ padding:16px 4px!important;box-sizing:border-box!important}
+.v44-home #more .v30-directory-info{width:100%!important;min-width:0!important;display:flex!important;flex-direction:column!important;
+ align-items:flex-start!important;justify-content:center!important;gap:8px!important}
+.v44-home #more .v30-directory-info h4{line-height:1.24!important;min-height:0!important;margin:0!important;overflow-wrap:anywhere!important}
+.v44-home #more .v30-directory-info p{line-height:1.4!important;margin:0!important;min-height:0!important}
+/* Awards: centred ceremonial figure, more ambient depth and vertical air. */
+.v44-home #awards{background:radial-gradient(ellipse 65% 50% at 50% 23%,rgba(66,68,72,.25),transparent 80%),
+ radial-gradient(ellipse 43% 60% at 12% 53%,rgba(113,94,80,.13),transparent 75%),
+ radial-gradient(ellipse 49% 65% at 92% 61%,rgba(76,87,94,.12),transparent 76%),#080909!important;
+ padding-top:clamp(140px,14vw,250px)!important;padding-bottom:clamp(130px,14vw,240px)!important;
+ overflow:hidden!important}
+.v44-home #awards .v16-awards-head{width:100%!important;display:flex!important;flex-direction:column!important;
+ gap:clamp(22px,3vw,48px)!important;align-items:center!important;justify-content:center!important;text-align:center!important;
+ margin-bottom:clamp(90px,10vw,170px)!important}
+.v44-home #awards .v16-awards-head>div{width:auto!important;max-width:min(900px,95vw)!important;text-align:center!important}
+.v44-home #awards .v16-awards-head h2{font-size:clamp(48px,7.2vw,104px)!important;text-align:center!important;line-height:1.08!important}
+.v44-home #awards .v16-award-total{display:flex!important;align-items:center!important;justify-content:center!important;
+ flex-direction:column!important;text-align:center!important;gap:12px!important}
+.v44-home #awards .v16-award-total strong{font-size:clamp(132px,19vw,280px)!important;line-height:.94!important;
+ letter-spacing:-.12em!important;text-shadow:0 0 32px rgba(252,252,250,.38),0 0 100px rgba(252,250,241,.23)!important}
+.v44-home #awards .v16-award-total sup{font-size:.36em!important;top:-.45em!important;position:relative!important;letter-spacing:0!important}
+.v44-home #awards .v16-award-total span{max-width:640px!important;line-height:1.65!important;text-align:center!important}
+.v44-home #awards .v56-award-ambient svg{top:12%!important;left:50%!important;right:auto!important;
+ transform:translateX(-50%)!important;width:min(90vw,800px)!important;opacity:.105!important}
+.v44-home #awards .v16-certificate-grid{position:relative!important;z-index:1!important;margin-top:15px!important}
+.v44-home .v27-footer-intro h2{font-size:clamp(38px,5.1vw,73px)!important;letter-spacing:-.075em!important}
+@media(max-width:767px){
+ .v44-home .splash .splash-art{right:-35vw!important;top:45%!important;width:86svh!important;height:101svh!important;
+  max-width:none!important;opacity:.67!important;background-position:50% 42%!important}
+ .v44-home #more .v16-work-card .v16-card-title b{font-size:clamp(19px,5.1vw,27px)!important}
+ .v44-home #more .v16-work-card.v44-current .v16-card-title b{transform:translateX(0) scale(1.08)!important}
+ .v44-home #more .v16-work-card .role-pill{font-size:9px!important;padding:2px 0 2px 5px!important}
+ .v44-home #more .v46-gallery-set .v57-all-stills .v32-detail-photo{flex-basis:41%!important;width:41%!important}
+ .v44-home #more .v30-directory-grid{grid-auto-rows:minmax(80px,auto)!important}
+ .v44-home #more .v30-directory-item{min-height:80px!important;padding:13px 3px!important}
+ .v44-home #awards{padding-top:120px!important;padding-bottom:125px!important}
+ .v44-home #awards .v16-awards-head h2{font-size:clamp(35px,10vw,51px)!important}
+ .v44-home #awards .v16-award-total strong{font-size:clamp(112px,32vw,178px)!important}
+ .v44-home #awards .v56-award-ambient svg{width:115vw!important}
+}
+@media(prefers-reduced-motion:reduce){.v44-home #works .v57-wallpaper img{transform:scale(1.03)!important;will-change:auto!important}
+ .v44-home #more .v46-gallery-set,.v44-home #more .v46-gallery-set.v46-active{transition:none!important}}
+/* V57 QA: the preview is a one-column main picture plus a full-width reel;
+   do not inherit the old three-column mosaic sizing. */
+.v44-home #more .v46-gallery-set,.v44-home #more .v46-gallery-set.v46-active{
+ grid-template-columns:minmax(0,1fr)!important;
+ grid-template-rows:minmax(0,1fr) clamp(70px,8vw,124px)!important;
+ width:100%!important;max-width:100%!important;
+}
+.v44-home #more .v46-gallery-set .v32-detail-photo--lead{
+ position:relative!important;inset:auto!important;width:100%!important;max-width:none!important;
+ grid-column:1!important;grid-row:1!important;aspect-ratio:auto!important;
+}
+.v44-home #more .v46-gallery-set .v57-all-stills{
+ grid-column:1!important;grid-row:2!important;max-width:100%!important;height:100%!important;
+}
+@media(max-width:720px){
+ .v44-home #more .v46-gallery-set,.v44-home #more .v46-gallery-set.v46-active{
+  grid-template-rows:minmax(0,1fr) clamp(47px,13vw,78px)!important;display:grid!important;
+ }
+ .v44-home #more .v46-gallery-set .v32-detail-photo--lead{position:relative!important;inset:auto!important}
+}

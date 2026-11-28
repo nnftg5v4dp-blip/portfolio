@@ -1,0 +1,16 @@
+/* V73 contact sheet uses exactly the width of the film synopsis. */
+.v44-home #works #film-quack .v73-process{padding:clamp(12px,2vw,30px) clamp(28px,5vw,94px) clamp(48px,7vw,100px)!important;min-height:0!important}
+.v44-home #works #film-quack .v73-collage{width:100%;max-width:none;margin:0;display:grid;gap:8px;}
+.v44-home #works #film-quack .v73-row{display:flex;gap:8px;align-items:stretch;min-width:0;width:100%}
+.v44-home #works #film-quack .v73-tile{position:relative;display:block!important;flex:var(--ratio) 1 0%;aspect-ratio:var(--ratio);margin:0!important;padding:0!important;min-width:0;border:0!important;overflow:hidden;background:transparent!important;isolation:isolate;}
+.v44-home #works #film-quack .v73-tile img{position:absolute;inset:0;display:block;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;transition:opacity .72s cubic-bezier(.25,.7,.2,1),transform .86s cubic-bezier(.2,.7,.2,1),filter .72s ease;transform:scale(1);opacity:1;}
+.v44-home #works #film-quack .v73-tile img.v73-incoming{opacity:0;transform:scale(.97);filter:blur(2px);z-index:2;}
+.v44-home #works #film-quack .v73-tile img.v73-incoming.v73-on{opacity:1;transform:scale(1);filter:none;}
+.v44-home #works #film-quack .v73-tile img.v73-outgoing{opacity:0;transform:scale(1.035);filter:blur(2px);}
+.v44-home #works #film-quack .v73-tile:hover img:not(.v73-outgoing){transform:scale(1.035);filter:brightness(1.06)}
+.v44-home #awards .v16-award-total::after,.v44-home #awards.v71-award-impact .v16-award-total::after{content:none!important;display:none!important;animation:none!important;}
+.v44-home #awards.v71-award-impact .v16-award-total strong{animation:v73AwardFinish .68s cubic-bezier(.22,.75,.25,1) both!important;transform-origin:center!important;}
+@keyframes v73AwardFinish{0%{scale:1;text-shadow:0 0 0 #fff0}30%{scale:1.045;text-shadow:0 0 18px #fff5}65%{scale:.995;text-shadow:0 0 8px #fff2}100%{scale:1;text-shadow:0 0 0 #fff0}}
+@media(max-width:900px){.v44-home #works #film-quack .v73-process{padding-inline:22px!important}}
+@media(max-width:680px){.v44-home #works #film-quack .v73-collage,.v44-home #works #film-quack .v73-row{gap:4px}.v44-home #works #film-quack .v73-tile:hover img{transform:none}}
+@media(prefers-reduced-motion:reduce){.v44-home #awards.v71-award-impact .v16-award-total strong{animation:none!important}.v44-home #works #film-quack .v73-tile img{transition:none!important}}

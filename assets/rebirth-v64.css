@@ -1,0 +1,46 @@
+/* V64: Reincarnate cinematic typography, photo motion, restrained three-column credits. */
+.reincarnate-v51 .v51-hero-lockup{animation:none!important;transform:translateX(-50%)!important;translate:none!important}
+.reincarnate-v51 .v51-hero-logo{animation:v64RebirthPop 2.25s cubic-bezier(.14,.78,.25,1) both!important;transform-origin:center!important}
+@keyframes v64RebirthPop{0%{opacity:.08;filter:blur(25px);transform:scale(.24)}48%{opacity:.9;filter:blur(6px)}100%{opacity:1;filter:blur(0);transform:scale(1)}}
+.reincarnate-v51 .detail-intro{padding-top:clamp(85px,11vw,150px)!important;padding-bottom:clamp(80px,10vw,160px)!important}
+.reincarnate-v51 .detail-intro .quote{max-width:100%!important;margin:0 0 clamp(48px,6vw,92px)!important;line-height:1.23!important;font-size:clamp(31px,4.45vw,79px)!important;letter-spacing:-.055em!important;overflow:visible!important}
+.reincarnate-v51 .v64-quote-zh{display:block!important}
+.reincarnate-v51 .v64-quote-line{display:block;white-space:nowrap}
+html[lang=en] .reincarnate-v51 .v64-quote-zh{display:none!important}
+html:not([lang=en]) .reincarnate-v51 .v64-quote-en{display:none!important}
+.reincarnate-v51 .detail-intro .lead-grid{display:block!important;max-width:950px!important;margin:0!important;padding:0!important}
+.reincarnate-v51 .detail-intro .lead-grid>div{max-width:800px!important;margin:0!important}
+.reincarnate-v51 .lead-copy{max-width:800px!important;margin-left:0!important;text-align:left!important}
+.reincarnate-v51 :is(.cinema-sequence,.image-section) .v51-white-frame{
+ border:3px solid rgba(255,255,255,.88)!important;padding:0!important;box-shadow:0 18px 42px #0004!important;
+}
+.reincarnate-v51 :is(.cinema-sequence,.image-section) .v51-white-frame img{
+ transform:translate3d(0,var(--v64-photo-shift,0px),0) scale(1.055)!important;
+ transition:transform .3s linear,filter 1.05s ease!important;will-change:transform;
+}
+.reincarnate-v51 :is(.cinema-sequence,.image-section) .v51-white-frame.v64-photo-enter{
+ opacity:0!important;transform:perspective(1300px) translate3d(0,70px,0) rotateX(5deg) scale(.97)!important;
+ transition:none!important;
+}
+.reincarnate-v51 :is(.cinema-sequence,.image-section) .v51-white-frame.v64-photo-enter.v64-photo-in{
+ opacity:1!important;transform:perspective(1300px) translate3d(0,0,0) rotateX(0deg) scale(1)!important;
+ transition:opacity 1.2s ease,transform 1.6s cubic-bezier(.16,.78,.2,1)!important;
+}
+/* credits: no punctuation separating names, three flowing editorial columns */
+.reincarnate-v51 .v51-credits-groups{max-width:1560px!important;column-count:3!important;column-gap:clamp(24px,3.4vw,64px)!important;display:block!important;margin-top:46px!important}
+.reincarnate-v51 .v51-credit-group{display:block!important;break-inside:avoid!important;page-break-inside:avoid!important;padding:0 0 35px!important;margin:0 0 24px!important;border-top:0!important;border-bottom:0!important;overflow-wrap:anywhere}
+.reincarnate-v51 .v51-credit-group-heading{border-top:1px solid #ffffff3d;padding-top:14px!important;margin-bottom:10px!important}
+.reincarnate-v51 .v51-credit-group-title{font-size:clamp(16px,1.5vw,21px)!important}
+.reincarnate-v51 .v51-credit-row{grid-template-columns:minmax(56px,25%) minmax(0,1fr)!important;column-gap:12px!important;padding:7px 0!important}
+.reincarnate-v51 .v51-credit-name{font-size:clamp(12px,.95vw,14px)!important;line-height:1.9!important;word-spacing:.23em!important}
+.reincarnate-v51 .v51-credit-role{font-size:clamp(11px,.86vw,13px)!important;text-align:right!important;line-height:1.85!important}
+.reincarnate-v51 .v51-next-quack{display:block!important;width:min(80%,440px)!important;font-size:0!important;line-height:0!important}
+.reincarnate-v51 .v64-next-quack-logo{display:block!important;width:100%!important;max-height:180px!important;object-fit:contain!important;filter:drop-shadow(0 10px 21px #000a)}
+@media(max-width:1150px){.reincarnate-v51 .v51-credits-groups{column-count:2!important}}
+@media(max-width:750px){
+ .reincarnate-v51 .v51-credits-groups{column-count:1!important}
+ .reincarnate-v51 .detail-intro .quote{font-size:clamp(25px,6.15vw,46px)!important;line-height:1.5!important}
+ .reincarnate-v51 .v64-quote-line{white-space:normal!important;}
+ .reincarnate-v51 :is(.cinema-sequence,.image-section) .v51-white-frame{border-width:2px!important}
+}
+@media(prefers-reduced-motion:reduce){.reincarnate-v51 .v51-hero-logo{animation:none!important;filter:none!important;opacity:1!important}.reincarnate-v51 .v64-photo-enter{opacity:1!important;transform:none!important;transition:none!important}.reincarnate-v51 .v51-white-frame img{transform:none!important}}

@@ -1,0 +1,84 @@
+/* V54 — photo continuity, patient filmography, editorial transitions. */
+:root{--v54-ink:#080909;--v54-paper:#f6f4ef}
+/* The fixed plates may be visible ONLY while their respective hero intersects
+   the viewport; outside their hero an opaque black surface is always shown. */
+.v44-home #works{background:var(--v54-ink)!important}
+.v44-home #works .v48-fixed-cover:not(.v48-is-visible){display:none!important;visibility:hidden!important}
+.v44-home #works .v18-strip,.v44-home #works .v28-film-intro{
+ background:var(--v54-ink)!important;isolation:isolate!important;position:relative!important;
+}
+.v44-home #works .v16-feature::after{background:var(--v54-ink)!important}
+/* Longer scroll runway, while the typographic list starts lower and floats
+   gently upwards as the viewing progress advances. */
+.v44-home #more .v52-more-stage{height:clamp(3650px,510svh,6400px)!important}
+.v44-home #more .v52-more-stage .v32-work-browser{row-gap:clamp(16px,2.5vh,29px)!important}
+.v44-home #more .v52-more-stage .v16-more-grid{padding-top:clamp(140px,18svh,220px)!important;}
+/* A calm, borderless filmography: current work reads in bright serif-free type. */
+.v44-home #more .v16-work-card,
+.v44-home #more .v16-work-card:nth-child(n){
+ border:0!important;border-top:0!important;border-bottom:0!important;
+ box-shadow:none!important;background:transparent!important;
+}
+.v44-home #more .v16-work-card::before,
+.v44-home #more .v16-work-card::after,
+.v44-home #more .v16-work-card .v16-card-title::before,
+.v44-home #more .v16-work-card .v16-card-title::after{border:0!important;background:none!important;box-shadow:none!important}
+.v44-home #more .v16-work-card .v16-card-title b{
+ color:rgba(251,250,247,.40)!important;opacity:1!important;
+ transition:transform .95s cubic-bezier(.14,.88,.23,1),color .7s ease,text-shadow .8s ease!important;
+}
+.v44-home #more .v16-work-card.v44-current .v16-card-title b{
+ color:#ffffff!important;opacity:1!important;font-weight:600!important;
+ transform:translateX(10px) scale(1.21)!important;
+ text-shadow:0 0 21px rgba(255,255,255,.29)!important;
+}
+/* Role pills: single quiet cinematic capsule per role, no slash or grid lines. */
+.v44-home #more .v16-work-card .role-badges{
+ display:flex!important;justify-content:flex-end!important;align-items:center!important;
+ flex-wrap:wrap!important;gap:5px 6px!important;opacity:.42!important;
+ transition:opacity .6s ease,transform .7s ease!important;
+}
+.v44-home #more .v16-work-card .role-pill{
+ display:inline-flex!important;align-items:center!important;white-space:nowrap!important;
+ border:1px solid rgba(240,238,231,.27)!important;
+ border-radius:999px!important;background:rgba(255,255,255,.045)!important;
+ color:rgba(235,232,227,.85)!important;font-weight:420!important;
+ font-size:clamp(9px,.75vw,11px)!important;
+ padding:6px 11px!important;letter-spacing:.03em!important;
+ box-shadow:none!important;
+}
+.v44-home #more .v16-work-card .role-pill::before,
+.v44-home #more .v16-work-card .role-pill::after{display:none!important;content:none!important}
+.v44-home #more .v16-work-card.v44-current .role-badges{opacity:1!important;transform:translateX(-1px)!important}
+.v44-home #more .v16-work-card.v44-current .role-pill{
+ background:rgba(235,230,215,.12)!important;color:#fff!important;
+ border-color:rgba(239,232,214,.70)!important;
+}
+/* Projector shutter: frame enters in a soft diagonal wipe, optical flare passes
+   once; the photo geometry never changes, so scroll heights stay stable. */
+.v44-home #more .v46-gallery-set{overflow:hidden!important;will-change:auto!important}
+.v44-home #more .v46-gallery-set.v46-active{
+ animation:v54-film-reveal .9s cubic-bezier(.17,.82,.25,1) both!important;
+}
+@keyframes v54-film-reveal{
+ 0%{clip-path:inset(0 100% 0 0);opacity:0;filter:brightness(1.28);transform:scale(1.045) translateX(14px)}
+ 45%{opacity:1;filter:brightness(1.07)}
+ 100%{clip-path:inset(0 0 0 0);opacity:1;filter:brightness(1);transform:scale(1) translateX(0)}
+}
+.v44-home #more .v46-gallery-set.v46-active::after{
+ content:"";display:block;pointer-events:none;position:absolute;z-index:10;inset:0;
+ background:linear-gradient(103deg,transparent 33%,rgba(250,241,212,.12) 49%,transparent 59%);
+ transform:translateX(-130%);
+ animation:v54-light-pass 1.08s cubic-bezier(.22,.78,.26,1) .04s both;
+}
+@keyframes v54-light-pass{from{transform:translateX(-130%)}to{transform:translateX(130%)}}
+@media(max-width:720px){
+ .v44-home #more .v52-more-stage{height:clamp(3600px,500svh,5200px)!important}
+ .v44-home #more .v52-more-stage .v16-more-grid{padding-top:clamp(84px,12svh,110px)!important}
+ .v44-home #more .v16-work-card.v44-current .v16-card-title b{transform:translateX(5px) scale(1.12)!important}
+ .v44-home #more .v16-work-card .role-pill{padding:4px 7px!important;font-size:9px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .v44-home #more .v46-gallery-set.v46-active,
+ .v44-home #more .v46-gallery-set.v46-active::after{animation:none!important}
+}

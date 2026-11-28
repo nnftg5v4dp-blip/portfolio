@@ -1,0 +1,12 @@
+/* V34 — scroll-pinned cinema covers. The stage consumes scroll distance while the entire
+   cover (logo and text included) remains in precisely one viewport position.
+   Only the photograph scales. No pointer parallax and no translation. */
+.v34-home .v34-stage-runway{position:relative;display:block;height:190svh;min-height:0;overflow:visible;isolation:auto}
+.v34-home .v34-stage-runway>.v16-feature-hero{position:sticky!important;top:0!important;left:auto!important;display:block!important;width:100%!important;height:100svh!important;min-height:0!important;max-height:none!important;overflow:hidden!important;contain:paint!important;transform:none!important;animation:none!important}
+.v34-home .v34-stage-runway>.v16-feature-hero::before{position:absolute!important;inset:0!important;content:''!important;background-attachment:scroll!important;background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;transform-origin:50% 50%!important;transform:scale(var(--v34-photo-scale,1.24))!important;transition:none!important;opacity:1!important;will-change:transform!important}
+.v34-home .v34-stage-runway>.v16-feature-hero:hover::before{transform:scale(var(--v34-photo-scale,1.24))!important}
+.v34-home .v34-stage-runway>.v16-feature-hero .v18-hero-stack{transform:translateX(-50%)!important;animation:none!important}
+/* Move only the Quack artwork lower; the credits and action retain their positions. */
+.v34-home #film-quack .v18-hero-stack .v16-quack-logo{top:clamp(42px,7svh,77px)!important;transform:none!important;height:auto!important;object-fit:contain!important}
+@media(max-width:780px){.v34-home .v34-stage-runway{height:170svh}.v34-home #film-quack .v18-hero-stack .v16-quack-logo{top:clamp(28px,5.5svh,54px)!important}}
+@media(prefers-reduced-motion:reduce){.v34-home .v34-stage-runway{height:110svh}.v34-home .v34-stage-runway>.v16-feature-hero::before{transform:scale(1)!important;will-change:auto!important}}

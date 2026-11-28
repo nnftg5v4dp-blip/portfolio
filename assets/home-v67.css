@@ -1,0 +1,12 @@
+/* Portrait only. Film cover markup and styles are untouched. */
+.v44-home .splash .splash-art{right:-2vw!important;top:40%!important;width:min(66vw,960px)!important;height:min(116svh,1130px)!important;max-width:none!important;background-image:none!important;background-color:transparent!important;animation:none!important;scale:1!important;opacity:1!important;filter:none!important;overflow:visible!important}
+.v44-home .splash .splash-art::after{display:none!important;content:none!important}
+.v44-home .splash .v67-ink-layer{position:absolute;inset:0;background-image:url('home-bts.webp');background-size:cover;background-position:52% 43%;background-repeat:no-repeat;filter:grayscale(1) brightness(.78);-webkit-mask-image:url('v67-ink-mask.svg');mask-image:url('v67-ink-mask.svg');-webkit-mask-size:245% 110%;mask-size:245% 110%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:left center;mask-position:left center;animation:v67Ink 2.15s cubic-bezier(.22,.67,.26,1) both}
+.v44-home .splash .v67-ink-layer::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,#080909 1%,rgba(8,9,9,.93) 9%,rgba(8,9,9,.65) 20%,rgba(8,9,9,.21) 36%,transparent 56%);pointer-events:none}
+@keyframes v67Ink{0%{-webkit-mask-position:right center;mask-position:right center;opacity:0}9%{opacity:1}100%{-webkit-mask-position:left center;mask-position:left center;opacity:1}}
+@media(max-width:767px){.v44-home .splash .splash-art{right:-29vw!important;top:39%!important;width:110vw!important;height:105svh!important;opacity:.62!important}.v44-home .splash .v67-ink-layer{background-position:52% 42%;filter:grayscale(1) brightness(.65)}}
+/* Small, once-only stagger with no layout shifts. */
+.v44-home #more #v30-directory .v65-dir-in{animation:none!important}
+.v44-home #more #v30-directory .v67-directory-in{animation:v67Dir .72s cubic-bezier(.2,.75,.26,1) var(--v67-delay,0ms) both!important}
+@keyframes v67Dir{from{opacity:.25;translate:0 9px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:reduce){.v44-home .splash .v67-ink-layer{animation:none!important;-webkit-mask-image:none;mask-image:none}.v44-home #more #v30-directory .v67-directory-in{animation:none!important}}

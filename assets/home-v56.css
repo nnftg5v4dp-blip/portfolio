@@ -1,0 +1,85 @@
+/* V56: homepage finesse / native sticky film plates / GPU-light editorial transitions. */
+:root{--v56-bg:#080909;--v56-ease:cubic-bezier(.18,.88,.24,1)}
+/* Photo now occupies more of the right side, without turning the left black field grey. */
+.v44-home .splash .splash-art{
+ right:-1vw!important;width:min(53vw,760px)!important;height:min(93svh,920px)!important;
+ opacity:1!important;filter:grayscale(1) brightness(.78)!important;
+ background-position:52% 50%!important;
+ -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.04) 9%,rgba(0,0,0,.63) 34%,#000 65%)!important;
+ mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.04) 9%,rgba(0,0,0,.63) 34%,#000 65%)!important;
+}
+@media(min-width:768px){
+ .v44-home .splash .splash-copy{left:clamp(122px,13vw,214px)!important;max-width:min(640px,calc(100vw - 270px))!important}
+}
+.v44-home .splash .home-name{filter:none!important;text-shadow:0 0 12px rgba(255,255,255,.68),0 0 28px rgba(255,255,255,.32),0 0 65px rgba(198,208,243,.21)!important}
+.v44-home .splash .home-name.v43-name-lit{animation:v56NameLight 3.4s ease-in-out infinite alternate!important}
+@keyframes v56NameLight{from{text-shadow:0 0 10px #fffcf0a8,0 0 29px #dfe7ff6a,0 0 57px #f6f4ef26}to{text-shadow:0 0 18px #fffefaeb,0 0 39px #e2edff9c,0 0 85px #ecedff5b,0 0 125px #ffffff26}}
+.v44-home .hero-bottom .v18-scroll-cue{font-size:27px!important;min-width:36px!important;min-height:29px!important;height:29px!important;line-height:.75!important;animation:v56Cue 2.15s ease-in-out infinite!important}
+@keyframes v56Cue{0%,100%{opacity:.5;transform:translate(-50%,0)}52%{opacity:.97;transform:translate(-50%,5px)}}
+/* Three native sticky backplates. Each remains visually anchored in the viewport
+   during its own chapter; browser-native sticky eliminates the old JS toggling. */
+.v44-home #works .v16-feature{position:relative!important;overflow:clip!important;isolation:isolate!important;background:var(--v56-bg)!important}
+.v44-home #works .v56-scene{
+ position:sticky!important;top:0!important;left:0!important;width:100%!important;
+ height:100svh!important;height:100lvh!important;margin:0 0 -100lvh!important;
+ z-index:0!important;overflow:hidden!important;pointer-events:none!important;
+ background:var(--v56-bg)!important;contain:paint!important;
+}
+.v44-home #works .v56-scene-image{position:absolute!important;inset:-3px!important;width:calc(100% + 6px)!important;height:calc(100% + 6px)!important;
+ object-fit:cover!important;object-position:center!important;
+ transform:scale(var(--v56-scale,1.035)) translateZ(0)!important;
+ transform-origin:50% 50%!important;will-change:transform!important;backface-visibility:hidden!important;
+ opacity:1!important;visibility:visible!important;filter:none!important;
+}
+.v44-home #works #film-quack .v56-scene-image{filter:brightness(.90)!important}
+.v44-home #works #film-thomas .v56-scene-image{object-position:52% 50%!important;filter:brightness(.78) saturate(.87)!important}
+.v44-home #works #film-reincarnate .v56-scene-image{filter:brightness(.77) saturate(.94)!important}
+.v44-home #works .v16-feature-hero{position:relative!important;background:transparent!important;z-index:1!important}
+.v44-home #works .v16-feature-hero .v16-hero-scrim{z-index:2!important}
+.v44-home #works .v16-feature-hero .v18-hero-stack{z-index:12!important}
+/* Fail-safe image stays available if Javascript is blocked. */
+.v44-home:not(.v56-scenes-ready) #works .v16-feature-hero>img:first-child{display:block!important;visibility:visible!important;opacity:1!important;object-fit:cover!important}
+.v44-home.v56-scenes-ready #works .v16-feature-hero>img:first-child{display:block!important;visibility:hidden!important;opacity:0!important}
+.v44-home #works .v18-strip,.v44-home #works .v28-film-intro{position:relative!important;z-index:2!important;background:var(--v56-bg)!important}
+.v44-home #works .v16-feature::after{position:relative!important;z-index:2!important;background:var(--v56-bg)!important}
+/* This is now owned solely by native sticky; legacy plates never render. */
+.v44-home #works .v48-fixed-cover{display:none!important;visibility:hidden!important;opacity:0!important}
+/* Editorial photo transition, not an expensive clip-path/filter reveal. */
+.v44-home #more .v46-gallery-set,.v44-home #more .v46-gallery-set.v46-active{
+ animation:none!important;filter:none!important;clip-path:none!important;
+ transition:opacity .86s cubic-bezier(.22,.78,.25,1),transform 1.2s cubic-bezier(.16,.92,.26,1),visibility 0s linear .86s!important;
+ will-change:opacity,transform!important;
+}
+.v44-home #more .v46-gallery-set{opacity:0!important;visibility:hidden!important;transform:translate3d(22px,12px,0) scale(1.035)!important}
+.v44-home #more .v46-gallery-set.v46-active{opacity:1!important;visibility:visible!important;transform:translate3d(0,0,0) scale(1)!important;transition:opacity .92s cubic-bezier(.2,.8,.24,1),transform 1.25s cubic-bezier(.16,.92,.26,1),visibility 0s!important}
+.v44-home #more .v46-gallery-set::after,.v44-home #more .v46-gallery-set.v46-active::after{display:none!important;animation:none!important;content:none!important}
+.v44-home #more .v52-more-stage .v16-more-grid{transition:none!important;will-change:transform!important}
+.v44-home #more .v16-work-card .v16-card-title b{transition:transform 1.05s var(--v56-ease),color .82s ease,opacity .82s ease,text-shadow .9s ease!important}
+.v44-home #more .v16-work-card .role-badges{transition:opacity .86s ease,transform .86s var(--v56-ease)!important}
+/* Awards now use a single finely drawn laurel emblem; remove orange/gold separators. */
+.v44-home #awards{border:0!important;border-top:0!important;box-shadow:none!important;
+ background:radial-gradient(ellipse at 54% 25%,#15181a 0%,#0b0c0d 53%,var(--v56-bg) 100%)!important;
+}
+.v44-home #awards::before,.v44-home #awards::after,
+.v44-home #awards .v16-awards-head::before,.v44-home #awards .v16-awards-head::after{content:none!important;display:none!important}
+.v44-home #awards .v43-trophy-field{display:none!important}
+.v44-home #awards .v56-award-ambient{position:absolute;z-index:0;inset:0;overflow:hidden;pointer-events:none;color:#b0b3b0}
+.v44-home #awards .v56-award-ambient svg{position:absolute;width:min(31vw,390px);max-width:none;height:auto;top:5%;right:15%;opacity:.13;filter:drop-shadow(0 0 28px rgba(255,255,255,.10));transform:rotate(-9deg);animation:v56LaurelDrift 9s ease-in-out infinite alternate}
+@keyframes v56LaurelDrift{from{translate:0 4px;opacity:.09}to{translate:0 -6px;opacity:.18}}
+.v44-home #awards .v16-award-total strong{color:#f5f5f0!important;text-shadow:0 0 12px #fbfbf074,0 0 50px #eeefef30!important}
+.v44-home #awards .v16-awards-head{border:0!important}
+@media(max-width:767px){
+ .v44-home .splash .splash-art{right:-37vw!important;left:auto!important;top:50%!important;bottom:auto!important;
+  width:98vw!important;height:91svh!important;opacity:.61!important;background-size:cover!important;
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.32) 22%,#000 85%)!important;
+  mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.32) 22%,#000 85%)!important;
+ }
+ .v44-home .splash .splash-copy{margin-left:clamp(18px,5vw,26px)!important;width:calc(100% - 26px)!important;max-width:calc(100% - 26px)!important}
+ .v44-home #awards .v56-award-ambient svg{top:4%;right:-12%;width:68vw;opacity:.11}
+}
+@media(prefers-reduced-motion:reduce){
+ .v44-home .splash .home-name.v43-name-lit,.v44-home .hero-bottom .v18-scroll-cue,
+ .v44-home #awards .v56-award-ambient svg{animation:none!important}
+ .v44-home #more .v46-gallery-set,.v44-home #more .v46-gallery-set.v46-active{transition:none!important}
+ .v44-home #works .v56-scene-image{will-change:auto!important;transform:scale(1.035)!important}
+}

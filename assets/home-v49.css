@@ -1,0 +1,86 @@
+/* V49: Continuous cinematic black / consistent still preview / clearer scroll reading. */
+:root{--v49-cinema-black:#080909}
+/* Fix the seam between the stationary photograph, moving title shade and
+   the following black strip. The final 20% is an opaque, identical black. */
+.v44-home #works,
+.v44-home #works .v18-strip,
+.v44-home #works .v28-film-intro{background-color:var(--v49-cinema-black)!important}
+.v44-home #works :is(#film-quack,#film-thomas,#film-reincarnate) .v16-feature-hero{
+ background-color:transparent!important;
+}
+.v44-home #works :is(#film-quack,#film-thomas,#film-reincarnate) .v16-feature-hero::after{
+ content:""!important;display:block!important;
+ position:absolute!important;left:0!important;right:0!important;
+ bottom:-1px!important;top:auto!important;height:59%!important;
+ z-index:6!important;pointer-events:none!important;
+ background:linear-gradient(to bottom,
+   rgba(8,9,9,0) 0%,rgba(8,9,9,.22) 25%,
+   rgba(8,9,9,.76) 56%, #080909 83%,#080909 100%)!important;
+ opacity:1!important;transform:translateZ(0)!important;
+}
+.v44-home #works :is(#film-quack,#film-thomas,#film-reincarnate) .v18-hero-stack{
+ z-index:12!important;
+}
+/* The original separate Thomas CSS used a larger size and scroll snapping,
+   overriding the Quack carousel's smooth and continuous motion. */
+.v44-home #film-thomas .v18-strip-track{
+ scroll-snap-type:none!important;scroll-behavior:auto!important;
+ align-items:center!important;
+}
+.v44-home #film-thomas .v47-thomas-slide,
+.v44-home #film-thomas .v18-strip-slide.v47-thomas-slide{
+ flex:0 0 auto!important;width:auto!important;
+ max-width:none!important;height:clamp(160px,24vw,290px)!important;
+ aspect-ratio:auto!important;object-fit:contain!important;
+ scroll-snap-align:none!important;animation:none!important;
+}
+/* Deliberately do not force a different frame width or autoplay speed:
+   both strips now use the same base classes and data-auto-strip script. */
+/* Clearer active film — typography only, without reinstating boxed cards. */
+.v44-home #more .v16-work-card,
+.v44-home #more .v16-work-card:nth-child(n){
+ min-height:clamp(103px,16svh,157px)!important;
+ padding:9px 0!important;
+ border-color:rgba(255,255,255,.085)!important;
+}
+.v44-home #more .v16-work-card .v16-card-title b{
+ color:rgba(241,238,232,.22)!important;
+ font-weight:370!important;
+ opacity:.88!important;
+ text-shadow:none!important;
+ transform:translateX(0) scale(1)!important;
+ transform-origin:left center!important;
+ transition:transform .68s cubic-bezier(.17,1,.3,1),
+            color .52s ease,opacity .52s ease,text-shadow .52s ease!important;
+}
+.v44-home #more .v16-work-card.v44-current .v16-card-title b{
+ color:#fffefa!important;opacity:1!important;font-weight:550!important;
+ transform:translateX(9px) scale(1.24)!important;
+ text-shadow:0 0 16px rgba(255,255,255,.38),0 0 46px rgba(255,255,255,.15)!important;
+}
+.v44-home #more .v16-work-card .role-badges{opacity:.25!important}
+.v44-home #more .v16-work-card.v44-current .role-badges{opacity:1!important}
+.v44-home #more .v16-work-card.v44-current .role-pill{
+ background:rgba(255,255,255,.1)!important;
+ border-color:rgba(255,255,255,.55)!important;
+ color:#f6f2eb!important;
+}
+@media(max-width:720px){
+ .v44-home #film-thomas .v47-thomas-slide,
+ .v44-home #film-thomas .v18-strip-slide.v47-thomas-slide{
+   height:175px!important;
+ }
+ .v44-home #more .v16-work-card,
+ .v44-home #more .v16-work-card:nth-child(n){
+   min-height:clamp(93px,13.4svh,122px)!important;
+   padding:7px 0!important;
+ }
+ .v44-home #more .v16-work-card.v44-current .v16-card-title b{
+  transform:translateX(5px) scale(1.15)!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .v44-home #more .v16-work-card .v16-card-title b{
+   transition:none!important;
+ }
+}

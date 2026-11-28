@@ -1,0 +1,16 @@
+/* V40: single-column selection on left, existing detail pane unchanged. */
+.v40-home .v16-more-grid{grid-template-columns:minmax(0,1fr)!important;row-gap:clamp(17px,2vw,27px)!important;column-gap:0!important}
+.v40-home .v16-more-grid>.v32-list-caption{grid-column:1!important}
+.v40-home .v16-work-card:nth-child(n){display:grid!important;grid-template-columns:minmax(105px,42%) minmax(0,1fr)!important;align-items:center!important;column-gap:clamp(13px,1.5vw,22px)!important;position:relative!important;}
+.v40-home .v16-work-card .v16-card-media,.v40-home .v16-work-card:nth-child(n) .v16-card-media{grid-column:1!important;width:100%!important;aspect-ratio:16 / 10!important;}
+.v40-home .v16-work-card .v16-card-title,.v40-home .v16-work-card:nth-child(n) .v16-card-title{grid-column:2!important;min-width:0!important;margin:0!important;gap:8px!important;align-self:center!important;}
+.v40-home .v16-work-card .v16-card-title b{font-size:clamp(20px,2.15vw,32px)!important;}
+.v40-home .v16-work-card .v38-film-num{top:9px!important;left:10px!important;}
+.v40-home .v16-work-card .v38-film-arrow{top:auto!important;right:0!important;bottom:0!important;}
+@media(max-width:980px){.v40-home .v16-work-card:nth-child(n){grid-template-columns:minmax(90px,40%) minmax(0,1fr)!important}.v40-home .v16-work-card .v16-card-title b{font-size:clamp(16px,2vw,23px)!important}}
+@media(max-width:720px){
+ .v40-home .v16-more-grid{grid-template-columns:minmax(0,1fr)!important;row-gap:18px!important;}
+ .v40-home .v16-work-card:nth-child(n){grid-template-columns:minmax(105px,39%) minmax(0,1fr)!important;column-gap:13px!important;}
+ .v40-home .v16-work-card .v16-card-title b{font-size:clamp(17px,4.5vw,22px)!important;}
+ .v40-home .v16-work-card .role-pill{font-size:11px!important;}
+}

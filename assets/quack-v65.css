@@ -1,0 +1,30 @@
+/* Quack: shorter focus settle; one overlay and a stable aspect ratio. */
+.q43 .quack-poster-lockup>.film-logo.v57-film-logo{animation:v65QuackPop 1.65s cubic-bezier(.16,.83,.23,1) both!important}
+@keyframes v65QuackPop{0%{transform:translate3d(clamp(15px,2.5vw,40px),0,0) scale(.27);filter:blur(14px);opacity:.12}32%{filter:blur(0);opacity:1}100%{transform:translate3d(clamp(15px,2.5vw,40px),0,0) scale(1);filter:blur(0);opacity:1}}
+.q43 #statement[data-v62-video=true].statement{min-height:100svh!important;height:100svh!important;display:grid!important;place-items:center!important;padding:0!important;gap:0!important;background:#050505!important;position:relative!important;isolation:isolate!important;overflow:hidden!important}
+.q43 #statement[data-v62-video=true] .v29-quote{grid-area:1/1!important;position:relative!important;z-index:4!important;max-height:none!important;min-height:0!important;width:100%!important;height:auto!important;margin:0!important;overflow:visible!important;opacity:1!important;filter:none!important;transform:none!important;transition:opacity 1.1s cubic-bezier(.2,.7,.2,1)!important;text-shadow:0 2px 22px #000b!important}
+.q43 #statement[data-v62-video=true].v62-video-on.v64-quote-away .v29-quote{opacity:0!important;max-height:none!important;filter:none!important;pointer-events:none!important}
+.q43 #statement[data-v62-video=true] .v62-screen,.q43 #statement[data-v62-video=true].v62-video-on .v62-screen{position:absolute!important;inset:0!important;z-index:2!important;width:100%!important;height:100%!important;min-height:0!important;max-width:none!important;display:flex!important;align-items:center!important;justify-content:center!important;background:#050505!important;transform:none!important;transition:opacity .85s ease!important}
+.q43 #statement .v62-quote-video{width:100%!important;height:auto!important;max-height:100%!important;object-fit:contain!important;max-width:none!important;filter:none!important}
+.q43 #statement .v62-screen::before,.q43 #statement .v62-screen::after{height:clamp(14px,7vh,85px)!important;background:linear-gradient(to bottom,#050505,transparent)!important;pointer-events:none!important}
+.q43 #statement .v62-screen::after{background:linear-gradient(to top,#050505,transparent)!important}
+.q43 #statement.v62-video-on:not(.v64-quote-away) .v62-quote-video{filter:brightness(.72)!important;transition:filter 1s ease!important}
+.q43 #statement .v62-video-tools{z-index:6!important;bottom:clamp(20px,5vh,55px)!important}
+.q43 #statement .v62-play-fallback{z-index:9!important;inset:50% auto auto 50%!important;transform:translate(-50%,-50%)!important;min-width:54px;min-height:54px}
+.q43 #statement.v65-ended .v62-play-fallback{font-size:30px!important;line-height:1!important;display:grid!important;place-items:center!important}
+/* Texture renders at a fixed sensible pixel size instead of stretching over the entire long document. */
+body.q43{background:linear-gradient(rgba(0,0,0,var(--v63-blackout,0)),rgba(0,0,0,var(--v63-blackout,0))),url('quack-paper-deep.webp') center top/1536px 1024px repeat!important;background-attachment:fixed!important}
+.q43 #story{padding-top:clamp(110px,20vh,250px)!important}
+.q43 #story::before{height:clamp(100px,19vh,240px)!important;background:linear-gradient(to bottom,#050505,transparent)!important}
+/* Underlying spread stays opaque and present; no white flash as the leaf turns. */
+.q43 .q42-book-scene{background:#e9dfd2!important;overflow:hidden!important;backface-visibility:visible!important;-webkit-backface-visibility:visible!important}
+.q43 .q42-book-pair{background:#e9dfd2!important}
+.q43 .q42-book-page,.q43 .q42-flip-face,.q43 .q42-flip-back,.q43 .q42-book-mobile-page{background:#e9dfd2!important;transition:none!important}
+.q43 .q42-book-pair.is-current.is-turning .q42-book-page:last-child{visibility:visible!important}
+.q43 .q42-book-flip{transition:none!important;backface-visibility:visible!important;-webkit-backface-visibility:visible!important}
+@media(prefers-reduced-motion:reduce){.q43 .quack-poster-lockup>.film-logo.v57-film-logo{animation:none!important;filter:none!important}}
+/* Keep the next right-hand page visible behind the turning leaf. The
+   current pair cannot paint its opaque paper over that next page. */
+.q43 .q42-book-pair.is-current.is-turning{background:transparent!important}
+.q43 .q42-book-pair.is-current.is-turning .q42-book-page:last-child{visibility:hidden!important}
+.q43 .q42-book-pair.is-next{visibility:visible!important;background:#e9dfd2!important}

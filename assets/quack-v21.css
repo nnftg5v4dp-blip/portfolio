@@ -1,0 +1,129 @@
+/* QUACK / V21. Film material, crimson atmosphere and intentionally restrained movement. */
+:root{--qbg:#471510;--qwhite:#f9f2ed;--qmuted:#ddc9c4;--qred:#ee5455}
+html:has(body.q21){background:#35120e}
+body.q21{background:#3c120f url('quack-paper-seamless.webp') 50% 50%/1536px 1024px repeat fixed;color:var(--qwhite)}
+body.q21::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse 90% 70% at 45% 10%,#c74a2e28,transparent 70%)}
+.q21 .film-hero{background:#3b130f;min-height:640px}
+.q21 .film-hero-vignette{background:linear-gradient(180deg,#13040433 0%,#1d060514 42%,#2609082b 58%,#36110ba8 83%,#471510f0 97%,#471510 100%)}
+.q21 .film-hero-image{object-position:50% 49%}
+.q21 .film-logo{width:min(49vw,645px);top:43%;left:50%;transform-origin:50% 60%;filter:drop-shadow(0 10px 36px #1a06055c)}
+.q21 .film-hero-footer{left:16px;right:16px;bottom:clamp(27px,5svh,56px);display:block;text-align:center}
+.q21 .film-hero-details{display:flex;flex-direction:column;align-items:center;gap:12px}
+.q21 .film-role-centered{font-size:clamp(13px,1.18vw,18px);font-weight:530;letter-spacing:.08em;color:#fff6ef;text-shadow:0 2px 18px #0007}
+.q21 .film-meta{justify-content:center;max-width:min(820px,100%);font-size:clamp(10px,.84vw,12px);color:#eee3dc;gap:4px clamp(13px,1.6vw,25px);letter-spacing:.035em}
+.q21 .film-meta span{white-space:nowrap}
+.q21 .trailer-launch{margin-top:6px}
+.q21 .film-back{background:#1a08082b;border-color:#fff8}
+/* Continuous red paper replaces the abrupt dark section edges. */
+.q21 .statement{min-height:80svh;padding:clamp(145px,15vw,230px) 18px;background:linear-gradient(180deg,#471510 0%,#43151024 16%,#31090755 50%,#43151012 83%,transparent 100%)}
+.q21 .quote-lang{color:#f7f0e9}.q21 .quote-row .plain{color:#f5f0eb}.q21 .quote-row .emphasis,.q21 .quote-row .emphasis .character{color:#f65b58}
+.q21 .statement-lines[data-reveal].is-visible .quote-row{animation:statementIn .9s cubic-bezier(.16,1,.3,1) both}
+.q21 .statement-lines[data-reveal].is-visible .quote-row:nth-child(2){animation-delay:.12s}.q21 .statement-lines[data-reveal].is-visible .quote-row:nth-child(3){animation-delay:.22s}
+@keyframes statementIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+/* Synopsis: sharp unaltered black-and-white frame at left, faithful Canva copy at right. */
+.q21 .story-section{min-height:min(84svh,820px);display:grid;grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);align-items:stretch;gap:0;position:relative;background:linear-gradient(95deg,#3b130fab,#310d0ad6);padding:clamp(25px,4vw,65px);isolation:isolate}
+.q21 .story-image{position:relative;inset:auto;z-index:auto;overflow:hidden;min-height:clamp(420px,62svh,700px);background:#252525}
+.q21 .story-image img{height:100%;width:100%;position:absolute;inset:0;object-fit:cover;object-position:45% 34%;opacity:1;filter:none;transform:scale(1.025);transition:transform 1800ms cubic-bezier(.16,1,.3,1)}
+.q21 .story-section:has(.story-contents.is-visible) .story-image img{transform:scale(1)}
+.q21 .story-vignette{display:none}
+.q21 .story-contents{width:100%;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:clamp(40px,7vw,122px) clamp(28px,5vw,90px);background:linear-gradient(100deg,#17070766,#240908a8 54%,#290b0a66)}
+.q21 .story-contents h2{font-size:clamp(39px,4.1vw,63px);font-weight:560;line-height:1.2;letter-spacing:-.06em;margin-bottom:clamp(26px,3vw,52px)}
+.q21 .story-text{font-size:clamp(14px,1.18vw,18px);line-height:1.72;letter-spacing:.01em;color:#f2e7e1;font-weight:375;max-width:590px;text-wrap:pretty}
+/* One curated set of film stills, rather than a second archive. */
+.q21 .film-stills{padding-top:clamp(100px,12vw,175px);padding-bottom:clamp(90px,11vw,170px);background:linear-gradient(180deg,#2f0d0a8c,transparent)}
+.q21 .film-stills .q19-film-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(7px,1.2vw,18px)}
+.q21 .film-stills .q19-shot,.q21 .film-stills .q19-shot:nth-child(n){grid-column:span 4;aspect-ratio:1.55;background:#180a08}
+.q21 .film-stills .q19-shot:nth-child(1),.q21 .film-stills .q19-shot:nth-child(4){grid-column:span 8;aspect-ratio:2.1}
+.q21 .section-head h2{font-weight:550}
+/* Three naturally proportioned horizontal document strips: no faux white mounts. */
+.q21 .production{background:linear-gradient(180deg,#240909cc,#2f110dba 48%,#200a08cb);padding-top:clamp(88px,9vw,145px);padding-bottom:clamp(75px,9vw,135px)}
+.q21 .process-head{margin-bottom:45px}.q21 .process-head h2{font-size:clamp(39px,4.6vw,69px)}
+.q21 .production-rows{gap:15px}.q21 .production-row{min-height:0;align-items:center;grid-template-columns:clamp(120px,13vw,200px) minmax(0,1fr);gap:clamp(12px,2.5vw,36px)}
+.q21 .production-row-label{padding-left:var(--q-margin)}
+.q21 .production-row-label h3{font-weight:520;color:#eaddd7}.q21 .production-row-label small{color:#bea59f}
+.q21 .docs-rail{padding:12px 0;overflow-y:hidden}
+.q21 .docs-rail .rail-track{gap:clamp(13px,1.7vw,26px);padding-top:16px;padding-bottom:16px;align-items:center}
+.q21 .production-card,.q21 .production-card:hover{padding:0;border:0;background:transparent;box-shadow:0 13px 28px #0005;transform:scale(var(--focus-scale,1));opacity:var(--focus-opacity,.82);transition:transform 240ms cubic-bezier(.22,1,.36,1),opacity 220ms linear;overflow:hidden}
+.q21 .production-row:nth-child(1) .production-card{flex:0 0 130px;width:130px;height:184px}
+.q21 .production-row:nth-child(2) .production-card{flex:0 0 244px;width:244px;height:173px}
+.q21 .production-row:nth-child(3) .production-card{flex:0 0 282px;width:282px;height:159px}
+.q21 .production-card img{background:transparent;object-fit:contain;width:100%;height:100%}
+.q21.js-ready .production-row:not(.is-visible) .production-card{opacity:1;transform:scale(var(--focus-scale,1))}
+.q21.js-ready .production-row.is-visible .production-card{animation:none!important;transform:scale(var(--focus-scale,1));opacity:var(--focus-opacity,.82)}
+/* This strip continues playing even when the mouse merely hovers over photographs. */
+.q21 .behind{background:linear-gradient(180deg,#240906a8,#18060766),url('quack-paper-seamless.webp') 50% 50%/1536px 1024px repeat;padding:clamp(80px,10vw,150px) 0 clamp(100px,11vw,160px)}
+.q21 .bts-frame{background:#210a09}
+/* Dense and readable credits without breaking the original cast/production information. */
+.q21 .credits{background:linear-gradient(180deg,#290d0abe,#210a09d6);padding:clamp(80px,9vw,135px) var(--q-margin) clamp(98px,10vw,160px)}
+.q21 .credits .section-head{margin-bottom:clamp(32px,4vw,55px)}
+.q21 .credits .section-head h2{font-size:clamp(39px,4.8vw,70px)}
+.q21 .credits-grid{grid-template-columns:minmax(0,.47fr) minmax(0,1.55fr) minmax(0,2.2fr);gap:clamp(25px,3.3vw,56px)}
+.q21 .credit-column h3{font-size:clamp(19px,1.6vw,24px);margin-bottom:21px}
+.q21 .credit-column h4{font-size:16px;margin:23px 0 17px}
+.q21 .credit-column:nth-child(2) .c-list,.q21 .credit-column:nth-child(3) .c-list{columns:2;column-gap:clamp(12px,2vw,32px)}
+.q21 .c-list .c-item{break-inside:avoid;page-break-inside:avoid;grid-template-columns:minmax(48px,39%) 1fr;gap:5px;margin:0 0 8px;font-size:clamp(9px,.72vw,11px);line-height:1.52}
+.q21 .c-list dt{color:#c4aca4}.q21 .c-list dd{color:#f4e3db}
+/* Two next titles, including THOMAS. */
+.q21 .next-films{padding:clamp(50px,6vw,85px) 0 0;background:#200b09cc}
+.q21 .next-label{font-size:12px;letter-spacing:.12em;color:#ccb4ab;padding:0 var(--q-margin) 22px}
+.q21 .next-films-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.q21 .next-film{min-height:340px;height:clamp(380px,42vw,620px)}
+.q21 .next-film>img{object-position:center 47%}.q21 .next-film:nth-child(2)>img{filter:grayscale(1) brightness(.65)}
+.q21 .next-film:hover>img{transform:scale(1.055)}
+.q21 .next-body strong{font-size:clamp(64px,8vw,140px);letter-spacing:-.06em;font-weight:570;line-height:1.08}
+.q21 .next-body small{font-size:11px;color:#e8d6cf}
+.q21 .film-footer{background:#200b09}
+@media(max-width:950px){
+ .q21 .film-logo{width:min(65vw,610px);top:42%}
+ .q21 .credits-grid{grid-template-columns:minmax(0,.55fr) minmax(0,1.35fr);gap:36px}
+ .q21 .credit-column:nth-child(3){grid-column:1/-1;max-width:none}
+ .q21 .story-contents{padding:40px 32px}
+}
+@media(max-width:670px){
+ body.q21{background-attachment:scroll;background-size:1280px 853px}
+ .q21 .film-hero{min-height:0}
+ .q21 .film-logo{width:76vw;top:45%;left:50%}
+ .q21 .film-hero-footer{bottom:clamp(30px,4svh,43px)}
+ .q21 .film-hero-details{gap:8px}
+ .q21 .film-role-centered{font-size:13px}
+ .q21 .film-meta{gap:3px 12px;font-size:10px;line-height:1.45}
+ .q21 .statement{min-height:66svh;padding:100px 12px}
+ .q21 .story-section{display:flex;flex-direction:column;min-height:auto;padding:17px 17px 34px;gap:0}
+ .q21 .story-image{height:51svh;min-height:260px;max-height:500px;width:100%;flex:none}
+ .q21 .story-image img{object-position:50% 30%}
+ .q21 .story-contents{padding:42px 15px 33px;background:#220a0966}
+ .q21 .story-contents h2{font-size:40px;margin-bottom:25px}
+ .q21 .story-text{font-size:15px;line-height:1.78}
+ .q21 .film-stills{padding:94px 17px 95px}
+ .q21 .film-stills .q19-film-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .q21 .film-stills .q19-shot,.q21 .film-stills .q19-shot:nth-child(n){grid-column:span 1;aspect-ratio:1.25}
+ .q21 .film-stills .q19-shot:nth-child(1),.q21 .film-stills .q19-shot:nth-child(4){grid-column:span 2;aspect-ratio:16/9}
+ .q21 .production{padding:85px 0 90px}.q21 .process-head{margin:0 21px 33px}
+ .q21 .production-rows{gap:19px}.q21 .production-row{grid-template-columns:1fr;gap:2px}
+ .q21 .production-row-label{padding-left:21px}
+ .q21 .docs-rail .rail-track{padding-left:21px;gap:14px}
+ .q21 .production-row:nth-child(1) .production-card{flex-basis:102px;width:102px;height:144px}
+ .q21 .production-row:nth-child(2) .production-card{flex-basis:190px;width:190px;height:135px}
+ .q21 .production-row:nth-child(3) .production-card{flex-basis:222px;width:222px;height:125px}
+ .q21 .behind{padding:88px 0 107px;background-size:1280px 853px}
+ .q21 .credits{padding:84px 21px 102px}
+ .q21 .credits-grid{display:grid;grid-template-columns:1fr;gap:20px}
+ .q21 .credit-column{margin:0 0 17px}
+ .q21 .credit-column:nth-child(3){grid-column:auto}
+ .q21 .credit-column:nth-child(2) .c-list{columns:2;column-gap:12px}
+ .q21 .credit-column:nth-child(3) .c-list{columns:1}
+ .q21 .c-list .c-item{font-size:11px;grid-template-columns:minmax(75px,38%) 1fr;margin-bottom:9px}
+ .q21 .next-films-grid{grid-template-columns:1fr;gap:6px}
+ .q21 .next-film{min-height:300px;height:47svh}
+ .q21 .next-body strong{font-size:clamp(68px,16vw,120px)}
+}
+@media(max-height:680px) and (max-width:670px){
+ .q21 .film-logo{width:68vw;top:40%}
+ .q21 .film-hero-footer{bottom:20px}
+ .q21 .film-meta{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+ .q21 .production-card{transform:none!important;opacity:1!important}
+ .q21 .story-image img{transform:none!important}
+ .q21 .statement-lines .quote-row{animation:none!important}
+}

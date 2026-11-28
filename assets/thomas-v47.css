@@ -1,0 +1,52 @@
+/* V47 — authentic THOMAS film stills, colour-preserving photography. */
+/* Keep the actual blue-lit grade and stop the V46 BTS black-and-white override. */
+.v44-home #film-thomas .v16-feature-hero > img:first-child{
+ object-position:50% 42%!important;filter:brightness(.88) saturate(.97)!important;
+}
+.v44-home #film-thomas .v16-feature-hero > img:first-child:hover{
+ filter:brightness(.92) saturate(1)!important;
+}
+.v44-home #film-thomas .v16-hero-scrim{
+ background:linear-gradient(0deg,rgba(0,0,0,.7),transparent 50%)!important;
+}
+/* Film strip: retain all 20 full CinemaScope frames, no cropping or shifting. */
+.v44-home #film-thomas .v18-strip-track{
+ align-items:center;scroll-snap-type:x proximity;
+}
+.v44-home #film-thomas .v47-thomas-slide{
+ display:block!important;flex:0 0 auto!important;
+ width:auto!important;height:clamp(150px,22vw,315px)!important;
+ max-width:none!important;aspect-ratio:2048/840!important;object-fit:contain!important;
+ scroll-snap-align:start;background:#070808;
+}
+/* Detail uses original full-colour stills instead of a desaturated BTS photograph. */
+.v16-thomas-detail-hero .v16-thomas-detail-photo{
+ background-position:center 42%;filter:brightness(.75) saturate(.95);
+}
+.v16-thomas-detail-title{max-width:calc(100% - 32px)}
+.v16-thomas-detail-title h1 .thomas-wordmark{max-width:min(72vw,840px)!important; width:min(72vw,840px)!important}
+.v47-thomas-gallery{padding:0 var(--v16-pad,40px) clamp(70px,10vw,165px);max-width:1750px;margin:0 auto}
+.v47-thomas-gallery-heading{border-top:1px solid rgba(255,255,255,.18);padding:clamp(28px,4vw,66px) 0 clamp(30px,4vw,65px);display:flex;gap:16px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.v47-gallery-eyebrow,.v47-gallery-count{font-family:Arial,sans-serif;color:#959a99;font-size:11px;letter-spacing:.15em;white-space:nowrap}
+.v47-thomas-gallery-heading h2{flex:1;font-size:clamp(32px,5.6vw,82px);line-height:1;font-weight:420;letter-spacing:-.045em;margin:0;color:#f1f0ec}
+.v47-thomas-still-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(9px,1.4vw,24px);align-items:start}
+.v47-still-frame{display:block;margin:0;background:#0b0b0b;overflow:hidden;aspect-ratio:2048/840}
+.v47-still-frame:nth-child(5n + 1){grid-column:1 / -1}
+.v47-still-frame img{display:block;width:100%;height:100%;aspect-ratio:2048/840;object-fit:contain;transform:scale(1);transition:transform 1s cubic-bezier(.19,1,.22,1)}
+@media(hover:hover){.v47-still-frame:hover img{transform:scale(1.014)}}
+@media(max-width:700px){
+ .v44-home #film-thomas .v47-thomas-slide{height:clamp(145px,44vw,225px)!important}
+ .v44-home #film-thomas .v16-feature-hero > img:first-child{object-position:50% 40%!important}
+ .v16-thomas-detail-hero{height:74svh!important;min-height:480px!important}
+ .v16-thomas-detail-title{left:18px!important;right:18px!important;bottom:13%!important}
+ .v16-thomas-detail-title h1 .thomas-wordmark{width:84vw!important;max-width:84vw!important}
+ .v16-thomas-detail-body{padding:65px 18px 50px!important}
+ .v16-thomas-detail-body p{font-size:14px!important;line-height:1.9!important}
+ .v47-thomas-gallery{padding:0 13px 80px}
+ .v47-thomas-gallery-heading{padding:22px 0 27px;gap:12px}
+ .v47-thomas-gallery-heading h2{flex-basis:100%;order:1;font-size:clamp(33px,9vw,55px)}
+ .v47-gallery-count{margin-left:auto}
+ .v47-thomas-still-grid{grid-template-columns:1fr;gap:12px}
+ .v47-still-frame:nth-child(n){grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){.v47-still-frame img{transition:none!important}}

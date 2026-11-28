@@ -1,0 +1,38 @@
+/* V42: dedicated production-only rendering. CSS compositing replaces DOM swapping. */
+.q42 .v39-book-title{display:block!important;text-align:center!important;width:min(1010px,94vw)!important;margin:0 auto 3px!important;flex:none!important}
+.q42 .v39-book-title h2{width:100%!important;text-align:center!important;margin:0!important;transform:none!important;white-space:nowrap}
+.q42 .q38-book-stage{overflow:hidden!important}
+.q42 .q38-book-object{transform-origin:50% 55%;opacity:1;filter:none;transform:scale(1);will-change:auto}
+/* Reveal is scoped to the book alone, not the sticky viewport or chapter nav. */
+.q42 .q38-book-object.q42-entrance-pending{opacity:0;filter:blur(12px);transform:scale(.87)}
+.q42 .q38-book-object.q42-entrance-visible{opacity:1;filter:blur(0);transform:scale(1);transition:transform 1.25s cubic-bezier(.13,.84,.17,1),opacity .9s ease,filter 1.15s cubic-bezier(.13,.84,.17,1),width .78s cubic-bezier(.18,.82,.17,1)!important}
+.q42 .q42-book-scene{position:absolute;inset:0;overflow:visible;box-sizing:border-box;background:#f7f2e9;border:1px solid #d6c9b9;box-shadow:0 2px 0 #e8ded1,0 5px 0 #c1b3a1,0 18px 36px #0005,0 32px 65px #0003;perspective:2600px;isolation:isolate;transition:opacity .3s ease;pointer-events:none}
+.q42 .q38-book-object.is-closed .q42-book-scene{opacity:0;visibility:hidden}
+.q42 .q42-book-pair{position:absolute;inset:0;display:flex;visibility:hidden;z-index:0;overflow:hidden;background:#f7f2e9;pointer-events:none}
+.q42 .q42-book-pair.is-current{visibility:visible;z-index:2}
+.q42 .q42-book-pair.is-next{visibility:visible;z-index:1}
+.q42 .q42-book-pair.is-current.is-turning .q42-book-page:last-child{visibility:hidden}
+.q42 .q42-book-page{position:relative;width:50%;height:100%;box-sizing:border-box;overflow:hidden;display:flex;align-items:stretch;justify-content:stretch;backface-visibility:hidden;background:#faf7f0}
+.q42 .q42-book-page:first-child{background:linear-gradient(90deg,#ede4d7 0%,#fcf9f3 98%);box-shadow:inset -13px 0 23px -25px #554637}
+.q42 .q42-book-page:last-child{background:linear-gradient(90deg,#ede5d9 0%,#fffaf3 16%);box-shadow:inset 13px 0 23px -25px #554637}
+.q42 .q42-book-page+.q42-book-page{border-left:1px solid #e0d6c9}
+.q42 .q42-book-page>.q38-page-media{width:100%;height:100%;display:grid;align-items:stretch}
+.q42 .q42-book-page.is-blank{background:#f8f4eb}
+.q42 .q42-book-page.is-blank::before{content:'';position:absolute;inset:6%;border:1px solid rgba(113,93,71,.06)}
+.q42 .q42-book-flip{position:absolute;top:0;left:50%;width:50%;height:100%;z-index:5;transform-origin:left center;transform-style:preserve-3d;backface-visibility:visible;pointer-events:none;visibility:hidden;will-change:transform}
+.q42 .q42-book-flip.is-active{visibility:visible}
+.q42 .q42-flip-face{position:absolute;inset:0;box-sizing:border-box;background:#faf7f0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;transform:translateZ(.3px);border-left:1px solid #e5d9c8}
+.q42 .q42-flip-back{transform:rotateY(180deg) translateZ(.3px);background:#f8f3e9}
+.q42 .q42-book-crease{position:absolute;z-index:7;top:0;bottom:0;left:calc(50% - 10px);width:20px;pointer-events:none;background:linear-gradient(90deg,transparent,#5c4f361c 45%,#a28e791b 50%,transparent 100%)}
+.q42 .q42-book-mobile-pages{display:none}
+.q42 .q38-book-object .q38-book-cover{z-index:12}
+@media (max-width:720px){
+ .q42 .q42-book-pairs,.q42 .q42-book-flip,.q42 .q42-book-crease{display:none!important}
+ .q42 .q42-book-mobile-pages{display:block;position:absolute;inset:0;background:#f8f3eb}
+ .q42 .q42-book-mobile-page{position:absolute;inset:0;visibility:hidden;overflow:hidden;background:#fbf7ef}
+ .q42 .q42-book-mobile-page.is-current{visibility:visible}
+ .q42 .q42-book-mobile-page>.q38-page-media{height:100%;width:100%;padding:clamp(14px,3vw,20px)}
+ .q42 .v39-book-title{text-align:center!important;margin-bottom:1px!important}
+}
+@media (prefers-reduced-motion:reduce){.q42 .q38-book-object.q42-entrance-pending,.q42 .q38-book-object.q42-entrance-visible{opacity:1!important;filter:none!important;transform:none!important;transition:none!important}.q42 .q42-book-flip{will-change:auto!important}}
+.q42 .q42-book-pair.is-current.is-turning{background:transparent}

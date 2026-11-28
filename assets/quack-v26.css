@@ -1,0 +1,38 @@
+/* V26 focused refinement: the original poster-type art remains unchanged. */
+.q26 .statement-lines{width:min(720px,57vw)!important;max-width:calc(100vw - 34px);}
+/* Wipe-reveal travels through the whole sentence, instead of popping all text at once. */
+.q26 .statement-lines[data-reveal].is-visible .q24-quote-art{
+ animation:q26PosterLetterReveal 1.65s cubic-bezier(.22,.75,.18,1) both!important;
+}
+@keyframes q26PosterLetterReveal{
+ 0%{opacity:0;clip-path:inset(0 100% 0 0);filter:blur(3.2px)}
+ 8%{opacity:1}
+ 55%{filter:blur(0)}
+ 100%{opacity:1;clip-path:inset(0 0 0 0);filter:blur(0)}
+}
+/* Cursor interaction: stronger logo-red, faster transitions and enlarged red glyphs. */
+.q26 .q24-quote-art .q24-accent-glyph{
+ transform:scale(var(--q26-glyph-scale,1));
+ transform-origin:50% 55%;
+ filter:brightness(var(--q26-red-brightness,.79)) saturate(var(--q26-red-saturation,1.65)) drop-shadow(0 0 var(--q26-glow,0px) #d71920)!important;
+ transition:transform .17s cubic-bezier(.2,.85,.2,1),filter .17s cubic-bezier(.2,.85,.2,1);
+ will-change:transform,filter;
+}
+.q26 .q24-quote-art .q24-accent-glyph img{filter:none!important}
+.q26 .q24-quote-mobile .q24-mstrong{color:#a81d26!important;display:inline-block;transition:color .17s ease,transform .17s ease,filter .17s ease}
+.q26 .q24-quote-mobile .q24-mstrong:active{color:#ee1d27!important;filter:drop-shadow(0 0 7px #df151a75);transform:scale(1.07)}
+/* Simplified hierarchy with two columns only, keeping every cast / crew credit intact. */
+.q26 .credits-grid>.credit-column>h3{font-size:clamp(34px,3.2vw,52px);font-weight:750;letter-spacing:-.035em;color:#fff;margin:0 0 clamp(22px,2.5vw,34px);padding-bottom:12px;border-bottom:1px solid #f0d9cc69}
+.q26 .credits .c-list{margin:0;row-gap:clamp(11px,1.1vw,18px)}
+.q26 .credits .c-list .c-item{font-size:clamp(14px,1.05vw,17px);line-height:1.5}
+.q26 .credits .c-list dt{color:#d4aba6;font-weight:420}
+.q26 .credits .c-list dd{color:#fff9f6;font-weight:580}
+@media(max-width:680px){
+ .q26 .statement-lines{width:100%!important;max-width:100%!important}
+ .q26 .statement-lines[data-reveal].is-visible .q24-quote-mobile{animation:q26MobileReveal 1.6s cubic-bezier(.23,.75,.15,1) both!important}
+ @keyframes q26MobileReveal{0%{clip-path:inset(0 100% 0 0);opacity:0;filter:blur(2px)}12%{opacity:1}100%{clip-path:inset(0);opacity:1;filter:none}}
+ .q26 .q24-quote-mobile{transform:scale(.91);transform-origin:center center}
+ .q26 .credits-grid>.credit-column>h3{font-size:34px}
+ .q26 .credits .c-list .c-item{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){.q26 .statement-lines[data-reveal].is-visible .q24-quote-art,.q26 .statement-lines[data-reveal].is-visible .q24-quote-mobile{animation:none!important;clip-path:none!important;opacity:1!important;filter:none!important}}

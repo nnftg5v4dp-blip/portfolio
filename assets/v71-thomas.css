@@ -1,0 +1,8 @@
+/* Only Thomas detail hero, not the homepage. Background motion + two independently timed metadata lines. */
+body:not(.home) .v16-thomas-detail-hero .v16-thomas-detail-photo{animation:v71ThomasBg 1.65s cubic-bezier(.19,.8,.25,1) both!important;transform-origin:center center!important;}
+body:not(.home) .v16-thomas-detail-hero .v16-thomas-detail-title>p{animation:v71ThomasMeta .95s cubic-bezier(.18,.8,.2,1) .25s both!important;}
+body:not(.home) .v16-thomas-detail-hero .v16-thomas-detail-title>span{display:inline-block;animation:v71ThomasMeta 1s cubic-bezier(.18,.8,.2,1) .55s both!important;}
+@keyframes v71ThomasBg{from{transform:scale(1.15);opacity:.35;filter:brightness(.62) saturate(.95) blur(5px)}to{transform:scale(1);opacity:1;filter:brightness(.75) saturate(.95) blur(0)}}
+@keyframes v71ThomasMeta{from{opacity:0;transform:translateY(15px);filter:blur(4px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+.v47-thomas-gallery{padding-top:clamp(30px,5vw,75px)!important}
+@media(prefers-reduced-motion:reduce){body:not(.home) .v16-thomas-detail-hero .v16-thomas-detail-photo,body:not(.home) .v16-thomas-detail-hero .v16-thomas-detail-title>p,body:not(.home) .v16-thomas-detail-hero .v16-thomas-detail-title>span{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}}

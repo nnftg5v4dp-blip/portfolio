@@ -1,0 +1,143 @@
+/* V58 — homepage-only adjustments. Detail pages intentionally unchanged. */
+:root{--v58-ease:cubic-bezier(.17,.84,.25,1)}
+/* Portrait: contact links lower, noticeably gentler black overlay. */
+.v44-home .splash .hero-contact{transform:translateY(15px)!important;margin-bottom:0!important}
+.v44-home .splash .splash-art::after{
+ background:linear-gradient(to top,#080909 0%,rgba(8,9,9,.58) 12%,rgba(8,9,9,.24) 27%,transparent 49%)!important;
+}
+/* Single, fixed image per film. No backing crossfade whatsoever. */
+.v44-home.v58-single-image-wallpapers #works .v57-wallpaper,
+.v44-home.v58-single-image-wallpapers #works .v56-scene,
+.v44-home.v58-single-image-wallpapers #works .v48-fixed-cover{display:none!important;opacity:0!important;visibility:hidden!important}
+.v44-home.v58-single-image-wallpapers #works :is(#film-quack,#film-thomas,#film-reincarnate) .v16-feature-hero>img:first-child{
+ display:block!important;position:fixed!important;top:0!important;left:0!important;right:auto!important;bottom:auto!important;
+ width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;
+ object-fit:cover!important;object-position:center center!important;
+ opacity:0!important;visibility:hidden!important;pointer-events:none!important;
+ z-index:0!important;will-change:transform!important;
+ transform:translateZ(0) scale(var(--v58-wallpaper-scale,1.27))!important;
+ transform-origin:center center!important;backface-visibility:hidden!important;
+ animation:none!important;transition:none!important;filter:none!important;
+}
+.v44-home.v58-single-image-wallpapers #works :is(#film-quack,#film-thomas,#film-reincarnate) .v16-feature-hero>img.v58-visible-wallpaper:first-child{
+ opacity:1!important;visibility:visible!important;
+}
+.v44-home.v58-single-image-wallpapers #works #film-thomas .v16-feature-hero>img:first-child{
+ object-position:52% 50%!important;filter:brightness(.78) saturate(.87)!important;
+}
+.v44-home.v58-single-image-wallpapers #works #film-quack .v16-feature-hero>img:first-child{filter:brightness(.90)!important}
+.v44-home.v58-single-image-wallpapers #works #film-reincarnate .v16-feature-hero>img:first-child{filter:brightness(.77) saturate(.94)!important}
+/* Preserve correct title/scrim layering over the fixed image. */
+.v44-home.v58-single-image-wallpapers #works .v16-feature-hero .v16-hero-scrim{z-index:2!important}
+.v44-home.v58-single-image-wallpapers #works .v16-feature-hero .v18-hero-stack{z-index:4!important}
+/* Expanded, left-anchored active project, subtly quieter inactive options. */
+.v44-home #more .v16-work-card .v16-card-title b{font-size:clamp(26px,2.6vw,42px)!important;transform-origin:0 50%!important;color:rgba(255,255,255,.18)!important}
+.v44-home #more .v16-work-card.v44-current .v16-card-title b{
+ font-size:clamp(29px,3vw,49px)!important;transform:translateX(0) scale(1.10)!important;
+ color:#fff!important;text-shadow:0 0 14px rgba(255,255,255,.78),0 0 34px rgba(255,255,255,.48),0 0 65px rgba(255,255,255,.22)!important;
+}
+/* Role identity: restrained, low-saturation pills, same for both sections. */
+.v44-home #more .role-pill.v58-role,
+.v44-home #more .v44-directory-pill.v58-role{
+ --role-fg:#c5c9c8;--role-bg:rgba(160,166,165,.08);--role-stroke:rgba(160,166,165,.2);
+ border:1px solid var(--role-stroke)!important;border-left:1px solid var(--role-stroke)!important;
+ border-radius:999px!important;background:var(--role-bg)!important;
+ color:var(--role-fg)!important;box-shadow:none!important;
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ padding:4px 10px!important;font-size:clamp(9px,.74vw,11px)!important;
+ font-weight:470!important;letter-spacing:.03em!important;line-height:1.35!important;
+ transform:none!important;white-space:nowrap!important;
+}
+.v44-home #more .v58-role[data-role-hue=director]{--role-fg:#b6c8e7;--role-bg:rgba(118,151,199,.105);--role-stroke:rgba(128,160,203,.26)}
+.v44-home #more .v58-role[data-role-hue=assistant]{--role-fg:#b8bdde;--role-bg:rgba(130,130,185,.10);--role-stroke:rgba(135,137,191,.23)}
+.v44-home #more .v58-role[data-role-hue=editor]{--role-fg:#a8d4c7;--role-bg:rgba(91,164,142,.10);--role-stroke:rgba(110,166,145,.26)}
+.v44-home #more .v58-role[data-role-hue=colour]{--role-fg:#d9b8cb;--role-bg:rgba(165,108,141,.11);--role-stroke:rgba(181,129,153,.25)}
+.v44-home #more .v58-role[data-role-hue=camera]{--role-fg:#c3c2df;--role-bg:rgba(136,132,175,.10);--role-stroke:rgba(154,146,193,.25)}
+.v44-home #more .v58-role[data-role-hue=lighting]{--role-fg:#d7c3a0;--role-bg:rgba(166,135,76,.10);--role-stroke:rgba(180,149,96,.25)}
+.v44-home #more .v58-role[data-role-hue=writer]{--role-fg:#dfc5b7;--role-bg:rgba(172,128,97,.10);--role-stroke:rgba(179,142,120,.25)}
+.v44-home #more .v58-role[data-role-hue=sound]{--role-fg:#b7cec1;--role-bg:rgba(106,143,117,.10);--role-stroke:rgba(129,159,135,.25)}
+.v44-home #more .v58-role[data-role-hue=script]{--role-fg:#b9cad3;--role-bg:rgba(121,152,163,.10);--role-stroke:rgba(130,162,173,.24)}
+.v44-home #more .v16-work-card .role-badges{opacity:.36!important;gap:5px!important}
+.v44-home #more .v16-work-card.v44-current .role-badges{opacity:1!important}
+.v44-home #more .v16-work-card.v44-current .role-pill.v58-role{filter:brightness(1.18)!important;box-shadow:0 0 13px rgba(255,255,255,.055)!important}
+/* Full set, no image is cropped, and there are no intrinsic aspect-ratio tricks. */
+.v44-home #more .v46-gallery-set.v58-natural-gallery,
+.v44-home #more .v46-gallery-set.v58-natural-gallery.v46-active{
+ display:flex!important;flex-direction:column!important;justify-content:center!important;
+ gap:clamp(6px,.7vw,10px)!important;
+ overflow:hidden!important;height:100%!important;min-height:0!important;
+ padding:0!important;grid-template:none!important;
+}
+.v44-home #more .v58-natural-gallery .v32-detail-photo--lead{
+ display:flex!important;justify-content:center!important;align-items:center!important;
+ width:100%!important;min-height:0!important;flex:1 1 auto!important;
+ max-height:clamp(180px,32vw,410px)!important;margin:0!important;padding:0!important;
+ aspect-ratio:auto!important;overflow:hidden!important;position:relative!important;
+}
+.v44-home #more .v58-natural-gallery .v32-detail-photo--lead img{
+ display:block!important;width:100%!important;height:100%!important;
+ max-width:100%!important;max-height:100%!important;
+ object-fit:contain!important;object-position:center center!important;
+ transform:none!important;aspect-ratio:auto!important;
+}
+.v44-home #more .v58-natural-gallery .v57-all-stills{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ grid-auto-flow:row!important;gap:clamp(4px,.52vw,8px)!important;
+ width:100%!important;max-width:100%!important;min-width:0!important;
+ flex:0 0 auto!important;max-height:none!important;height:auto!important;
+ overflow:visible!important;scroll-snap-type:none!important;scrollbar-width:none!important;
+ justify-items:stretch!important;align-content:start!important;
+}
+.v44-home #more .v58-natural-gallery .v57-all-stills .v32-detail-photo,
+.v44-home #more .v58-natural-gallery .v57-all-stills .v32-detail-photo:nth-child(n){
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:100%!important;max-width:100%!important;min-width:0!important;
+ height:clamp(72px,9.0vw,126px)!important;
+ aspect-ratio:auto!important;flex:none!important;margin:0!important;padding:0!important;
+ overflow:hidden!important;border:0!important;border-radius:2px!important;
+ background:rgba(255,255,255,.017)!important;
+}
+.v44-home #more .v58-natural-gallery.v58-gallery-many .v32-detail-photo--lead{max-height:clamp(150px,22vw,280px)!important}
+.v44-home #more .v58-natural-gallery.v58-gallery-many .v57-all-stills .v32-detail-photo{height:clamp(63px,7.2vw,99px)!important}
+.v44-home #more .v58-natural-gallery .v57-all-stills .v32-detail-photo img{
+ width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;
+ object-fit:contain!important;object-position:center!important;aspect-ratio:auto!important;
+ transform:none!important;filter:none!important;transition:opacity .3s ease!important;
+}
+.v44-home #more .v58-natural-gallery .v57-all-stills .v32-detail-photo:hover img{transform:none!important;opacity:.92!important}
+/* Shorter, denser full project catalogue, unchanged project order. */
+.v44-home #more .v57-directory-heading{margin-bottom:clamp(20px,3vw,38px)!important}
+.v44-home #more .v30-directory-grid{grid-auto-rows:auto!important;row-gap:0!important}
+.v44-home #more .v30-directory-item{
+ min-height:0!important;height:auto!important;padding:9px 3px!important;
+ display:flex!important;align-items:center!important;
+}
+.v44-home #more .v30-directory-info{gap:6px!important}
+.v44-home #more .v30-directory-info h4{line-height:1.2!important}
+.v44-home #more .v30-directory-info p{display:flex!important;flex-wrap:wrap!important;gap:4px!important;line-height:1.2!important}
+.v44-home #more .v30-directory-section{margin-bottom:clamp(28px,3.7vw,54px)!important}
+/* Awards: one time entrance with subtle stagger, respects reduced motion. */
+.v44-home #awards .v58-award-reveal{opacity:1;transform:none}
+@media(prefers-reduced-motion:no-preference){
+ .v44-home #awards .v58-award-reveal:not(.v58-in-view){opacity:.20!important;transform:translate3d(0,28px,0) scale(.97)!important}
+ .v44-home #awards .v58-award-reveal.v58-in-view{
+  opacity:1!important;transform:translate3d(0,0,0) scale(1)!important;
+  transition:opacity .9s var(--v58-ease) var(--v58-delay,0ms),transform 1.15s var(--v58-ease) var(--v58-delay,0ms)!important;
+ }
+}
+@media(max-width:720px){
+ .v44-home .splash .hero-contact{transform:translateY(10px)!important}
+ .v44-home #more .v16-work-card .v16-card-title b{font-size:clamp(18px,4.8vw,27px)!important}
+ .v44-home #more .v16-work-card.v44-current .v16-card-title b{font-size:clamp(21px,5.8vw,31px)!important;transform:scale(1.055)!important}
+ .v44-home #more .v46-gallery-set.v58-natural-gallery{gap:5px!important;justify-content:flex-start!important}
+ .v44-home #more .v58-natural-gallery .v32-detail-photo--lead{flex:0 1 auto!important;max-height:clamp(120px,33vw,220px)!important}
+ .v44-home #more .v58-natural-gallery .v57-all-stills .v32-detail-photo{height:clamp(42px,12vw,68px)!important}
+ .v44-home #more .v58-natural-gallery.v58-gallery-many .v32-detail-photo--lead{max-height:clamp(120px,27vw,180px)!important}
+ .v44-home #more .v58-natural-gallery.v58-gallery-many .v57-all-stills .v32-detail-photo{height:clamp(35px,10vw,56px)!important}
+ .v44-home #more .v30-directory-item{padding:8px 2px!important}
+ .v44-home #more .role-pill.v58-role,.v44-home #more .v44-directory-pill.v58-role{font-size:9px!important;padding:3px 6px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .v44-home #works .v16-feature-hero>img.v58-visible-wallpaper:first-child{transform:scale(1.08)!important}
+ .v44-home #awards .v58-award-reveal{opacity:1!important;transform:none!important;transition:none!important}
+}

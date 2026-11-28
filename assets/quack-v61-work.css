@@ -1,0 +1,78 @@
+/* V61: Quack detail refinements requested after V60. */
+/* Prominent but fluid stationary-center logo entrance: scale / focus only. */
+.q43 .quack-poster-lockup>.film-logo.v57-film-logo{
+ animation:v61LogoFocus 2.55s cubic-bezier(.14,.84,.22,1) both!important;
+ transform-origin:50% 50%!important;will-change:transform,opacity,filter!important;
+}
+@keyframes v61LogoFocus{
+ 0%{transform:translate3d(clamp(15px,2.5vw,40px),0,0) scale(.22);opacity:.08;filter:blur(29px)}
+ 30%{opacity:.74;filter:blur(18px)}
+ 67%{opacity:1;filter:blur(5px)}
+ 100%{transform:translate3d(clamp(15px,2.5vw,40px),0,0) scale(1);opacity:1;filter:blur(0)}
+}
+/* Only the two small hero metadata lines move upward; leave logo and rest alone. */
+.q43 .film-hero .film-hero-footer{transform:translate3d(0,-24px,0)!important}
+/* True rotation of ONE arrow, not opacity swapping of two arrows. */
+.q43 .v60-back .v60-hover-arrow,.q43 .v60-home-arrow .v60-hover-arrow,.q43 .v60-card-arrow .v60-hover-arrow{display:none!important;opacity:0!important}
+.q43 .v60-back .v60-idle-arrow,.q43 .v60-home-arrow .v60-idle-arrow,.q43 .v60-card-arrow .v60-idle-arrow{
+ display:inline-block!important;opacity:1!important;
+ transform:rotate(0deg)!important;transform-origin:center!important;
+ transition:transform .53s cubic-bezier(.16,.88,.22,1)!important;
+}
+.q43 :is(.v60-back,.v60-home-link):is(:hover,:focus-visible) .v60-idle-arrow{opacity:1!important;transform:rotate(-45deg)!important}
+.q43 .next-film:is(:hover,:focus-visible) .v60-card-arrow .v60-idle-arrow{opacity:1!important;transform:rotate(45deg)!important}
+.q43 .film-back.v60-back{position:fixed!important;z-index:1000!important;top:max(20px,env(safe-area-inset-top,20px))!important}
+/* The card receives exactly one scroll-triggered physical lift. */
+.q43 #story .v39-story-card.v61-card-armed{
+ opacity:0!important;transform:translate3d(0,164px,0) scale(.97)!important;
+ filter:blur(9px)!important;animation:none!important;transition:none!important;
+}
+.q43 #story .v39-story-card.v61-card-armed.v61-card-play{
+ animation:v61StoryRise 1.55s cubic-bezier(.15,.87,.21,1) both!important;
+ transition:none!important;
+}
+@keyframes v61StoryRise{
+ 0%{opacity:0;transform:translate3d(0,164px,0) scale(.97);filter:blur(9px)}
+ 38%{opacity:.8;filter:blur(2px)}
+ 100%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
+}
+/* Red atmospheric texture gradually darkens into the stills, then recovers. 
+   The exact edge color matches neighboring crimson sections — no stripe. */
+.q43 #stills.film-stills{
+ margin-top:-2px!important;margin-bottom:-2px!important;
+ background:linear-gradient(180deg,
+ #270a09 0%,#260b0a 6%,#190807 17%,#090505 32%,
+ #040404 46%,#040404 66%,#100606 80%,#210907 93%,#270a09 100%)!important;
+}
+.q43 #stills .section-head{background:transparent!important}
+.q43 #stills .q19-film-grid{background:transparent!important}
+.q43 #quack-awards{background:linear-gradient(180deg,#270a09 0%,#34100e 25%,#32100d 80%,#270a09 100%)!important}
+/* Purposeful, section-specific typographic reveals, each limited to text. */
+.q43 .v61-title{
+ opacity:0!important;filter:blur(7px)!important;
+ transform:translate3d(0,42px,0)!important;transform-origin:50% 50%!important;
+ transition:none!important;
+}
+.q43 .v61-title.v61-title-in{
+ opacity:1!important;filter:blur(0)!important;transform:none!important;
+ transition:opacity 1.03s ease,filter 1.16s ease,transform 1.25s cubic-bezier(.15,.88,.24,1),letter-spacing 1.3s ease!important;
+}
+.q43 #stills .v61-title{letter-spacing:.28em!important;transform:scale(.91) translateY(28px)!important}
+.q43 #stills .v61-title.v61-title-in{letter-spacing:normal!important;transform:none!important}
+.q43 #quack-awards .v61-title{transform:translateY(55px) scale(.86)!important;text-shadow:0 0 0 transparent!important}
+.q43 #quack-awards .v61-title.v61-title-in{transform:none!important;text-shadow:0 0 35px rgba(255,245,240,.16)!important}
+.q43 #production .v61-title{transform:perspective(850px) rotateX(-68deg) translateY(24px)!important;transform-origin:center bottom!important}
+.q43 #production .v61-title.v61-title-in{transform:perspective(850px) rotateX(0deg) translateY(0)!important}
+.q43 #behind .v61-title{transform:perspective(950px) rotateY(88deg)!important;transform-origin:center center!important}
+.q43 #behind .v61-title.v61-title-in{transform:perspective(950px) rotateY(0)!important}
+.q43 #credits .v61-title{letter-spacing:.21em!important;transform:translateY(25px)!important}
+.q43 #credits .v61-title.v61-title-in{letter-spacing:normal!important;transform:none!important}
+@media(max-width:720px){
+ .q43 .film-hero .film-hero-footer{transform:translateY(-13px)!important}
+ .q43 #story .v39-story-card.v61-card-armed{transform:translate3d(0,108px,0) scale(.98)!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .q43 .quack-poster-lockup>.film-logo.v57-film-logo{animation:none!important;opacity:1;filter:none;transform:translate3d(clamp(15px,2.5vw,40px),0,0)}
+ .q43 #story .v39-story-card.v61-card-armed,.q43 .v61-title{opacity:1!important;filter:none!important;transform:none!important;animation:none!important;transition:none!important}
+ .q43 .v60-back .v60-idle-arrow,.q43 .v60-card-arrow .v60-idle-arrow{transition:none!important}
+}

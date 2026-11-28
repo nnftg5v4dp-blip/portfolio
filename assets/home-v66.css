@@ -1,0 +1,10 @@
+/* V66: isolated hero CTA and portrait; feature plates unchanged. */
+.v44-home .splash .splash-art{right:0!important;transform-origin:100% 50%!important;animation:v66Portrait 1.65s cubic-bezier(.16,.84,.24,1) both!important}
+@keyframes v66Portrait{from{opacity:0;scale:.84}to{opacity:1;scale:1}}
+@media(max-width:767px){.v44-home .splash .splash-art{right:-35vw!important;animation-name:v66PortraitMobile!important}@keyframes v66PortraitMobile{from{opacity:0;scale:.84}to{opacity:.56;scale:1}}}
+.v44-home #works .v16-feature-hero .v18-hero-cta,.v44-home #works .v16-feature-hero:is(:hover,:focus-visible) .v18-hero-cta{pointer-events:auto!important;background:rgba(11,10,10,.24)!important;border-color:rgba(247,238,233,.66)!important;box-shadow:none!important;transform:none!important;scale:1!important;gap:10px!important}
+.v44-home #works .v16-feature-hero .v18-hero-cta:hover{background:rgba(255,255,255,.17)!important;border-color:#fff!important;box-shadow:0 0 18px #ffffff22!important}
+.v44-home #works .v16-feature-hero .v18-hero-cta .cta-arrow,.v44-home #works .v16-feature-hero:is(:hover,:focus-visible) .v18-hero-cta .cta-arrow{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:20px!important;height:20px!important;transform:rotate(0deg)!important;transform-origin:center!important;transition:transform .42s cubic-bezier(.2,.8,.2,1)!important;pointer-events:none!important}
+.v44-home #works .v16-feature-hero .v18-hero-cta:hover .cta-arrow{transform:rotate(45deg)!important}
+.v44-home #awards #awards-heading::after{content:'🏆';display:inline-block;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;font-size:.62em;vertical-align:.12em;margin-left:.32em;letter-spacing:0;text-shadow:none;}
+@media(prefers-reduced-motion:reduce){.v44-home .splash .splash-art{animation:none!important;scale:1!important}}

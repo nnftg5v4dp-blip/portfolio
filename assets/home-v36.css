@@ -1,0 +1,74 @@
+/* V36 — TRUE fixed-to-viewport cinema backgrounds (Quack, Thomas, Reincarnate)
+ * NOT sticky; NOT inside any scrolling scene / transformed ancestor.
+ * An independent body-level fixed layer holds its position while foreground
+ * content scrolls normally. JS changes ONLY the background image and scale. */
+.v36-home #v36-viewport-backdrop{
+ position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;
+ height:100dvh!important;top:0!important;left:0!important;overflow:hidden!important;
+ z-index:1!important;pointer-events:none!important;opacity:0;
+ background:#090708!important;
+ transition:opacity .38s ease-out!important;
+ contain:layout paint style!important;
+}
+.v36-home #v36-viewport-backdrop.v36-visible{opacity:1}
+.v36-home #v36-viewport-backdrop .v36-film-photo{
+ position:absolute!important;inset:0!important;
+ width:100%!important;height:100%!important;
+ background-image:var(--v36-bg-image,none)!important;
+ background-position:50% 50%!important;background-repeat:no-repeat!important;
+ background-size:cover!important;
+ transform:scale(var(--v36-scale,1.24))!important;
+ transform-origin:center center!important;
+ filter:var(--v36-photo-filter,none)!important;
+ transition:none!important;will-change:transform!important;
+}
+.v36-home #v36-viewport-backdrop .v36-film-shade{
+ position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(180deg,rgba(0,0,0,.08),transparent 35%,rgba(0,0,0,.20) 65%,rgba(0,0,0,.55));
+}
+/* Allow fixed plane to be seen, while keeping all film typography above it. */
+.v36-home .v16-selected{background:transparent!important;isolation:auto!important}
+.v36-home .v16-selected .v16-section-intro{background:#080909!important;position:relative;z-index:3}
+.v36-home .v16-feature{background:transparent!important;isolation:auto!important}
+.v36-home .v34-stage-runway{
+ display:block!important;position:relative!important;height:170svh!important;
+ min-height:0!important;overflow:visible!important;isolation:auto!important;
+ background:transparent!important;
+}
+.v36-home .v34-stage-runway>.v16-feature-hero{
+ display:block!important;position:absolute!important;top:0!important;left:0!important;
+ margin:0!important;height:100svh!important;min-height:0!important;width:100%!important;
+ z-index:2!important;overflow:visible!important;isolation:auto!important;contain:none!important;
+ background:transparent!important;background-image:none!important;
+ transform:none!important;animation:none!important;
+}
+/* Remove ALL former photograph implementations on the hero. */
+.v36-home .v34-stage-runway>.v16-feature-hero::before,
+.v36-home .v34-stage-runway>.v16-feature-hero:hover::before,
+.v36-home .v34-stage-runway>.v16-feature-hero::after,
+.v36-home .v34-stage-runway>.v16-feature-hero .v16-hero-scrim,
+.v36-home .v34-stage-runway>.v16-feature-hero>img:first-child{
+ display:none!important;content:none!important;opacity:0!important;
+}
+.v36-home .v34-stage-runway>.v16-feature-hero .v18-hero-stack{
+ position:absolute!important;z-index:4!important;transform:translateX(-50%)!important;
+ animation:none!important;
+}
+/* Raise foreground OVER the viewport photo; but NOT the whole main page. */
+.v36-home .v16-feature .v34-stage-runway>.v16-feature-hero {z-index:3!important}
+.v36-home .v16-feature .v18-strip,
+.v36-home .v16-feature .v28-film-intro{
+ background:#080909!important;position:relative!important;z-index:3!important;
+}
+.v36-home #site-header{z-index:40!important}
+.v36-home .v16-more,.v36-home .v16-awards,.v36-home .footer{position:relative!important;z-index:3!important}
+/* Logo is unchanged from V35, including its own original aspect ratio and lower location. */
+.v36-home #film-quack .v18-hero-stack .v16-quack-logo{top:clamp(42px,7svh,77px)!important;height:auto!important;object-fit:contain!important;transform:none!important}
+@media(max-width:780px){
+ .v36-home .v34-stage-runway{height:155svh!important}
+ .v36-home #film-quack .v18-hero-stack .v16-quack-logo{top:clamp(28px,5.5svh,54px)!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .v36-home .v34-stage-runway{height:115svh!important}
+ .v36-home #v36-viewport-backdrop .v36-film-photo{transform:scale(1)!important;will-change:auto!important}
+}

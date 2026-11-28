@@ -1,0 +1,67 @@
+/* V35 — Background pinned, foreground free to scroll.
+   The photographic plane stays fixed within each feature runway. Logo/metadata/buttons
+   remain in the *normal scrolling foreground*, and only photo scale is scroll-driven. */
+.v35-home .v34-stage-runway{
+  position:relative!important; height:170svh!important; min-height:0!important;
+  overflow:visible!important; isolation:isolate!important; display:block!important;
+}
+.v35-home .v34-stage-runway>.v35-fixed-backdrop{
+  position:sticky!important; top:0!important; display:block!important;
+  width:100%!important; height:100svh!important; overflow:hidden!important;
+  pointer-events:none!important; z-index:0!important; background:#100b0c;
+}
+.v35-home .v35-fixed-photo{
+  position:absolute; inset:0; background-position:center center; background-size:cover;
+  background-repeat:no-repeat; transform-origin:50% 50%;
+  transform:scale(var(--v35-photo-scale,1.24));
+  transition:none!important; will-change:transform;
+}
+.v35-home #film-quack .v35-fixed-photo{background-image:url('home-quack.webp')}
+.v35-home #film-thomas .v35-fixed-photo{background-image:url('home-bts.webp');filter:grayscale(1) brightness(.55) contrast(1.12)}
+.v35-home #film-reincarnate .v35-fixed-photo{background-image:url('rebirth-hero.webp');filter:brightness(.79) saturate(.9)}
+.v35-home .v35-fixed-backdrop::after{
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(180deg,rgba(0,0,0,.08) 0%,transparent 36%,rgba(0,0,0,.2) 65%,rgba(0,0,0,.45) 100%);
+  pointer-events:none;
+}
+/* Negative margin overlaps the normal-flow hero with the sticky photograph.
+   Unlike V34, the hero itself is NOT sticky: its text naturally exits upwards. */
+.v35-home .v34-stage-runway>.v16-feature-hero{
+  display:block!important; position:relative!important; top:auto!important;
+  left:auto!important; width:100%!important; height:100svh!important;
+  min-height:0!important; max-height:none!important;
+  margin:-100svh 0 0!important;
+  background:transparent!important; background-image:none!important;
+  background-attachment:scroll!important;
+  contain:none!important; overflow:visible!important;
+  z-index:1!important; transform:none!important; animation:none!important;
+}
+.v35-home .v34-stage-runway>.v16-feature-hero::before,
+.v35-home .v34-stage-runway>.v16-feature-hero:hover::before{
+  content:none!important; display:none!important; background:none!important;
+  transform:none!important; animation:none!important;
+}
+/* The source <img> is deliberately hidden: the sticky plane is the only background. */
+.v35-home .v34-stage-runway>.v16-feature-hero>img:first-child{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+.v35-home .v34-stage-runway>.v16-feature-hero .v18-hero-stack{
+  transform:translateX(-50%)!important; animation:none!important;
+}
+/* Preserve the V34 Quack logo placement and natural proportions unchanged. */
+.v35-home #film-quack .v18-hero-stack .v16-quack-logo{
+  top:clamp(42px,7svh,77px)!important; transform:none!important;
+  height:auto!important; object-fit:contain!important;
+}
+@media(max-width:780px){
+  .v35-home .v34-stage-runway{height:155svh!important}
+  .v35-home #film-quack .v18-hero-stack .v16-quack-logo{top:clamp(28px,5.5svh,54px)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .v35-home .v34-stage-runway{height:115svh!important}
+  .v35-home .v35-fixed-photo{transform:scale(1)!important;will-change:auto!important}
+}
+/* Keep the dark overlay with the sticky photograph, not with the moving text layer.
+   Otherwise the moving hero's bottom edge draws an obvious horizontal seam. */
+.v35-home .v34-stage-runway>.v16-feature-hero::after,
+.v35-home .v34-stage-runway>.v16-feature-hero .v16-hero-scrim{
+  content:none!important;display:none!important;
+}

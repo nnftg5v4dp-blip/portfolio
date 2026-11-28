@@ -1,0 +1,48 @@
+/* V37 — return ONLY film cover behaviour to the PRE-ZOOM (V28/V29) layout.
+   Images are viewport-anchored background attachments. Foreground remains
+   regular document flow. No zoom transforms, no scroll JS, no sticky runways. */
+.v37-home .v16-feature{isolation:auto!important;transform:none!important}
+.v37-home #film-quack .v16-feature-hero,
+.v37-home #film-thomas .v16-feature-hero,
+.v37-home #film-reincarnate .v16-feature-hero{
+ position:relative!important;top:auto!important;left:auto!important;
+ display:block!important;overflow:hidden!important;isolation:isolate!important;
+ width:100%!important;height:min(86svh,1000px)!important;min-height:500px!important;
+ margin:0!important;transform:none!important;animation:none!important;
+ background-attachment:fixed!important;
+ background-repeat:no-repeat!important;background-position:center center!important;
+ background-size:cover!important;contain:none!important;
+}
+.v37-home #film-quack .v16-feature-hero{background-image:url('home-quack.webp')!important}
+.v37-home #film-thomas .v16-feature-hero{
+ background-image:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),url('home-bts.webp')!important;
+ background-blend-mode:normal!important;
+}
+.v37-home #film-reincarnate .v16-feature-hero{
+ background-image:linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,.15)),url('rebirth-hero.webp')!important;
+}
+/* Remove the V30–V33 transformed pseudo-image; use native fixed attachment as in V29. */
+.v37-home .v16-feature-hero::before,
+.v37-home .v16-feature-hero:hover::before{
+ display:none!important;content:none!important;animation:none!important;
+ transition:none!important;transform:none!important;
+}
+.v37-home .v16-feature-hero>img:first-child{display:none!important}
+.v37-home .v16-feature-hero .v18-hero-stack{
+ position:absolute!important;z-index:5!important;
+ transform:translateX(-50%)!important;
+}
+/* Keep V36's lower Quack logo position, not its background architecture. */
+.v37-home #film-quack .v18-hero-stack .v16-quack-logo{
+ top:clamp(42px,7svh,77px)!important;height:auto!important;
+ object-fit:contain!important;transform:none!important;
+}
+@media(max-width:780px){
+ .v37-home #film-quack .v16-feature-hero,
+ .v37-home #film-thomas .v16-feature-hero,
+ .v37-home #film-reincarnate .v16-feature-hero{
+  height:78svh!important;min-height:480px!important;
+  background-attachment:scroll!important; /* Mobile Safari compatibility, native legacy behaviour. */
+ }
+ .v37-home #film-quack .v18-hero-stack .v16-quack-logo{top:clamp(28px,5.5svh,54px)!important}
+}

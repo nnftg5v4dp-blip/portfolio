@@ -1,0 +1,85 @@
+/* V18: immersive film opening / borderless photography. */
+.v18-scroll-cue{position:absolute;left:50%;bottom:0;transform:translateX(-50%);font-family:Arial,sans-serif;font-weight:200;font-size:clamp(26px,3.5vw,42px);line-height:1;color:rgba(255,255,255,.58);text-shadow:0 0 22px rgba(255,255,255,.13);animation:v18-cue 2.6s cubic-bezier(.45,0,.2,1) infinite;transition:color .35s;min-height:48px;min-width:60px;display:flex;align-items:center;justify-content:center}
+.v18-scroll-cue:hover{color:#fff}
+.hero-bottom{justify-content:center;bottom:clamp(22px,4vh,50px)}
+@keyframes v18-cue{0%,100%{opacity:.46;transform:translate(-50%,0)}45%{opacity:.82;transform:translate(-50%,11px)}}
+/* Selected header deliberately removed: the very next image follows the intro */
+.v16-selected{padding:0}
+.v16-feature{padding:0 0 clamp(84px,10vw,155px)}
+.v16-feature-hero{min-height:500px;height:min(86svh,1000px)}
+.v16-feature-hero>img:first-child{transform:scale(1.035)}
+.v18-hero-stack{position:absolute;z-index:4;bottom:clamp(62px,10vh,135px);left:var(--v16-pad);display:flex;flex-direction:column;align-items:flex-start;gap:0;max-width:min(82%,1000px);pointer-events:none}
+.v18-hero-stack .v16-quack-logo{position:static!important;inset:auto!important;margin:0 0 -14px -9px;width:clamp(270px,37vw,590px)!important;max-height:32vh;max-width:100%!important;transform:none!important;object-fit:contain;filter:none!important;pointer-events:none}
+.v18-hero-stack .v16-thomas-word,.v18-hero-stack .v16-rebirth-word{position:static;inset:auto;font-size:clamp(85px,13vw,210px);line-height:.84;margin:0 0 26px;white-space:nowrap;letter-spacing:-.075em}
+.v18-hero-stack .v16-rebirth-word{font-size:clamp(95px,16vw,230px)}
+html[lang=en] .v18-hero-stack .v16-rebirth-word{font-size:clamp(66px,10vw,155px)}
+.v18-hero-meta{font-size:clamp(12px,1.05vw,16px);color:#e6e6e3;letter-spacing:.02em;line-height:1.5;text-shadow:0 2px 13px rgba(0,0,0,.45)}
+.v18-hero-cta{display:inline-flex;gap:40px;align-items:center;justify-content:space-between;margin-top:clamp(20px,3vh,37px);background:rgba(255,255,255,.95);border:1px solid transparent;color:#101113;border-radius:100px;padding:13px 20px 13px 23px;min-width:152px;font-size:13px;letter-spacing:.01em;box-shadow:0 7px 44px rgba(0,0,0,.16);transition:background .4s,color .4s,transform .7s cubic-bezier(.16,1,.3,1),box-shadow .5s}
+.v18-hero-cta>span{font-size:18px;font-weight:300;transition:transform .65s cubic-bezier(.16,1,.3,1)}
+.v16-feature-hero:hover .v18-hero-cta,.v16-feature-hero:focus-visible .v18-hero-cta{background:#fff;box-shadow:0 10px 50px rgba(0,0,0,.4);transform:translateY(-3px)}
+.v16-feature-hero:hover .v18-hero-cta>span{transform:translate(3px,-3px)}
+.v18-strip{position:relative;margin:clamp(16px,2vw,34px) 0 0;overflow:hidden}
+.v18-strip-track{display:flex;overflow-x:auto;overflow-y:hidden;gap:clamp(8px,1.3vw,18px);padding:0 var(--v16-pad);scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;overscroll-behavior-x:contain;outline-offset:-6px}
+.v18-strip-track::-webkit-scrollbar{display:none}
+.v18-strip-slide{position:relative;flex:0 0 clamp(290px,33vw,620px);height:clamp(165px,23vw,360px);background:#141516;overflow:hidden;display:flex;justify-content:center;align-items:center}
+.v18-strip-slide img{width:100%;height:100%;object-fit:cover;filter:none;transition:transform .9s cubic-bezier(.16,1,.3,1)}
+.v18-strip-slide:hover img{transform:scale(1.045)}
+.v18-strip-slide.v16-still-hold{padding:0;justify-content:center;align-items:center;color:#818887;font-size:13px;text-align:center}
+.v18-strip-controls{display:flex;justify-content:end;gap:7px;margin:13px var(--v16-pad) 0}
+.v18-strip-btn{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(255,255,255,.3);font-size:20px;font-weight:300;color:#ededeb;transition:background .3s,color .3s,border-color .3s}
+.v18-strip-btn:hover{background:#e8e8e3;color:#141414;border-color:#e8e8e3}
+/* Xiaohongshu-like straight vertical masonry: no offset gimmicks */
+.v16-more{padding-top:clamp(24px,4vw,65px)}
+.v16-more-heading h2{font-size:clamp(65px,9.2vw,138px);line-height:1}
+.v16-more-grid{display:block;columns:3;column-gap:clamp(12px,1.7vw,26px)}
+.v16-work-card,.v16-work-card:nth-child(n){display:inline-block;width:100%;break-inside:avoid;grid-column:auto;align-self:auto;padding:0;margin:0 0 clamp(24px,3vw,49px);vertical-align:top;text-align:left}
+.v16-card-media{border-radius:4px;aspect-ratio:1.14}
+.v16-work-card:nth-child(2) .v16-card-media{aspect-ratio:.98}
+.v16-work-card:nth-child(3) .v16-card-media{aspect-ratio:1.47}
+.v16-work-card:nth-child(4) .v16-card-media{aspect-ratio:1.2}
+.v16-work-card:nth-child(5) .v16-card-media{aspect-ratio:1.39}
+.v16-work-card:nth-child(6) .v16-card-media{aspect-ratio:.91}
+.v16-card-title{display:block;margin-top:12px}
+.v16-card-title b{display:block;font-size:clamp(18px,2.3vw,27px);line-height:1.16;font-weight:520}
+.v16-card-title small{display:block;text-align:left;margin-top:5px;color:#999;line-height:1.4}
+.v16-archive-area{position:relative;z-index:3}
+.v16-archive-toggle{cursor:pointer;pointer-events:auto;position:relative;z-index:1}
+.v16-archive-list:not([hidden]){display:grid}
+.v16-archive-link{cursor:pointer;pointer-events:auto}
+/* Preview on pointer hover: centred, silent, non-blocking, not a new page. */
+.v18-hover-preview{position:fixed;inset:0;z-index:65;display:grid;place-items:center;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .36s ease,visibility .36s}
+.v18-hover-preview.is-visible{opacity:1;visibility:visible}
+.v18-hover-shade{position:absolute;inset:0;background:rgba(1,1,1,.18);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.v18-hover-panel{position:relative;width:min(560px,43vw);box-shadow:0 32px 130px rgba(0,0,0,.55);background:#121313;transform:scale(.94) translateY(12px);transition:transform .5s cubic-bezier(.16,1,.3,1);border:1px solid rgba(255,255,255,.16);overflow:hidden}
+.v18-hover-preview.is-visible .v18-hover-panel{transform:scale(1) translateY(0)}
+.v18-hover-media{aspect-ratio:1.48;background:#191a1a;display:grid;place-items:center}
+.v18-hover-media img{width:100%;height:100%;object-fit:cover;transition:opacity .35s ease}
+.v18-hover-media img.is-fading{opacity:.12}
+.v18-hover-missing{display:grid;place-items:center;width:100%;height:100%;font-size:14px;letter-spacing:.08em;color:#757d7a;background:radial-gradient(ellipse at 50% 38%,#252727,#111313 74%);text-align:center;padding:25px}
+.v18-hover-caption{padding:16px 21px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.v18-hover-caption strong{font-size:21px;letter-spacing:-.035em;font-weight:500}
+.v18-hover-caption span{font-size:11px;color:#a7aba8}
+/* Awards from authentic uploaded files; don't add clicking or lightbox */
+.v16-cert{pointer-events:none!important;user-select:none;cursor:default}
+.v16-awards-notes{grid-template-columns:repeat(4,minmax(0,1fr));font-size:10px;gap:12px 18px}
+@media(max-width:1000px){.v16-more-grid{columns:2}.v16-awards-notes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:780px){
+ .v16-feature{padding-bottom:85px}
+ .v16-feature-hero{height:78svh;min-height:480px}
+ .v18-hero-stack{left:22px;right:22px;max-width:calc(100% - 44px);bottom:clamp(45px,8vh,100px)}
+ .v18-hero-stack .v16-quack-logo{width:min(88vw,490px)!important;margin:0 0 -4px -5px;max-height:33svh}
+ .v18-hero-stack .v16-thomas-word{font-size:clamp(56px,14vw,100px);margin-bottom:18px}
+ .v18-hero-stack .v16-rebirth-word{font-size:clamp(72px,20vw,130px);margin-bottom:18px}
+ html[lang=en] .v18-hero-stack .v16-rebirth-word{font-size:clamp(40px,10vw,76px)}
+ .v18-hero-meta{font-size:11px}
+ .v18-hero-cta{margin-top:20px;padding:11px 18px;min-width:140px;font-size:12px}
+ .v18-strip-slide{flex-basis:76vw;height:clamp(210px,51vw,360px)}
+ .v18-strip-controls{margin-top:14px}
+ .v16-more-grid{columns:2;column-gap:12px}
+ .v16-work-card,.v16-work-card:nth-child(n){margin-bottom:26px}
+ .v16-card-title b{font-size:clamp(17px,4.2vw,22px)}
+ .v16-card-title small{font-size:10px}
+ .v16-awards-notes{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .v18-hover-preview{display:none}
+}
+@media(prefers-reduced-motion:reduce){.v18-scroll-cue{animation:none!important}.v18-hover-preview,.v18-hover-panel,.v18-hero-cta{transition:none!important}}

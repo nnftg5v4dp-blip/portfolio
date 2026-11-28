@@ -1,0 +1,9 @@
+/* V48: preserve the original crimson logo colour: no blend, invert,
+   brightness stacking, blur or animation that might disappear in WebKit. */
+.q43 .quack-poster-lockup > img.film-logo{
+ visibility:visible!important;opacity:1;mix-blend-mode:normal!important;
+ filter:none;-webkit-filter:none;
+ animation:none!important;transition:none!important;
+ transform:none;scale:1;
+ backface-visibility:visible!important;-webkit-backface-visibility:visible!important;
+}

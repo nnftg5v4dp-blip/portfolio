@@ -1,0 +1,53 @@
+/* V28 home: calm cinematic layout, actual image proportions */
+.name-emoji-sequence{display:none!important}
+.home-name{font-variant-numeric:tabular-nums;white-space:nowrap;overflow:visible}
+.home-name .v28-cipher-cell{display:inline-block;min-width:1em;white-space:nowrap;vertical-align:baseline;opacity:1;transform:none!important;filter:none!important;animation:none!important;transition:opacity .2s ease,color .2s ease}
+.home-name .v28-cipher-cell.is-scrambling{color:#c5c5c5}
+.home-name .v28-cipher-cell.is-locked{color:#fff}
+/* Fixed visual backgrounds for each feature. Background remains independent of moving content. */
+.v16-feature-hero{background-size:cover;background-position:center;background-attachment:fixed;isolation:isolate}
+#film-quack .v16-feature-hero{background-image:url('home-quack.webp')}
+#film-thomas .v16-feature-hero{background-image:url('home-bts.webp')}
+#film-reincarnate .v16-feature-hero{background-image:url('rebirth-hero.webp')}
+.v16-feature-hero>img:first-child{opacity:0!important;pointer-events:none}
+/* natural logo and centred vertical grouping */
+.v18-hero-stack{display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;text-align:center!important;gap:3px!important}
+#film-quack .v18-hero-stack{bottom:clamp(35px,5.8vh,65px)!important}
+#film-quack .v18-hero-stack .v16-quack-logo{margin:0 auto -18px!important;max-height:31vh!important;width:clamp(265px,36vw,520px)!important;object-fit:contain!important;transform:none!important}
+#film-quack .v18-hero-meta{order:2;margin-top:0!important}
+#film-quack .v18-hero-cta{order:3}
+.v28-rebirth-logo{display:block!important;max-width:min(37vw,330px);width:auto;height:clamp(105px,17vw,220px)!important;object-fit:contain!important;filter:drop-shadow(0 5px 17px #000c);margin:0 auto 4px}
+/* New minimal text-only link, vertically and horizontally balanced */
+.v18-hero-cta{min-width:0!important;padding:11px 2px!important;border:0!important;border-bottom:1px solid #ffffff8c!important;border-radius:0!important;background:transparent!important;color:#fff!important;box-shadow:none!important;display:inline-flex!important;justify-content:center!important;align-items:center!important;gap:24px!important;font-size:13px!important;letter-spacing:.11em;margin-top:10px!important;line-height:1.3!important;transition:gap .32s cubic-bezier(.2,.9,.2,1),border-color .3s!important}
+.v18-hero-cta .cta-arrow{font-size:17px!important;line-height:1!important}
+.v16-feature-hero:hover .v18-hero-cta{transform:none!important;gap:35px!important;background:transparent!important;border-color:white!important;box-shadow:none!important}
+.v16-feature-hero:hover .cta-arrow{transform:translate(4px,-2px)!important}
+/* Hide outdated gallery arrows; keep full natural image ratio with consistent height. */
+.v18-strip-controls{display:none!important}
+.v18-strip-slide{height:clamp(135px,18vw,230px)!important;width:auto!important;object-fit:contain!important}
+/* Bilingual film info: independent page component below Quack strip */
+.v28-film-intro{border-top:1px solid #2d2d2d;display:grid;grid-template-columns:minmax(180px,36%) minmax(0,1fr);gap:8px clamp(20px,3vw,54px);padding:clamp(30px,5vw,74px) clamp(24px,4vw,75px) clamp(45px,7vw,100px);align-items:start;background:#090909}
+.v28-film-facts{font-weight:300;font-size:clamp(25px,4.2vw,64px);letter-spacing:-.065em;white-space:nowrap;line-height:1.1}
+.v28-film-intro p{margin:0;font-weight:300;font-size:clamp(12px,1.25vw,17px);line-height:1.7;text-align:left;max-width:850px}
+.v28-film-intro .v28-film-english{grid-column:2;color:#b4b4b4;font-size:clamp(11px,1vw,14px);line-height:1.55;margin-top:7px}
+/* Full catalog shown by default, tighter scale 5 per desktop row */
+.v16-archive-area{margin-top:45px!important}
+.v16-archive-toggle{display:none!important}
+.v27-archive-grid.v28-always-open{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:27px 13px!important;overflow:visible!important;padding:15px 0 55px!important}
+.v28-always-open .v27-archive-card{opacity:1!important;filter:none!important;transform:none!important;transition:background .25s!important;animation:none!important;cursor:default!important}
+.v28-always-open .v27-archive-card strong{font-size:clamp(12px,1.15vw,16px)!important;margin:9px 0 5px!important;line-height:1.3}
+.v28-always-open .v27-placeholder{font-size:9px!important;aspect-ratio:16/10;background:#161818}
+.v28-always-open .role-badges{gap:3px!important}
+.v28-always-open .role-pill{font-size:9px!important;padding:3px 5px!important}
+.v28-always-open .v27-card-detail{display:none!important}
+@media(max-width:900px){.v27-archive-grid.v28-always-open{grid-template-columns:repeat(3,minmax(0,1fr))!important}.v16-feature-hero{background-attachment:scroll}.v28-film-intro{grid-template-columns:1fr}.v28-film-intro .v28-film-english{grid-column:1}.v28-film-facts{font-size:clamp(25px,7vw,43px)}.v28-rebirth-logo{height:155px!important;max-width:55vw}}
+@media(max-width:520px){.v27-archive-grid.v28-always-open{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:21px 10px!important}.v28-film-intro{padding:27px 20px 55px}.v18-strip-slide{height:148px!important}.v28-rebirth-logo{height:125px!important;max-width:65vw}}
+@media(prefers-reduced-motion:reduce){.home-name .v28-cipher-cell{animation:none!important}}
+
+html,body{overflow-x:clip}
+.v28-always-open .v27-archive-card{pointer-events:none}
+/* Keep metadata legible alongside Quack's bilingual synopsis */
+.v28-film-intro{grid-template-columns:minmax(0,38%) minmax(0,1fr)}
+.v28-film-facts{font-size:clamp(23px,3.1vw,44px);white-space:normal;letter-spacing:-.065em}
+.v28-film-intro p{min-width:0}
+@media(max-width:900px){.v28-film-intro{grid-template-columns:1fr}}

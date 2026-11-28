@@ -1,0 +1,102 @@
+/* V55: Fixed-position chapter wallpapers with optical zoom, consistent reels. */
+:root{--v55-black:#080909}
+/* HOMEPAGE PORTRAIT: scaled down, the actual photographer's subject placed on
+   the far right. The left field is genuinely black, not a centred dark photo. */
+.v44-home .splash{background:var(--v55-black)!important;isolation:isolate!important}
+.v44-home .splash .splash-art{
+ left:auto!important;right:-1vw!important;top:50%!important;bottom:auto!important;
+ width:min(44vw,630px)!important;height:min(86svh,840px)!important;
+ opacity:1!important;
+ background-color:var(--v55-black)!important;
+ background-repeat:no-repeat!important;
+ background-size:cover!important;background-position:50% 50%!important;
+ filter:grayscale(1) brightness(.75)!important;
+ transform:translateY(-50%)!important;animation:none!important;
+ -webkit-mask-image:linear-gradient(to right, transparent 0%,rgba(0,0,0,.08) 15%,rgba(0,0,0,.72) 42%,#000 70%)!important;
+ mask-image:linear-gradient(to right, transparent 0%,rgba(0,0,0,.08) 15%,rgba(0,0,0,.72) 42%,#000 70%)!important;
+}
+.v44-home .splash .splash-art::after{
+ background:linear-gradient(to bottom,var(--v55-black),transparent 13%,transparent 83%,var(--v55-black))!important;
+}
+/* IMPORTANT: fixed PLATE container never changes transform/position. Only its
+   interior photograph is scaled from the same centre during vertical scroll. */
+.v44-home #works .v48-fixed-cover{
+ display:block!important;visibility:visible!important;opacity:0!important;
+ position:fixed!important;inset:0!important;width:100vw!important;
+ height:100vh!important;height:100lvh!important;
+ transform:none!important;clip-path:none!important;-webkit-clip-path:none!important;
+ pointer-events:none!important;overflow:hidden!important;
+ background-image:none!important;background-color:transparent!important;
+ transition:opacity .16s ease!important;contain:paint!important;
+}
+.v44-home #works .v48-fixed-cover.v48-is-visible{opacity:1!important;visibility:visible!important}
+.v44-home #works .v48-fixed-cover:not(.v48-is-visible){display:block!important;visibility:visible!important;opacity:0!important}
+.v44-home #works .v48-fixed-cover .v55-plate-image{
+ position:absolute;inset:-2px;
+ background-image:var(--v55-photo)!important;
+ background-size:cover!important;
+ background-position:center center!important;
+ background-repeat:no-repeat!important;
+ transform:scale(var(--v55-zoom,1.03))!important;
+ transform-origin:50% 50%!important;
+ backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important;
+ will-change:transform!important;
+ pointer-events:none!important;
+}
+/* No legacy thumbnail layer can repaint during the wallpaper transition. */
+.v44-home.v55-fixed-ready #works :is(#film-quack,#film-thomas,#film-reincarnate) .v16-feature-hero>img:first-child{
+ opacity:0!important;visibility:hidden!important;display:block!important;
+}
+/* Quack's lettering is visually weighted to the left, so optically push its
+   whole five-letter mark to the right without changing native proportions. */
+.v44-home #film-quack .v18-hero-stack .v16-quack-logo{
+ margin-left:clamp(32px,4.2vw,68px)!important;margin-right:0!important;
+ max-width:calc(100% - 68px)!important;
+}
+/* Quack and Thomas stills: identical reel frames. Contain the anamorphic
+   Thomas image in the frame rather than crop original cinematic compositions. */
+.v44-home #works :is(#film-quack,#film-thomas,#film-reincarnate) .v18-strip-track{
+ display:flex!important;align-items:stretch!important;
+ overflow-x:auto!important;overflow-y:hidden!important;
+ scroll-snap-type:none!important;scroll-behavior:auto!important;
+ overscroll-behavior-inline:contain!important;
+ overflow-anchor:none!important;
+}
+.v44-home #works :is(#film-quack,#film-thomas,#film-reincarnate) .v18-strip-track>img.v18-strip-slide{
+ flex:0 0 clamp(280px,35vw,540px)!important;
+ width:clamp(280px,35vw,540px)!important;
+ max-width:clamp(280px,35vw,540px)!important;
+ height:clamp(166px,21.5vw,312px)!important;
+ min-height:0!important;
+ aspect-ratio:auto!important;
+ object-fit:cover!important;
+ scroll-snap-align:none!important;
+ transform:none!important;animation:none!important;
+}
+.v44-home #film-thomas .v18-strip-track>img.v18-strip-slide.v47-thomas-slide{
+ object-fit:contain!important;
+ background:var(--v55-black)!important;
+}
+@media(max-width:767px){
+ .v44-home .splash .splash-art{
+  opacity:.56!important;filter:grayscale(1) brightness(.58)!important;
+  width:72svh!important;height:86svh!important;max-width:none!important;
+  left:auto!important;right:-48vw!important;top:50%!important;bottom:auto!important;
+  background-size:cover!important;background-position:center!important;
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.1) 15%,rgba(0,0,0,.4) 55%,#000 95%)!important;
+  mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.1) 15%,rgba(0,0,0,.4) 55%,#000 95%)!important;
+ }
+ .v44-home #film-quack .v18-hero-stack .v16-quack-logo{
+  width:min(72vw,355px)!important;
+  max-width:calc(100% - 26px)!important;
+  margin-left:clamp(22px,7vw,42px)!important;margin-right:0!important;
+ }
+ .v44-home #works :is(#film-quack,#film-thomas,#film-reincarnate) .v18-strip-track>img.v18-strip-slide{
+  flex-basis:76vw!important;width:76vw!important;max-width:76vw!important;
+  height:clamp(152px,47vw,260px)!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .v44-home #works .v48-fixed-cover{transition:none!important}
+ .v44-home #works .v48-fixed-cover .v55-plate-image{will-change:auto!important;transform:scale(1.03)!important}
+}

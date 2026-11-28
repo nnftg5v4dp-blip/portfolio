@@ -1,0 +1,54 @@
+
+/* V70 — fixes only explicitly requested areas. */
+#site-header.v69-header{align-items:center!important}
+#site-header.v69-header #lang.v69-globe{align-self:center!important;justify-self:end!important;position:relative!important;inset:auto!important;margin:0!important;transform:none!important;translate:none!important;line-height:0!important;display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important}
+#site-header.v69-header #lang.v69-globe::before{margin:0!important;position:static!important;transform:none!important;flex:none!important}
+html[lang=en] #site-header.v69-header .v67-brand{white-space:nowrap!important;font-size:12px!important;letter-spacing:.05em!important}
+html[lang=en] .v44-home .splash .home-name{font-size:clamp(35px,6.2vw,105px)!important;letter-spacing:-.035em!important;line-height:1.12!important;white-space:nowrap!important;width:auto!important;max-width:100%!important}
+html[lang=en] .v44-home .splash .home-name .v43-cipher-cell{min-width:0!important;font:inherit!important;letter-spacing:inherit!important}
+html[lang=en] .v44-home .splash .home-name .v43-cipher-cell:not(:first-child){display:none!important}
+/* Keep the original portrait. Ink pools reveal the fixed photograph, no slide. */
+.v44-home .splash .splash-art{width:min(75vw,1110px)!important;height:min(126svh,1240px)!important;right:0!important;top:41%!important;animation:none!important;opacity:1!important}
+.v44-home .splash .v67-ink-layer{background-position:53% 39%!important;animation:none!important;opacity:1!important;clip-path:none!important;mask-image:none!important;-webkit-mask-image:none!important;transform:none!important;filter:grayscale(1) brightness(.83)!important}
+.v44-home .splash .v67-ink-layer.v70-inking{mask-image:var(--ink-mask)!important;-webkit-mask-image:var(--ink-mask)!important;mask-size:100% 100%!important;-webkit-mask-size:100% 100%!important;mask-repeat:no-repeat!important;-webkit-mask-repeat:no-repeat!important}
+@media(max-width:767px){.v44-home .splash .splash-art{width:125vw!important;height:115svh!important;right:-27vw!important;top:40%!important;opacity:.64!important}html[lang=en] .v44-home .splash .home-name{font-size:clamp(34px,10vw,62px)!important}html[lang=en] #site-header.v69-header .v67-brand{font-size:9px!important;letter-spacing:0!important}}
+/* One compact rectangle for the process, no visible copy or navigation. */
+.v44-home #works .v69-process.v70-collage{padding:clamp(14px,3vw,42px) var(--margin) clamp(38px,5vw,78px)!important;display:block;min-height:0!important}
+.v70-collage-grid{height:min(69svh,660px);width:100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:5px;overflow:hidden;background:#101111;align-items:stretch}
+.v70-collage-grid figure{margin:0!important;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;background:#101111;overflow:hidden}
+.v70-collage-grid img{display:block;width:100%!important;height:100%!important;object-fit:contain!important;max-height:none!important;max-width:none!important}
+.v70-collage-grid figure:nth-child(1){grid-column:span 2;grid-row:span 1}.v70-collage-grid figure:nth-child(2),.v70-collage-grid figure:nth-child(3),.v70-collage-grid figure:nth-child(4){grid-row:span 1}.v70-collage-grid figure:nth-child(4){grid-column:span 2}.v70-collage-grid figure:nth-child(n+5){grid-column:span 2}
+.v44-home #works .v69-process.v70-empty{padding:0!important;height:0!important;min-height:0!important;overflow:hidden!important}
+@media(max-width:680px){.v70-collage-grid{height:min(50svh,420px);gap:3px}.v44-home #works .v69-process.v70-collage{padding-bottom:35px!important}}
+/* Restore active panels immediately; animate only transition classes, never gate display on an observer. */
+.v44-home #more #v32-detail-gallery .v46-gallery-set.v63-work-set{visibility:hidden!important;opacity:0!important;transform:none!important;transition:none!important;pointer-events:none!important;animation:none!important;z-index:0!important;overflow:visible!important}
+.v44-home #more #v32-detail-gallery .v46-gallery-set.v63-work-set.v46-active{visibility:visible!important;opacity:1!important;z-index:2!important;pointer-events:auto!important}
+.v44-home #more #v32-detail-gallery .v46-gallery-set.v63-work-set.v70-outgoing{visibility:visible!important;opacity:1!important;z-index:1!important}
+.v44-home #more #v32-detail-gallery .v63-work-set .v63-gallery-row>.v32-detail-photo{opacity:1;visibility:visible!important;translate:none;scale:1;animation:none!important;transition:none!important}
+.v44-home #more #v32-detail-gallery .v63-work-set.v46-active.v70-entering .v63-gallery-row>.v32-detail-photo{animation:v70StillIn .63s cubic-bezier(.16,.78,.22,1) var(--v70-in,0ms) both!important}
+.v44-home #more #v32-detail-gallery .v63-work-set.v70-outgoing:not(.v46-active) .v63-gallery-row>.v32-detail-photo{animation:v70StillOut .43s cubic-bezier(.3,.1,.3,1) var(--v70-out,0ms) both!important}
+@keyframes v70StillIn{from{opacity:0;translate:25px 0;scale:.985}to{opacity:1;translate:0 0;scale:1}}
+@keyframes v70StillOut{from{opacity:1;translate:0 0;scale:1}to{opacity:0;translate:-25px 0;scale:.985}}
+/* Bullet field surrounds the award count, behind the text rather than below. */
+.v44-home #awards.v69-danmaku{position:relative!important;isolation:isolate!important;overflow:hidden!important;min-height:clamp(520px,85svh,830px)!important;display:flex!important;align-items:center!important;justify-content:center!important;flex-direction:column!important;padding-block:clamp(80px,12svh,150px)!important}
+.v44-home #awards.v69-danmaku .v16-awards-head{position:relative!important;z-index:5!important;margin:0!important;pointer-events:none;text-shadow:0 0 20px #080909,0 0 35px #080909;}
+.v44-home #awards.v69-danmaku .v69-award-field{position:absolute!important;inset:0!important;height:100%!important;width:100%!important;margin:0!important;z-index:2!important;mask-image:radial-gradient(ellipse at 50% 50%,transparent 0%,#0003 21%,#000 43%,#000 72%,transparent 100%)!important;-webkit-mask-image:radial-gradient(ellipse at 50% 50%,transparent 0%,#0003 21%,#000 43%,#000 72%,transparent 100%)!important}
+/* Same component, same assets, same card styling on every detail page. */
+body:not(.home) main .v70-related{position:relative!important;display:block!important;width:100%!important;max-width:none!important;box-sizing:border-box!important;padding:clamp(65px,9vw,145px) clamp(20px,5.2vw,95px) clamp(65px,8vw,120px)!important;background:#080909!important;color:#f4f4f2!important;font-family:Arial,'PingFang SC',sans-serif!important;isolation:isolate!important}
+body:not(.home) main .v70-related *{box-sizing:border-box!important;font-family:Arial,'PingFang SC',sans-serif!important}
+body:not(.home) main .v70-related .v70-home-link{display:inline-flex!important;align-items:center!important;gap:10px!important;text-decoration:none!important;color:#f5f5f5!important;font-size:14px!important;line-height:1.2!important;margin:0 0 25px!important;opacity:.85!important;transform:none!important;visibility:visible!important;animation:none!important;transition:opacity .25s!important}
+.v70-home-link:hover{opacity:1!important}.v70-home-link .v70-arrow{display:grid;place-items:center;width:26px;height:26px;border:1px solid #ffffff60;border-radius:50%;transition:background .25s,color .25s}.v70-home-link:hover .v70-arrow{background:#fff;color:#080909}
+.v70-home-link .v70-arrow i,.v70-related-card .v70-arrow i{font:normal 20px/1 Arial,sans-serif!important;display:block;transform-origin:center;transition:transform .4s cubic-bezier(.2,.8,.2,1)}.v70-home-link:hover .v70-arrow i{transform:rotate(-45deg)}
+.v70-related-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+.v70-related-card{position:relative!important;display:block!important;aspect-ratio:1.9!important;overflow:hidden!important;isolation:isolate!important;background:#161616!important;color:#fff!important;text-decoration:none!important;opacity:1!important;visibility:visible!important;transform:none!important;animation:none!important;border:0!important;box-shadow:none!important}
+.v70-related-card>img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;filter:none!important;opacity:1!important;transform:scale(1)!important;transition:transform .7s cubic-bezier(.18,.75,.2,1)!important;animation:none!important;max-width:none!important;max-height:none!important;border:0!important}
+.v70-related-card:hover>img{transform:scale(1.04)!important}
+.v70-related-card::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#000a,transparent 65%);z-index:1;pointer-events:none}
+.v70-related-mark{position:absolute!important;z-index:2!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;width:45%!important;height:42%!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:visible!important}
+.v70-related-mark img{position:static!important;display:block!important;width:auto!important;height:auto!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;opacity:1!important;filter:none!important;animation:none!important;transform:none!important;border:0!important}
+.v70-related-card[data-project=quack] .v70-related-mark img{max-width:105%!important;max-height:155%!important;transform:translate(3%,18%)!important}
+.v70-related-card[data-project=thomas] .v70-related-mark{width:58%!important}.v70-related-card[data-project=reincarnate] .v70-related-mark{width:30%!important}
+.v70-related-card .v70-arrow{position:absolute;right:18px;bottom:18px;z-index:3;width:37px;height:37px;display:grid;place-items:center;border-radius:50%;border:1px solid #fff9;color:#fff;background:#0004;transition:background .25s,color .25s}
+.v70-related-card:hover .v70-arrow{background:#fff;color:#080909}.v70-related-card:hover .v70-arrow i{transform:rotate(45deg)}
+@media(max-width:600px){.v70-related-grid{gap:7px!important}.v70-related-card{aspect-ratio:1.4!important}.v70-related-card .v70-arrow{width:27px;height:27px;right:8px;bottom:8px}.v70-related-card .v70-arrow i{font-size:15px!important}}
+@media(prefers-reduced-motion:reduce){.v44-home #more #v32-detail-gallery .v63-work-set .v63-gallery-row>.v32-detail-photo{animation:none!important}.v44-home .splash .v67-ink-layer{mask-image:none!important;-webkit-mask-image:none!important}.v70-related-card>img{transition:none!important}}
