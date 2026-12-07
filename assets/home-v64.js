@@ -26,7 +26,7 @@ const awards=document.getElementById('awards');if(awards){
  let started=false;function start(){if(started)return;started=true;awards.classList.add('v64-celebrate');
   if(reduced){strong.querySelector('.v64-award-count').textContent='60';return}
   const el=strong?.querySelector('.v64-award-count');if(!el)return;const t0=performance.now(),duration=2000;
-  function update(now){const p=Math.max(0,Math.min(1,(now-t0)/duration));const ease=1-Math.pow(1-p,3);el.textContent=String(Math.round(60*ease));if(p<1)requestAnimationFrame(update);else awards.classList.add('v71-award-impact')}requestAnimationFrame(update);
+  function update(now){const p=Math.max(0,Math.min(1,(now-t0)/duration));const ease=1-Math.pow(1-p,3);el.textContent=String(Math.round(60*ease));if(p<1)requestAnimationFrame(update);else el.textContent='60'}requestAnimationFrame(update);
  }
  if('IntersectionObserver' in window)new IntersectionObserver((es,obs)=>{if(es.some(e=>e.isIntersecting)){start();obs.disconnect()}},{threshold:.1}).observe(strong||awards);else start();
 }

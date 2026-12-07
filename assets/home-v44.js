@@ -67,7 +67,8 @@ if(section&&list&&detail){
  function activate(i){
   if(i<0||i>=cards.length||i===active)return;
   active=i;
-  cards.forEach((card,n)=>{card.classList.toggle('v44-current',n===i);card.classList.remove('v32-is-active');card.removeAttribute('aria-pressed')});
+  const windowStart=Math.max(0,Math.min(cards.length-3,i-1));
+  cards.forEach((card,n)=>{card.classList.toggle('v76-nearby',n>=windowStart&&n<windowStart+3);card.classList.toggle('v44-current',n===i);card.classList.remove('v32-is-active');card.removeAttribute('aria-pressed')});
   all.forEach((set,n)=>{set.classList.toggle('v46-active',n===i);set.setAttribute('aria-hidden',n===i?'false':'true')});
   title.textContent=cards[i].querySelector('.v16-card-title b')?.textContent.trim()||'';
   if(roles)roles.textContent=[...cards[i].querySelectorAll('.role-pill')].map(e=>e.textContent.trim()).join('  ');
@@ -81,13 +82,14 @@ if(section&&list&&detail){
   if(scrollStage){
    const bounds=scrollStage.getBoundingClientRect();
    const viewport=window.innerHeight;
-   const stickyTop=window.innerWidth<=720?Math.max(64,viewport*.085):Math.max(82,viewport*.095);
-   const travel=Math.max(1,scrollStage.offsetHeight-viewport+stickyTop);
+   const browser=scrollStage.querySelector('.v32-work-browser');
+   const stickyTop=parseFloat(getComputedStyle(browser).top)||56;
+   const travel=Math.max(1,scrollStage.offsetHeight-browser.offsetHeight);
    const progress=Math.max(0,Math.min(1,(stickyTop-bounds.top)/travel));
    const index=Math.min(cards.length-1,Math.floor(progress*cards.length));
    // V53: glide the compact left-hand list over the long page scroll runway.
    // Layout height never changes, so sticky scrolling cannot jump.
-   const maxShift=window.innerWidth<=720?125:218;
+   const maxShift=window.innerWidth<=960?0:Math.min(75,viewport*.09);
    moveList(-Math.pow(progress,.9)*maxShift);
    activate(index);return;
   }

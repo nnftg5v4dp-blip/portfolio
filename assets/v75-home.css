@@ -1,0 +1,8 @@
+/* V75: enlarge the right-hand contact sheet without cropping any still. */
+@media(min-width:721px){
+.v44-home #more .v52-more-stage .v32-work-browser{grid-template-columns:minmax(0,35fr) minmax(0,65fr)!important;column-gap:clamp(20px,2.4vw,40px)!important;row-gap:clamp(9px,1.5vh,16px)!important;}
+.v44-home #more .v52-more-stage .v32-work-detail #v32-detail-gallery{height:calc(100svh - clamp(160px,20svh,220px))!important;max-height:none!important;aspect-ratio:auto!important;}
+}
+.v44-home #awards.v71-award-impact .v16-award-total strong,.v44-home #awards .v16-award-total strong{animation:none!important;transform:none!important;scale:1!important;transition:none!important;}
+.v44-home #awards .v16-award-total::after,.v44-home #awards.v71-award-impact .v16-award-total::after{content:none!important;animation:none!important;display:none!important;}
+.v44-home #awards .v16-award-total strong>.v64-award-count{font-variant-numeric:lining-nums tabular-nums!important;}

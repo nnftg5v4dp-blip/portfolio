@@ -1,0 +1,80 @@
+/* V77: authentic award assets, complete records, and compact project annotations. */
+.v77-title-line{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px 16px;min-width:0;width:100%}
+.v77-title-line>h4{flex:0 0 auto;margin:0!important}
+.v77-project-awards{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;flex:1 1 260px;min-width:0}
+.v77-award-chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:3px 0;border:0;background:none;color:#b9b5ac;text-align:left;font:inherit;font-size:.72rem;line-height:1.5;cursor:pointer;transition:color .2s ease}
+.v77-award-chip:hover,.v77-award-chip:focus-visible{color:#fff}
+.v77-chip-image{display:inline-flex;align-items:center;justify-content:center;width:36px;height:30px;padding:2px;flex:0 0 36px;border-radius:2px;overflow:hidden}
+.v77-chip-image img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.v77-chip-label{overflow-wrap:anywhere;max-width:25em}
+.v77-paper{background:#f6f4ed!important;color:#181818}
+.v77-dark{background:#111!important}
+.v77-film-awards{position:relative;z-index:2;isolation:isolate;width:min(1360px,calc(100% - 8vw));margin:clamp(64px,9vw,140px) auto;padding:0;scroll-margin-top:100px}
+.v77-awards-heading{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin:0 0 32px;border-top:1px solid #ffffff26;padding-top:28px}
+.v77-awards-heading h2{font-size:clamp(28px,4vw,52px)!important;line-height:1.2!important;margin:0!important;color:#f4f0e8;letter-spacing:-.035em}
+.v77-awards-quantity{color:#a5a095;font-size:14px;font-variant-numeric:tabular-nums}
+.v77-film-award-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 24px;align-items:start}
+.v77-award-card{min-width:0;position:relative;border:0;border-radius:0;background:none!important;color:#f4f0e8;overflow:visible}
+.v77-media{display:flex;align-items:center;justify-content:center;border:0;cursor:zoom-in;overflow:hidden;padding:12px;width:100%;border-radius:3px}
+.v77-media img{display:block;width:100%!important;height:100%!important;max-height:100%;object-fit:contain!important;filter:none!important;opacity:1!important;transform:none!important}
+.v77-card-cover,.v77-card-typography{height:clamp(170px,17vw,240px);width:100%;margin:0;background:#151513;border-radius:3px}
+.v77-card-typography{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;border:1px solid #f0e9dc21;color:#e1d4b4;background:radial-gradient(ellipse at center,#29261d,#131312)}
+.v77-card-typography>span{font-size:clamp(24px,3.2vw,44px);font-weight:300;letter-spacing:.12em}
+.v77-card-typography strong{font-size:14px;font-weight:400;letter-spacing:.1em}
+.v77-card-copy{padding-top:16px}
+.v77-card-copy time{font-size:12px;color:#9b978e;font-variant-numeric:tabular-nums}
+.v77-card-copy h3{margin:7px 0 8px!important;font-size:16px!important;font-weight:500!important;line-height:1.55!important;letter-spacing:0!important;color:#eee9df!important;overflow-wrap:anywhere}
+.v77-card-result{margin:0!important;font-size:14px!important;line-height:1.5!important;color:#c8b98f!important}
+.v77-card-note{margin:9px 0 0!important;font-size:12px!important;line-height:1.6!important;color:#aaa69d!important}
+.v77-card-extra{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.v77-card-extra>.v77-media{width:72px;height:70px;padding:4px}
+.v77-view-award{display:inline-flex;margin-top:12px;padding:3px 0;border:0;border-bottom:1px solid #ffffff38;border-radius:0;color:#aaa69d;background:none;font:inherit;font-size:12px;cursor:pointer}
+.v77-view-award:hover{color:#fff}
+.v77-awards-archive{width:min(1360px,calc(100% - 8vw));margin:80px auto 120px;position:relative;z-index:3;color:#eee9df}
+.v77-archive-heading{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:24px}
+.v77-archive-heading h2{font-size:clamp(24px,3vw,36px);font-weight:500;margin:0;letter-spacing:-.02em}
+.v77-archive-heading p{font-size:14px;color:#a6a197;margin:0}
+.v77-archive-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;align-items:start}
+.v77-project-records{border-top:1px solid #ffffff24;min-width:0}
+.v77-project-records summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:14px;padding:18px 0;font-size:16px;line-height:1.5}
+.v77-project-records summary::-webkit-details-marker{display:none}
+.v77-record-count{font-size:12px;color:#a49a80;font-variant-numeric:tabular-nums}
+.v77-project-records[open] summary{color:#d5c397}
+.v77-project-records ul{padding:0 0 20px;margin:0;list-style:none}
+.v77-project-records li{display:grid;grid-template-columns:65px minmax(0,1fr);align-items:baseline;gap:12px;margin:0 0 14px;font-size:14px;line-height:1.6}
+.v77-project-records time{color:#969288;font-size:12px;font-variant-numeric:tabular-nums}
+.v77-project-records li>button{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;border:0;background:none;padding:0;color:#c9c5bb;text-align:left;font:inherit;cursor:pointer}
+.v77-project-records li>button:hover{color:#fff}
+.v77-project-records li strong{font-size:12px;font-weight:400;color:#c9b88d}
+.v77-award-dialog{box-sizing:border-box;position:fixed;inset:0;max-width:calc(100vw - 24px);width:1040px;max-height:calc(100dvh - 32px);padding:0 32px 36px;margin:auto;overflow-y:auto;overscroll-behavior:contain;background:#121211;color:#f3eee3;border:1px solid #ffffff35;border-radius:8px;box-shadow:0 25px 90px #000c}
+.v77-award-dialog::backdrop{background:#000b;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.v77-dialog-close{position:sticky;top:12px;z-index:5;display:block;margin:12px 0 20px auto;padding:8px 16px;color:#ece7dc;background:#292823;border:1px solid #ffffff40;border-radius:24px;font:inherit;font-size:14px;cursor:pointer}
+.v77-dialog-head>p{margin:0 0 12px;color:#aaa294;font-size:14px}
+.v77-dialog-head h2{margin:0 0 20px;font-size:clamp(22px,4vw,36px);line-height:1.4;font-weight:500;letter-spacing:-.02em;overflow-wrap:anywhere}
+.v77-dialog-result{margin:0 0 24px;color:#d5c397;font-size:18px}
+.v77-dialog-note{font-size:14px;line-height:1.6;color:#b2aa9a}
+.v77-dialog-media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start;margin-top:24px}
+.v77-dialog-media:has(figure:only-child){grid-template-columns:1fr}
+.v77-dialog-media figure{margin:0;min-width:0}
+.v77-dialog-media a{display:block;padding:12px;border-radius:4px;text-decoration:none}
+.v77-dialog-media img{display:block;width:100%;height:auto;max-height:72vh;object-fit:contain}
+.v77-dialog-media figcaption{margin-top:8px;color:#a59b87;font-size:12px}
+.v77-award-dialog button:focus-visible,.v77-awards-archive button:focus-visible,.v77-project-awards button:focus-visible,.v77-film-awards button:focus-visible{outline:2px solid #e4d2a3;outline-offset:5px}
+html.v77-dialog-open{overflow:hidden}
+@media(min-width:961px){.v44-home #more #v30-directory .v61-directory-columns{align-items:start!important}.v44-home #more #v30-directory .v30-directory-item{align-items:start!important}.v44-home #more #v30-directory .v30-directory-info{min-width:0;width:100%}}
+@media(max-width:1100px){.v77-film-award-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.v77-card-cover,.v77-card-typography{height:200px}}
+@media(max-width:760px){.v77-film-award-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}.v77-card-cover,.v77-card-typography{height:190px}.v77-archive-groups{grid-template-columns:1fr}.v77-archive-heading{display:block}.v77-archive-heading p{margin-top:10px}.v77-title-line{gap:8px}.v77-project-awards{flex-basis:100%;gap:7px 12px}.v77-award-dialog{padding:0 20px 28px}.v77-dialog-media{gap:18px}.v77-card-copy h3{font-size:14px!important}}
+@media(max-width:430px){.v77-card-cover,.v77-card-typography{height:160px}.v77-film-awards,.v77-awards-archive{width:calc(100% - 36px)}.v77-film-award-grid{gap:26px 12px}.v77-dialog-media{grid-template-columns:1fr}.v77-awards-heading{padding-top:22px;margin-bottom:24px}.v77-chip-label{max-width:none}.v77-card-extra>.v77-media{height:52px;width:52px}.v77-award-chip{font-size:.7rem}}
+@media(prefers-reduced-motion:reduce){.v77-award-chip{transition:none}.v77-award-dialog::backdrop{backdrop-filter:none}}
+/* Award-bearing rows may wrap; retain the compact V76 rows for other projects. */
+.v44-home #more #v30-directory .v30-directory-item[data-awards-project]{height:auto!important;min-height:55px!important;max-height:none!important;overflow:visible!important;align-items:start!important;padding:14px 0!important}
+.v44-home #more #v30-directory [data-awards-project] .v30-directory-info{display:block!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
+.v44-home #more #v30-directory [data-awards-project] .v77-title-line{width:100%!important;display:flex!important;align-items:baseline!important;flex-wrap:wrap!important;gap:8px 12px!important}
+.v44-home #more #v30-directory [data-awards-project] h4{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;white-space:normal!important;font-size:16px!important;line-height:1.45!important;flex:0 0 auto!important;width:auto!important}
+.v44-home #more #v30-directory [data-awards-project] .v77-project-awards{flex:1 1 180px!important;min-width:0!important;align-items:start!important}
+.v44-home #more #v30-directory [data-awards-project] .v30-directory-info>p{position:static!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;justify-content:start!important;align-items:center!important;width:auto!important;height:auto!important;margin:10px 0 0!important;padding:0!important}
+.v44-home #more #v30-directory [data-awards-project] .v77-award-chip{height:auto!important;max-height:none!important;overflow:visible!important;white-space:normal!important;align-items:center!important}
+.v44-home #more #v30-directory [data-awards-project] .v77-chip-label{font-size:.7rem!important;line-height:1.45!important}
+@media(max-width:760px){.v44-home #more #v30-directory [data-awards-project] .v77-project-awards{flex-basis:100%!important}.v44-home #more #v30-directory .v30-directory-item[data-awards-project]{padding:16px 0!important}}
+.v44-home #more #v30-directory .v30-directory-grid{grid-auto-rows:minmax(55px,auto)!important}
+@media(max-width:720px){.v44-home #more #v30-directory .v30-directory-grid{grid-auto-rows:minmax(52px,auto)!important}}

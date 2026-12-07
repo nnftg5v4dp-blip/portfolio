@@ -1,0 +1,20 @@
+/* One project appears once: compact static laurels follow its More Works title. */
+.v44-home #more .v52-more-stage .v32-work-browser .v16-work-card .v81-work-title-line{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:flex-start!important;gap:5px 10px!important;min-width:0!important;width:100%!important}
+.v44-home #more .v52-more-stage .v32-work-browser .v16-work-card .v81-work-title-line>b{display:block!important;flex:0 1 auto!important;white-space:nowrap!important;padding:3px 0!important;transform:none!important}
+.v44-home #more .v52-more-stage .v32-work-browser .v16-work-card .v81-work-laurels{display:grid!important;grid-template-columns:repeat(var(--directory-columns,1),28px)!important;flex:1 1 140px!important;min-width:0!important;align-items:center!important;gap:4px 5px!important;margin:0!important;padding:0!important;opacity:.75;pointer-events:none!important}
+.v44-home #more .v52-more-stage .v32-work-browser .v16-work-card .v81-work-laurels .v80-award{width:28px!important;max-width:28px!important;aspect-ratio:24/17;pointer-events:none!important}
+.v44-home #more .v52-more-stage .v32-work-browser .v16-work-card.v44-current .v81-work-laurels{opacity:1}
+.v44-home #more .v52-more-stage .v32-work-browser .v16-work-card[data-awards-project] .v16-card-title{grid-template-columns:minmax(0,1fr) max-content!important;align-items:start!important;column-gap:12px!important}
+.v44-home #more .v52-more-stage .v32-work-browser .v16-work-card[data-awards-project] .role-badges{padding-top:5px!important;max-width:115px!important;flex-wrap:wrap!important}
+.v81-hero-awards.v77-film-awards{width:min(1280px,calc(100% - 8vw))!important;margin:24px auto 48px!important;padding:0!important;border:0!important}
+@media(max-width:960px){
+ .v44-home #more .v52-more-stage .v32-work-browser .v16-more-grid{height:168px!important;min-height:168px!important;max-height:168px!important;overflow:visible!important}
+ .v44-home #more .v52-more-stage .v32-work-browser .v16-more-grid .v16-work-card.v76-nearby[data-gallery][data-awards-project]{height:auto!important;min-height:36px!important;max-height:none!important;flex:0 0 auto!important;padding:2px 0!important}
+ .v44-home #more .v52-more-stage .v32-work-browser .v16-work-card .v81-work-title-line{gap:4px 8px!important}
+ .v44-home #more .v52-more-stage .v32-work-browser .v16-work-card .v81-work-laurels{gap:4px 4px!important}
+ .v44-home #more .v52-more-stage .v32-work-browser .v32-work-detail #v32-detail-gallery{height:min(114vw,max(135px,calc(100svh - var(--v76-sticky-top) - 236px)))!important}
+ .v81-hero-awards.v77-film-awards{margin:20px auto 36px!important}
+}
+/* Longer English names share the same space without tall letter-by-letter wrapping. */
+html[lang^="en"] .v44-home #more .v52-more-stage .v32-work-browser .v16-work-card .v16-card-title b{font-size:clamp(18px,1.8vw,26px)!important;line-height:1.2!important;word-break:normal!important;overflow-wrap:normal!important;transform:none!important}
+html[lang^="en"] .v44-home #more .v52-more-stage .v32-work-browser .v16-work-card .role-badges{max-width:115px!important;flex-wrap:wrap!important}

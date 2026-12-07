@@ -1,0 +1,1 @@
+(()=>{if(!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const nodes=document.querySelectorAll('.v74-notes-heading,.v74-intro,.v74-note');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v74-enter');io.unobserve(e.target)}}),{threshold:.07});nodes.forEach(x=>io.observe(x));})();

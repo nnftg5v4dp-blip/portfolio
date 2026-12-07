@@ -15,7 +15,7 @@ const ratios=[
  [1698/443,496/294,495/294,495/294],
  [1916/1440,1916/1440,1916/1440,1916/1440,2048/872]
 ];
-const groupsFor=n=> n===9?[1,2,2,2,2]:n===8?[1,2,2,3]:n===5?[1,2,2]:n===4?[1,3]:n===3?[1,2]:[1,...Array(Math.floor((n-1)/2)).fill(2),...((n-1)%2?[1]:[])];
+const groupsFor=n=> n===9?[1,2,3,3]:n===8?[1,2,2,3]:n===5?[1,2,2]:n===4?[1,3]:n===3?[1,2]:[1,...Array(Math.floor((n-1)/2)).fill(2),...((n-1)%2?[1]:[])];
 const galleries=[];
 if(gallery){
  for(const [projectIndex,set] of [...gallery.querySelectorAll('.v46-gallery-set')].entries()){
@@ -76,8 +76,9 @@ if(stage&&list&&cards.length){
   function jump(){
    const top=stage.getBoundingClientRect().top+window.scrollY;
    const viewport=innerHeight;
-   const stickyTop=innerWidth<=720?Math.max(64,viewport*.085):Math.max(82,viewport*.095);
-   const travel=Math.max(1,stage.offsetHeight-viewport+stickyTop);
+   const browser=stage.querySelector('.v32-work-browser');
+   const stickyTop=parseFloat(getComputedStyle(browser).top)||56;
+   const travel=Math.max(1,stage.offsetHeight-browser.offsetHeight);
    const progress=(i+.5)/cards.length;
    window.scrollTo({top:top+progress*travel-stickyTop,
     behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});

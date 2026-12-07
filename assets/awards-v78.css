@@ -1,0 +1,35 @@
+/* One compact visual per award. Original transparent logos keep their alpha. */
+.v78-award-strip,.v77-project-awards{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:12px 18px!important;min-width:0}
+.v78-award{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;border:0;border-radius:0;padding:0;background:transparent!important;box-shadow:none;color:#d3d0c7;text-align:left;font:inherit;cursor:pointer;transition:opacity .2s ease;opacity:.85}
+.v78-award:hover,.v78-award:focus-visible{opacity:1}
+.v78-award:focus-visible{outline:1px solid #d9caa6;outline-offset:5px}
+.v78-award-mark{display:block;width:auto!important;height:auto!important;max-width:58px!important;max-height:38px!important;object-fit:contain!important;background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important}
+.v78-award-mark.v78-certificate{max-width:29px!important;max-height:38px!important}
+.v78-invert{filter:brightness(0) invert(1)!important}
+/* A supplied JPEG laurel has no alpha: invert its luminance as a display mask. */
+.v78-scan-mask{-webkit-mask-image:linear-gradient(#fff,#fff),var(--v78-mask);mask-image:linear-gradient(#fff,#fff),var(--v78-mask);mask-mode:alpha,luminance;mask-size:100% 100%,contain;mask-repeat:no-repeat;mask-position:center;mask-composite:exclude;filter:brightness(0) invert(1)!important}
+.v78-award-name{display:block;max-width:200px;overflow-wrap:anywhere;font-size:11px!important;line-height:1.6!important;font-weight:400!important;color:inherit}
+.v44-home #more #v30-directory [data-awards-project] .v77-title-line{gap:8px 14px!important;align-items:center!important}
+.v44-home #more #v30-directory [data-awards-project] .v77-project-awards{flex:1 1 120px!important;gap:8px 12px!important;align-items:center!important}
+.v44-home #more #v30-directory .v30-directory-item[data-awards-project]{padding:10px 0!important}
+.v44-home #more #v30-directory [data-awards-project] .v30-directory-info>p{margin-top:5px!important}
+.v77-film-awards{width:min(1280px,calc(100% - 8vw));margin:64px auto!important}
+.v77-awards-heading{margin-bottom:24px!important;padding-top:20px!important}
+.v77-awards-heading h2{font-size:clamp(22px,2.4vw,30px)!important;font-weight:500!important;letter-spacing:0!important}
+.v78-film-award-strip{gap:22px 28px!important;align-items:center!important;justify-content:flex-start!important}
+.v78-film-award-strip>[data-award-record]{display:inline-flex;align-items:center;justify-content:center;max-width:210px;min-height:80px}
+.v78-film-award-strip .v78-award-mark{max-width:112px!important;max-height:74px!important}
+.v78-film-award-strip .v78-award-mark.v78-certificate{max-width:62px!important;max-height:80px!important}
+.v78-film-award-strip .v78-award-name{font-size:12px!important;max-width:180px}
+.v78-complete-awards{width:min(1280px,calc(100% - 8vw));margin:30px auto 70px;color:#b9b5aa;position:relative;z-index:3}
+.v78-complete-awards>summary{display:inline-block;cursor:pointer;font-size:13px;list-style:none;padding:8px 0;border-bottom:1px solid #ffffff33}
+.v78-complete-awards>summary::-webkit-details-marker{display:none}
+.v78-complete-awards[open]>summary{color:#ece7db}
+.v78-archive-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px;padding-top:32px}
+.v78-archive-project{min-width:0;border-top:1px solid #ffffff1c;padding-top:14px}
+.v78-archive-project h3{margin:0 0 14px;font-size:14px;font-weight:500;color:#d0cbbf}
+.v78-archive-project .v78-award-name{font-size:11px!important}
+.v77-dialog-media a{background:transparent!important;padding:0!important;border-radius:0!important}
+.v77-dialog-media img.v78-laurel{max-height:38vh;max-width:560px;margin:0 auto}
+@media(max-width:760px){.v44-home #more #v30-directory [data-awards-project] .v77-project-awards{flex-basis:100%!important}.v78-film-award-strip{gap:16px 22px!important}.v78-film-award-strip>[data-award-record]{min-height:68px;max-width:160px}.v78-film-award-strip .v78-award-mark{max-width:96px!important;max-height:62px!important}.v78-film-award-strip .v78-award-mark.v78-certificate{max-width:48px!important;max-height:68px!important}.v78-film-award-strip .v78-award-name{max-width:148px;font-size:11px!important}.v78-archive-body{grid-template-columns:1fr}.v77-film-awards{margin:48px auto!important}}
+@media(prefers-reduced-motion:reduce){.v78-award{transition:none}}

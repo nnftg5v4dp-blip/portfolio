@@ -1,0 +1,10 @@
+/* Continue the hero into a full-width black field; keep every laurel row centred. */
+body.q43 .film-hero::after{content:"";display:block;position:absolute;z-index:6;left:0;right:0;bottom:-1px;height:36px;background:linear-gradient(to bottom,transparent,#050505);pointer-events:none}
+body.q43 #quack-awards.v81-hero-awards.v77-film-awards{width:100%!important;max-width:none!important;box-sizing:border-box!important;margin:0!important;padding:30px 20px 40px!important;background:#050505!important;background-image:none!important;border:0!important;isolation:isolate}
+body.q43 #quack-awards.v81-hero-awards::before,body.q43 #quack-awards.v81-hero-awards::after{content:none!important;display:none!important}
+body.q43 #quack-awards .v78-film-award-strip{--laurel-size:80px;--laurel-gap:20px;display:flex!important;flex-flow:row wrap!important;align-items:center!important;justify-content:center!important;gap:18px var(--laurel-gap)!important;width:calc(var(--laurel-columns,5)*var(--laurel-size) + (var(--laurel-columns,5) - 1)*var(--laurel-gap))!important;max-width:min(640px,100%)!important;margin:0 auto!important;padding:0!important}
+body.q43 #quack-awards .v78-film-award-strip>[data-award-record]{display:block!important;flex:0 0 var(--laurel-size)!important;width:var(--laurel-size)!important;max-width:var(--laurel-size)!important;min-height:0!important;aspect-ratio:24/17}
+body.q43 #quack-awards .v78-film-award-strip .v80-award{width:100%!important;max-width:var(--laurel-size)!important;aspect-ratio:24/17}
+body.q43 #statement[data-v62-video=true].statement{margin-top:0!important;background:#050505!important}
+body.q43 #statement[data-v62-video=true]::before{background:#050505!important}
+@media(max-width:760px){body.q43 #quack-awards.v81-hero-awards.v77-film-awards{padding:24px 18px 30px!important}body.q43 #quack-awards .v78-film-award-strip{--laurel-size:64px;--laurel-gap:14px;row-gap:16px!important}}
